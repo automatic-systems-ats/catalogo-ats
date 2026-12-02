@@ -311,7 +311,7 @@ function letras(n){
     if(th)r+=th===1?'MIL ':apoc(tres(th))+' MIL ';
     if(un)r+=tres(un);return r.trim()};
   const t=Math.round(n*100),e=Math.floor(t/100),c=t%100;
-  return `${ent(e)} CON ${String(c).padStart(2,'0')}/100 SOLES`;
+  return `${apoc(ent(e))} ${e===1?'SOL':'SOLES'}`+(c?` CON ${apoc(ent(c))} ${c===1?'CÉNTIMO':'CÉNTIMOS'}`:'');
 }
 function calc(){
   const eq=Object.keys(cart).filter(k=>cart[k]>0).map(k=>{const x=ALL.find(y=>y.id===k);return x?{x,q:cart[k],t:x.p*cart[k]}:null}).filter(Boolean);
@@ -428,12 +428,12 @@ function buildPDF(c,numero,fecha,imgs){
   y+=bh+7;
   doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(...INK);doc.text('Por medio de la presente le hacemos llegar nuestra cotización:',M,y);y+=7;
   // tabla única
-  const cI=M+3,cQ=M+24,cD=M+30,cU=W-M-30,cT=W-M-3;
-  const head=()=>{doc.setFillColor(...INK);doc.rect(M,y-5,W-2*M,8,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('Ítem',cI,y);doc.text('Cant.',cQ,y,{align:'right'});doc.text('Descripción',cD,y);doc.text('P. unit.',cU,y,{align:'right'});doc.text('Total',cT,y,{align:'right'});y+=8};
+  const cI=M+4,cQ=M+30,cD=M+37,cU=W-M-30,cT=W-M-3;
+  const head=()=>{doc.setFillColor(...INK);doc.rect(M,y-5,W-2*M,8,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('Ítem',cI,y);doc.text('Cant.',cQ-4,y,{align:'center'});doc.text('Descripción',cD,y);doc.text('P. unit.',cU,y,{align:'right'});doc.text('Total',cT,y,{align:'right'});y+=8};
   const brk=h=>{if(y+h>BOT){doc.addPage();doc.setFillColor(...RED);doc.rect(0,0,W,4,'F');y=20;head()}};
   head();let it=0;
   const sep=h=>{doc.setDrawColor(...LINE);doc.setLineWidth(.3);doc.line(M,y-5+h,W-M,y-5+h)};
-  const nums=(q,u,t)=>{doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...INK);doc.text(String(++it).padStart(2,'0'),cI,yy0);doc.text(q,cQ,yy0,{align:'right'});doc.text(u,cU,yy0,{align:'right'});doc.setFont('helvetica','bold');doc.text(t,cT,yy0,{align:'right'})};
+  const nums=(q,u,t)=>{doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...INK);doc.text(String(++it).padStart(2,'0'),cI,yy0);doc.text(q,cQ-4,yy0,{align:'center'});doc.text(u,cU,yy0,{align:'right'});doc.setFont('helvetica','bold');doc.text(t,cT,yy0,{align:'right'})};
   let yy0=0;
   c.eq.forEach(e=>{const h=15;brk(h);sep(h);yy0=y+3;
     const im=imgs[e.x.id];if(im)try{doc.addImage(im,'JPEG',cD,y-4,13,13)}catch(er){}
