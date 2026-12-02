@@ -145,6 +145,62 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 @media(max-width:720px){.dl{grid-template-columns:1fr}.dl .ph{min-height:0;height:34svh}}
 @media(max-width:560px){.doors{grid-template-columns:1fr;gap:12px}.door{height:clamp(220px,58vw,280px)}.grid{grid-template-columns:minmax(0,1fr);gap:12px}.cam{display:grid;grid-template-columns:118px minmax(0,1fr)}.cam .ph{aspect-ratio:auto;height:100%;min-height:150px}.cam .ph img{object-position:50% 50%}.tier{font-size:11px;left:6px;top:6px;padding:2px 6px}.cb{padding:12px}.cb b{font-size:16px}.feats span:nth-child(2){display:none}.price{font-size:19px}.row{flex-wrap:wrap;gap:6px}}
 @media(prefers-reduced-motion:reduce){.door,.door img{transition:none}}
+/* ---------- PORTADA: cámara en vivo ---------- */
+.hero{position:relative;margin-inline:calc(50% - 50vw);background:#06070a;color:#fff;overflow:hidden;isolation:isolate}
+.feed{position:relative;overflow:hidden;background:#06070a}
+.feed video,.feed .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.72) contrast(1.08) brightness(.96)}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse at 50% 45%,rgb(0 0 0/0) 55%,rgb(0 0 0/.55) 100%),repeating-linear-gradient(0deg,rgb(255 255 255/.035) 0 1px,transparent 1px 3px)}
+.fx::after{content:"";position:absolute;inset:-50%;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .5s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-6%,4%)}50%{transform:translate(5%,-7%)}75%{transform:translate(-3%,-4%)}100%{transform:translate(4%,6%)}}
+.hud{position:absolute;inset:0;z-index:2;pointer-events:none;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;text-shadow:0 1px 2px rgb(0 0 0/.8)}
+.hud .rec{position:absolute;left:18px;top:16px;display:flex;align-items:center;gap:7px;font-size:13px}
+.hud .rec i{width:10px;height:10px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 10px #ff2a2a;animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+.hud .cam{position:absolute;right:18px;top:16px}
+.hud .ts{position:absolute;left:18px;bottom:16px;font-variant-numeric:tabular-nums}
+.hud .q{position:absolute;right:18px;bottom:16px;opacity:.85}
+.hud .c{position:absolute;width:26px;height:26px;border:2px solid rgb(255 255 255/.75)}
+.hud .tl{left:10px;top:38px;border-right:0;border-bottom:0}.hud .tr{right:10px;top:38px;border-left:0;border-bottom:0}
+.hud .bl{left:10px;bottom:38px;border-right:0;border-top:0}.hud .br{right:10px;bottom:38px;border-left:0;border-top:0}
+.hud .aim{position:absolute;left:50%;top:46%;width:86px;height:86px;transform:translate(-50%,-50%);opacity:.55}
+.det{position:absolute;left:0;top:0;border:2px solid #ff2433;border-radius:4px;box-shadow:0 0 0 1px rgb(0 0 0/.35),0 0 18px rgb(255 36 51/.45);opacity:0;transition:opacity .25s}
+.det.on{opacity:1}
+.det span{position:absolute;left:-2px;bottom:100%;margin-bottom:4px;background:#ff2433;color:#fff;padding:3px 6px;border-radius:3px;font-size:11px;white-space:nowrap;text-shadow:none}
+.det::before,.det::after{content:"";position:absolute;width:10px;height:10px;border:2px solid #fff}
+.det::before{left:-5px;top:-5px;border-right:0;border-bottom:0}.det::after{right:-5px;bottom:-5px;border-left:0;border-top:0}
+.toast{position:absolute;z-index:3;left:50%;top:58px;width:min(340px,calc(100% - 28px));transform:translate(-50%,-140%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .3s;
+  display:flex;gap:11px;align-items:center;padding:11px 13px;border-radius:18px;background:rgb(28 28 32/.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgb(255 255 255/.12);box-shadow:0 12px 30px rgb(0 0 0/.45)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast img{width:38px;height:38px;border-radius:10px;background:#fff;object-fit:contain;flex:none}
+.toast small{display:block;color:rgb(255 255 255/.65);font-size:12px}
+.toast b{display:block;font-size:15px;line-height:1.25}
+.hcopy{position:relative;z-index:3}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#ff6b74}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 0 4px rgb(255 42 42/.2);animation:blink 1.2s steps(1) infinite}
+.hero h1{color:#fff;font-size:clamp(34px,5.6vw,64px);margin:12px 0 10px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:#ff2433}
+.hsub{color:rgb(255 255 255/.8);font-size:clamp(16px,1.6vw,19px);margin:0 0 20px;max-width:34ch}
+.hbtn{display:flex;gap:10px;flex-wrap:wrap}
+.hbtn .btn{flex:1 1 160px;font-size:17px;padding:15px 20px;border-radius:16px}
+.btn.ghost{background:rgb(255 255 255/.1);color:#fff;border:1px solid rgb(255 255 255/.28);backdrop-filter:blur(6px)}
+.trust{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:rgb(255 255 255/.75)}
+.trust li::before{content:"✓";color:#ff2433;font-weight:800;margin-right:6px}
+.h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;letter-spacing:-.02em;margin:34px 0 6px;font-weight:800}
+@media(max-width:899px){
+  .hero .feed{height:calc(100svh - 64px);min-height:560px;max-height:900px}
+  .hcopy{position:absolute;left:0;right:0;bottom:0;padding:90px max(5vw,16px) 26px;background:linear-gradient(180deg,rgb(6 7 10/0),rgb(6 7 10/.82) 38%,#06070a 80%)}
+  .hud .ts,.hud .q,.hud .bl,.hud .br{display:none}
+}
+@media(min-width:900px){
+  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) auto;align-items:center;gap:clamp(28px,5vw,72px);padding:clamp(30px,5vh,56px) max(5vw,calc((100vw - 1180px)/2 + 5vw))}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 70% at 75% 50%,rgb(206 1 14/.22),transparent 70%)}
+  .hero .feed{order:2;height:min(78vh,760px);aspect-ratio:9/16;border-radius:28px;border:1px solid rgb(255 255 255/.12);box-shadow:0 30px 80px rgb(0 0 0/.55)}
+}
+@media(prefers-reduced-motion:reduce){.fx::after,.hud .rec i,.eyebrow i{animation:none}.toast{transition:none}}
+
 </style>
 
 <header><div class="wrap bar">
@@ -237,13 +293,58 @@ async function connectSheet(){
   },{refetchInterval:60000});
 }
 
+const HK=[[2.0,1.7,39.4,15.6,22.5],[2.5,3.9,35.6,16.7,27.5],[3.0,5.6,33.8,16.7,30.3],[3.5,7.8,33.1,17.8,31.2],[4.0,21.1,32.5,17.8,31.2],[4.5,27.8,32.5,17.8,31.6],[5.0,37.8,32.8,18.9,31.2],[5.5,53.3,35.3,17.2,26.2],[6.0,58.3,34.4,16.7,25.6],[6.5,62.2,34.4,15.0,23.8],[7.0,66.7,33.8,15.6,23.1],[7.5,69.4,33.1,15.0,21.9],[8.0,71.1,32.8,15.0,20.9]];
+let heroRAF=0;
+function startHero(){
+  cancelAnimationFrame(heroRAF);
+  const v=document.getElementById('hvid'),feed=document.getElementById('feed');if(!v||!feed)return;
+  const det=document.getElementById('hdet'),toast=document.getElementById('htoast'),ts=document.getElementById('hts');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const p2=n=>String(n).padStart(2,'0');let lastSec=-1;
+  const place=t=>{let i=HK.findIndex(k=>k[0]>t);if(i<0)i=HK.length-1;const a=HK[Math.max(0,i-1)],b=HK[i],f=b[0]===a[0]?1:Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));
+    const q=[1,2,3,4].map(j=>a[j]+(b[j]-a[j])*f);
+    const W=feed.clientWidth,H=feed.clientHeight,k=Math.max(W/720,H/1280),vw=720*k,vh=1280*k,ox=(W-vw)/2,oy=(H-vh)/2;
+    det.style.transform=`translate(${ox+q[0]/100*vw}px,${oy+q[1]/100*vh}px)`;det.style.width=q[2]/100*vw+'px';det.style.height=q[3]/100*vh+'px'};
+  if(still){place(5);det.classList.add('on');toast.classList.add('on');}
+  else{v.play().catch(()=>{})}
+  const tick=()=>{if(!document.body.contains(v))return;
+    const d=new Date(),s=d.getSeconds();if(s!==lastSec){lastSec=s;ts.textContent=`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}  ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(s)}`}
+    if(!still){const t=v.currentTime;const on=t>=2&&t<7.95;det.classList.toggle('on',on);if(on)place(t);toast.classList.toggle('on',t>=2.7&&t<7.9)}
+    heroRAF=requestAnimationFrame(tick)};
+  tick();
+  v.addEventListener('playing',()=>feed.querySelector('.poster')?.remove(),{once:true});
+}
+
 function render(keep){
   const h=(location.hash||'').slice(1).split('-');
   const use=USE[h[0]]?h[0]:null,place=PL[h[1]]?h[1]:null;
   $('#back').hidden=!use;
   if(!use){
-    app.innerHTML=`<h1>¿Para dónde es la cámara?</h1><p class="lead">Elige y te mostramos las cámaras Wi-Fi que encajan.</p>
+    app.innerHTML=`<section class="hero" aria-label="Portada">
+      <div class="feed" id="feed">
+        <img class="poster" src="img/portada.webp" alt="" fetchpriority="high">
+        <video id="hvid" muted playsinline loop preload="auto" poster="img/portada.webp" aria-hidden="true"><source src="img/portada.mp4" type="video/mp4"></video>
+        <div class="fx"></div>
+        <div class="hud" aria-hidden="true">
+          <span class="rec"><i></i>REC</span><span class="cam">CAM 01 · PUERTA</span>
+          <span class="ts" id="hts"></span><span class="q">2K · VISIÓN NOCTURNA</span>
+          <b class="c tl"></b><b class="c tr"></b><b class="c bl"></b><b class="c br"></b>
+          <svg class="aim" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="20" stroke="#ff2433"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24"/></svg>
+          <div class="det" id="hdet"><span>PERSONA · 98 %</span></div>
+        </div>
+        <div class="toast" id="htoast" role="status"><img src="img/logo.webp" alt=""><div><small>ATS Cámaras · ahora</small><b>Persona detectada en la puerta</b></div></div>
+      </div>
+      <div class="hcopy">
+        <span class="eyebrow"><i></i>Tu casa, en vivo en tu celular</span>
+        <h1>Si pasa algo, <em>te enteras al instante.</em></h1>
+        <p class="hsub">Cámaras Wi-Fi que ves desde tu celular. Nosotros las instalamos y te las dejamos listas.</p>
+        <div class="hbtn"><button class="btn red" data-go="hogar">Para mi hogar</button><button class="btn ghost" data-go="negocio">Para mi negocio</button></div>
+        <ul class="trust"><li>+20 años instalando</li><li>Garantía de instalación 18 meses</li><li>Configuración gratis</li></ul>
+      </div>
+    </section>
+    <h2 class="h2">¿Para dónde es la cámara?</h2><p class="lead">Elige y te mostramos las cámaras Wi-Fi que encajan.</p>
     <div class="doors">${['hogar','negocio'].map(k=>`<button class="door" data-go="${k}" style="--lq:url(${LQ[PH[k][0]]})">${scene(k)}<span class="t"><b>${USE[k].t}</b><span>${k==='hogar'?'Familia, mascotas, la puerta de casa.':'Tienda, oficina, almacén o taller.'}</span><br><span class="go">Elegir ${USE[k].t.toLowerCase()} →</span></span></button>`).join('')}</div>`;
+    startHero();
   }else if(!place){
     app.innerHTML=`<div class="crumb"><b>${USE[use].t}</b></div><h1>¿Dónde la vas a instalar?</h1><p class="lead">Las de exterior resisten lluvia y polvo; las de interior son más compactas.</p>
     <div class="doors">${['in','out'].map(k=>`<button class="door" data-go="${use}-${k}" style="--lq:url(${LQ[PH[k][0]]})">${scene(use,k)}<span class="t"><b>${PL[k]}</b><span>${USE[use][k]}</span><br><span class="go">${P.filter(x=>x.w===k).length} cámaras →</span></span></button>`).join('')}</div>`;
