@@ -177,7 +177,8 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 .toast img{width:38px;height:38px;border-radius:10px;background:#fff;object-fit:contain;flex:none}
 .toast small{display:block;color:rgb(255 255 255/.65);font-size:12px}
 .toast b{display:block;font-size:15px;line-height:1.25}
-.hud .ts b{color:#ffd24a;font-weight:700}
+.hud .ts{left:14px;bottom:auto;top:40px;display:flex;align-items:baseline;gap:4px;padding:6px 12px 7px;border-radius:12px;background:rgb(0 0 0/.55);border:1px solid rgb(255 255 255/.18);backdrop-filter:blur(6px);color:#fff;font:700 clamp(26px,7.5vw,34px)/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em}
+.hud .ts i{font-style:normal;color:#ffd24a}.hud .ts small{font-size:.5em;font-weight:700;color:rgb(255 255 255/.85);margin-left:2px}
 .feed::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;box-shadow:inset 0 0 0 3px #ff1a2a,inset 0 0 70px 12px rgb(255 20 40/.55)}
 .feed.alarm::before{animation:alarm .5s steps(1) infinite}
 @keyframes alarm{0%{opacity:1}50%{opacity:.15}}
@@ -210,7 +211,6 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
   .hcopy{padding:4px max(5vw,16px) 30px}
   .hero h1{margin-top:8px}
   .hud .q,.hud .bl,.hud .br,.hud .tl,.hud .tr{display:none}
-  .hud .ts{left:18px;top:38px;bottom:auto;font-size:13px}
   .toast{top:auto;bottom:20px;transform:translate(-50%,170%)}
   .snd{top:9px}
   .hud .cam{display:none}
@@ -337,7 +337,7 @@ function startHero(){
   else{v.play().catch(()=>{})}
   const tick=()=>{if(!document.body.contains(v))return;
     const d=new Date(),el=Math.floor((Date.now()-t0)/1000);if(el!==lastSec){lastSec=el;const x=(BASE+el)%86400,hh=Math.floor(x/3600),mm=Math.floor(x/60)%60,ss=x%60;
-      ts.innerHTML=`${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()} · <b>${p2(hh%12||12)}:${p2(mm)}:${p2(ss)} ${hh<12?'a. m.':'p. m.'}</b>`}
+      ts.innerHTML=`${p2(hh%12||12)}:${p2(mm)}<i>:${p2(ss)}</i> <small>${hh<12?'a. m.':'p. m.'}</small>`}
     if(!still){const t=v.currentTime;const on=t>=2&&t<7.95;det.classList.toggle('on',on);if(on)place(t);const al=t>=2.7&&t<7.9;toast.classList.toggle('on',al);feed.classList.toggle('alarm',al);if(al&&!wasOn)siren();wasOn=al}
     heroRAF=requestAnimationFrame(tick)};
   tick();
