@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catálogo ATS · Cámaras Wi-Fi</title>
+<meta name="description" content="Cámaras de seguridad Wi-Fi para hogar y negocio. Automatic Systems SRL · Jr Huallaga 298 - Centro · WhatsApp 967 580 181.">
+<meta name="theme-color" content="#ce010e">
+<link rel="icon" href="img/logo.png">
+<link rel="apple-touch-icon" href="img/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catálogo ATS · Cámaras Wi-Fi">
+<meta property="og:description" content="Elige tu cámara para hogar o negocio y arma tu cotización.">
+<meta property="og:image" content="https://yahirleongonzales.github.io/catalogo-ats/img/og.jpg">
+<meta property="og:url" content="https://yahirleongonzales.github.io/catalogo-ats/">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: herramienta de venta que el instalador muestra en la visita
+   IDEA el mostrador de una tienda de seguridad: elegir paso a paso y llevarse la cotización
+   PICTURE escenas dibujadas de hogar y negocio, de día y de noche, como puertas de entrada
+   COLOUR blanco, tinta negra, rojo ATS #CE010E, verde disponible, ámbar a pedido
+   TYPE Rubik 800 títulos + Rubik 400 texto
+   LAYOUT laptop: dos escenas grandes lado a lado; teléfono: escenas apiladas, lista en una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#5f5f66,#a8a8b0);--line:light-dark(#e6e6ea,#2a2a30);--card:light-dark(#f6f6f8,#18181c);--red:#ce010e;--redsoft:light-dark(#fde8e9,#3a0d10);--ok:light-dark(#0b7a3b,#4fd08a);--okbg:light-dark(#e4f5eb,#10301f);--wait:light-dark(#9a5b00,#ffb84d);--waitbg:light-dark(#fff2dc,#3a2a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;margin:0;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.bar{display:flex;align-items:center;gap:12px;min-height:64px}
+.bar img{width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff}
+.brand{font-weight:800;line-height:1.1}.brand small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.back{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:44px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;padding-block:14px 0;font-size:14px;color:var(--soft)}
+.crumb b{color:var(--ink)}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 6px;font-weight:800}
+.lead{color:var(--soft);margin:0 0 22px;max-width:60ch}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:40px}
+.door{border:0;padding:0;text-align:left;border-radius:22px;overflow:hidden;background:#111;position:relative;height:clamp(260px,34vw,400px);outline:2px solid transparent;transition:transform .15s,outline-color .15s}
+.door:hover,.door:focus-visible{outline-color:var(--red);transform:translateY(-2px)}
+.door::before{content:"";position:absolute;inset:-24px;background:var(--lq) center/cover;filter:blur(16px)}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .35s}
+.door:hover img{transform:scale(1.04)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/0) 35%,rgb(10 10 12/.55) 62%,rgb(10 10 12/.92) 100%)}
+.door .t{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:20px 22px 22px;color:#fff}
+.door .t b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.door .t span{color:rgb(255 255 255/.88);font-size:16px}
+.door .go{display:inline-block;margin-top:12px;background:var(--red);color:#fff;border-radius:999px;padding:9px 18px;font-weight:500;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 15px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding-bottom:140px}
+.cam{border:1px solid var(--line);background:var(--bg);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0}
+.cam:hover{border-color:var(--red)}
+.ph{aspect-ratio:1/1;background:#fff;display:grid;place-items:center;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover}
+.tier{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;border-radius:8px;padding:3px 9px}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb .m{font-size:13px;color:var(--soft)}.cb b{font-size:18px;line-height:1.2}
+.feats{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}.feats span{background:var(--card);border-radius:6px;padding:3px 8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
+.price{font-size:22px;font-weight:800;white-space:nowrap}
+.st{font-size:13px;font-weight:500;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.wait{background:var(--waitbg);color:var(--wait)}
+.empty{padding:30px;border:1px dashed var(--line);border-radius:16px;color:var(--soft)}
+dialog{border:0;padding:0;border-radius:24px;width:min(920px,calc(100vw - 24px));max-height:calc(100svh - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dl .ph{aspect-ratio:auto;min-height:320px}
+.dt{padding:24px;display:flex;flex-direction:column;gap:10px}
+.dt h2{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.08;letter-spacing:-.02em}
+.dt ul{margin:4px 0;padding-left:20px}.dt li{margin:4px 0}
+.why{background:var(--redsoft);border-radius:14px;padding:12px 14px;font-size:15px}
+.btn{border:0;border-radius:14px;padding:14px 18px;min-height:48px;font-weight:500;font-size:16px;text-align:center;text-decoration:none;display:block}
+.btn.red{background:var(--red);color:#fff}.btn.out{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgb(0 0 0/.65);color:#fff;font-size:22px;z-index:2}
+.quote{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--ink);color:var(--bg);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px))}
+.quote .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.quote .sum{flex:1;min-width:180px}.quote .sum b{font-size:20px}
+.quote .btn{padding:11px 16px;min-height:44px}
+.qlist{font-size:14px;opacity:.8}
+.note{font-size:13px;color:var(--soft);padding-block:6px 20px}#sync[data-ok='1']{color:var(--ok);font-weight:500}#sync[data-ok='1']::before{content:'● '}
+.dl .ph img{position:absolute;inset:0;object-fit:contain}
+.qd{width:min(820px,calc(100vw - 20px));background:#ececef;padding:0}
+.paper{color-scheme:light;background:#fff;color:#18181b;margin:14px;border-radius:14px;overflow:hidden;box-shadow:0 1px 0 rgb(0 0 0/.06);position:relative}
+.paper::after{content:"";position:absolute;right:-70px;bottom:-70px;width:260px;height:260px;border-radius:50%;border:14px solid #fbeaec;box-shadow:inset 0 0 0 40px #fff,inset 0 0 0 52px #fbeaec;pointer-events:none}
+.paper>*{position:relative;z-index:1}
+.pband{height:8px;background:#ce010e}
+.phead{display:flex;justify-content:space-between;gap:16px;padding:18px 20px 14px;flex-wrap:wrap}
+.pbrand{display:flex;gap:12px;align-items:center}.pbrand img{width:64px;height:64px;object-fit:contain}
+.pbrand b{display:block;font-size:18px;letter-spacing:-.01em}.pbrand span{display:block;font-size:13px;color:#71717a}
+.pnum{background:#ce010e;color:#fff;border-radius:12px;padding:12px 16px;min-width:200px;display:flex;flex-direction:column;gap:2px}
+.pnum b{font-size:20px;letter-spacing:.02em}.pnum span{font-size:13px;opacity:.92}
+.pcli{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:0 20px 6px;background:#f6f6f8;border-radius:12px;padding:10px 12px}
+.pcli label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#71717a;font-weight:500}
+.psec{margin:14px 20px 4px;padding:7px 10px;background:#18181b;color:#fff;border-radius:8px;font-weight:700;font-size:14px}.psec em{font-style:normal;font-weight:400;opacity:.75}
+.prow{display:grid;grid-template-columns:48px minmax(0,1fr) auto 96px;gap:10px;align-items:center;margin:0 20px;padding:8px 6px;border-bottom:1px solid #ececef}
+.prow img{width:48px;height:48px;object-fit:contain;background:#fff}
+.pd b{display:block;font-size:15px}.pd small{display:block;font-size:12.5px;color:#71717a}
+.pt{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pempty{margin:8px 20px;color:#71717a}
+.phd,.psv{display:grid;grid-template-columns:minmax(0,1fr) 70px 96px 96px 36px;gap:8px;align-items:center;margin:0 20px;padding:4px 6px}
+.phd{font-size:12px;color:#71717a;font-weight:600}.phd span:nth-child(n+2){text-align:right}
+.psv{border-bottom:1px solid #ececef;padding-block:6px}
+.paper input[type=text],.paper input[type=number],.paper input[type=tel],.paper textarea{background:#fff;color:#18181b;border:1px solid #d4d4d8;border-radius:8px;padding:8px 9px;font-size:16px}
+.paper input[type=number]{text-align:right}
+.psv input[type=number]:placeholder-shown{background:#fff7e0;border-color:#f0c36b}
+.padd{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:2px 20px 0}.padd span{font-size:12.5px;color:#9a5b00}
+.pconf{margin:6px 20px 0}.pconf b{color:#0b7a3b}
+.pfoot{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;margin:16px 20px 20px;align-items:start}
+.pcond{display:flex;flex-direction:column;gap:8px;font-size:13px;color:#52525b}.pcond p{margin:0}
+.pf2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pf2 label,.paper .lb{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#71717a}
+.ptot{display:flex;flex-direction:column;gap:6px;font-variant-numeric:tabular-nums}
+.ptot div{display:flex;justify-content:space-between;gap:12px}.ptot div:nth-child(-n+2){color:#71717a;font-size:14px}
+.ptot .sep{border-top:1px solid #e4e4e7;padding-top:6px}
+.ptot .grand{background:#ce010e;color:#fff;border-radius:10px;padding:10px 12px;font-size:20px;font-weight:800}
+.ptot .adel{color:#ce010e;font-weight:600;font-size:14px}
+.paper .ck{color:#18181b}.paper .stp{border-color:#d4d4d8}.paper .stp button{color:#18181b}.paper .rm{border-color:#d4d4d8;color:#18181b}
+.qact{padding:0 14px 16px;display:flex;flex-direction:column;gap:10px}
+.qd .x{background:#18181b}
+.stp{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.stp button{width:34px;height:34px;border:0;background:none;font-size:18px}.stp span{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.ck{display:flex;align-items:center;gap:8px;font-size:15px}.ck input{width:20px;height:20px;accent-color:#ce010e}
+textarea{min-height:56px;resize:vertical;font:inherit}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.msg{font-size:14px;border-radius:10px;padding:10px 12px;background:#fff;color:#18181b}.msg[data-k=ok]{background:#e4f5eb;color:#0b7a3b}.msg[data-k=err]{background:#fde8e9}
+.lnk{border:0;background:none;color:#ce010e;font-weight:600;padding:6px 0;text-align:left}
+.rm{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:none;font-size:18px}
+.btn[disabled]{opacity:.5}
+input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
+@media(max-width:620px){.paper{margin:8px}.phead{padding:16px 14px 10px}.pnum{min-width:0;flex:1}.pcli{grid-template-columns:1fr;margin:0 14px 6px}.psec,.prow,.phd,.psv,.padd,.pconf{margin-left:14px;margin-right:14px}
+.prow{grid-template-columns:44px minmax(0,1fr) auto}.prow .pt{grid-column:2/-1}
+.phd{display:none}.psv{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px}.psv input[type=text]{grid-column:1/-1}.psv .pt{grid-column:1/3;text-align:left}
+.pfoot{grid-template-columns:1fr;margin:14px}.qact{padding:0 8px 14px}}
+@media(max-width:720px){.dl{grid-template-columns:1fr}.dl .ph{min-height:0;height:34svh}}
+@media(max-width:560px){.doors{grid-template-columns:1fr;gap:12px}.door{height:clamp(220px,58vw,280px)}.grid{grid-template-columns:minmax(0,1fr);gap:12px}.cam{display:grid;grid-template-columns:118px minmax(0,1fr)}.cam .ph{aspect-ratio:auto;height:100%;min-height:150px}.cam .ph img{object-position:50% 50%}.tier{font-size:11px;left:6px;top:6px;padding:2px 6px}.cb{padding:12px}.cb b{font-size:16px}.feats span:nth-child(2){display:none}.price{font-size:19px}.row{flex-wrap:wrap;gap:6px}}
+@media(prefers-reduced-motion:reduce){.door,.door img{transition:none}}
+</style>
+
+<header><div class="wrap bar">
+  <img src="img/logo.webp" alt="ATS" width="44" height="44">
+  <div class="brand">Automatic Systems<small>Catálogo de cámaras Wi-Fi</small></div>
+  <button class="back" id="back" hidden>← Atrás</button>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<dialog id="dlg"></dialog>
+<dialog id="qdlg" class="qd"></dialog>
+<div class="quote" id="quote" hidden><div class="in">
+  <div class="sum"><b id="qtot">S/ 0</b> · <span id="qn">0 equipos</span><div class="qlist" id="qlist"></div></div>
+  <button class="btn out" id="qclear" style="color:var(--ink)">Vaciar</button>
+  <button class="btn red" id="qopen">Armar cotización →</button>
+</div></div>
+
+<script>
+{
+const WA='51967580181';
+const P=[
+{id:'ranger2-pro-3mp',n:'IMOU Ranger 2 Pro',v:'2K · 3MP',w:'in',p:99,s:1,mp:3,l:1,g:1,f:['Gira 360°','Visión nocturna a color','Llamada con un toque']},
+{id:'h6c-pro-2mp',n:'EZVIZ H6c Pro',v:'Full HD · 2MP',w:'in',p:109,s:1,mp:2,l:1,g:1,f:['Gira 340° y 55°','Detección de personas','Visión nocturna hasta 10 m']},
+{id:'h6c-g1-2k',n:'EZVIZ H6c G1',v:'2K · 3MP',w:'in',p:109,s:2,mp:3,l:1,g:1,f:['Gira 360°','Visión nocturna','Mírala desde tu celular']},
+{id:'hero-a1',n:'Dahua Hero A1',v:'3MP',w:'in',p:109,s:3,mp:3,l:1,g:1,f:['Gira y sigue el movimiento','Habla por la cámara','Modo privacidad']},
+{id:'ranger2-pro-5mp',n:'IMOU Ranger 2 Pro',v:'5MP',w:'in',p:139,s:1,mp:5,l:1,g:1,f:['Gira 360°','Más nitidez: 5MP','Visión nocturna']},
+{id:'h6c-g1-3k',n:'EZVIZ H6c G1',v:'3K · 5MP',w:'in',p:169,s:1,mp:5,l:1,g:1,f:['Vista panorámica 360°','Resolución 3K','Visión nocturna']},
+{id:'h6c-g1-4k',n:'EZVIZ H6c G1',v:'4K · 8MP',w:'in',p:179,s:1,mp:8,l:1,g:1,f:['Resolución 4K','Gira 340° y 55°','Visión nocturna']},
+{id:'hero-dual-d1',n:'Dahua Hero Dual D1',v:'Doble lente · 10MP',w:'in',p:199,s:1,mp:10,l:2,g:1,f:['Dos lentes en una cámara','Gira para seguir la escena','10MP en total']},
+{id:'ranger2-dual',n:'IMOU Ranger 2 Dual',v:'Doble lente · 10MP',w:'in',p:209,s:1,mp:10,l:2,g:1,f:['Dos lentes: cerca y lejos','Gira 360°','10MP en total']},
+{id:'h8c-pro',n:'EZVIZ H8c Pro',v:'2K · 3MP',w:'out',p:189,s:2,mp:3,l:1,g:1,f:['Panorámica 360°','Visión nocturna a color','Seguimiento con IA']},
+{id:'picoo-a2',n:'Dahua Picoo A2',v:'3K · 5MP',w:'out',p:199,s:1,mp:5,l:1,g:1,f:['Gira para cubrir todo','Para exterior, todo clima','Wi-Fi 6']},
+{id:'picoo-dual-d1',n:'Dahua Picoo Dual D1',v:'Doble lente · 5MP + 5MP',w:'out',p:199,s:0,mp:10,l:2,g:1,f:['Dos lentes en una cámara','Para exterior, todo clima','Wi-Fi 6']},
+{id:'bullet-d1',n:'Dahua Bullet D1',v:'5MP · lente fija',w:'out',p:219,s:1,mp:5,l:1,g:0,f:['Ángulo amplio fijo','Disuasión activa con luz','Para exterior']},
+{id:'h9c-dual',n:'EZVIZ H9c Dual',v:'Doble lente · 10MP',w:'out',p:279,s:2,mp:10,l:2,g:1,f:['Vista fija + giratoria','Sirena y luz disuasiva','Resiste lluvia y polvo']},
+{id:'cruiser-triple',n:'IMOU Cruiser Triple',v:'Tres lentes · 11MP',w:'out',p:309,s:1,mp:11,l:3,g:1,f:['Tres lentes en una cámara','Visión nocturna a color','Gira para seguir la escena']},
+{id:'cruiser-pano-z',n:'IMOU Cruiser Pano Z',v:'Cuatro lentes · 13MP',w:'out',p:359,s:1,mp:13,l:4,g:1,f:['Cuatro lentes y zoom','Detecta personas y vehículos','Wi-Fi 6 doble banda']}];
+const SD={id:'microsd-64',n:'MicroSD HIKSEMI Neo Lux',v:'64 GB',p:59,s:4,f:['Graba lo que ve tu cámara','Hasta 100 MB/s','Clase V30']};
+const ALL=[...P,SD];
+const USE={hogar:{t:'Hogar',in:'Mira a tus hijos, mascotas o adultos mayores desde tu celular.',out:'Vigila la puerta, el patio y la cochera, de día y de noche.'},
+negocio:{t:'Negocio',in:'Controla la caja, el mostrador y el almacén desde cualquier lugar.',out:'Cuida la entrada y la fachada de tu local, incluso de noche.'}};
+const PL={in:'Interior',out:'Exterior'};
+const FIL=[['all','Todas'],['g','Gira 360°'],['l','Doble lente o más'],['mp','5MP o más']];
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sol=n=>'S/ '+n;
+let fil='all',cart={};
+try{cart=JSON.parse(localStorage.getItem('ats-cot')||'{}')||{}}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem('ats-cot',JSON.stringify(cart))}catch(e){}};
+const stock=x=>x.s>0?'<span class="st ok">Disponible hoy</span>':'<span class="st wait">A pedido</span>';
+
+const PH={hogar:['foto-hogar','50% 45%'],negocio:['foto-negocio','45% 50%'],in:['foto-interior','40% 55%'],out:['foto-exterior','50% 40%']};
+const LQ={"foto-hogar": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZwDImBxM1TMR6cXzgRWQS9YAAP67U4C+w+RE25VXI8qbRMowf/vQrUDOAmQo54Wq3VLxmKuPuTCvCHcQZ2xanLn4o6k3OMhR6IgsaYR/fYHwB134e9nhsrK338DEJBqb3p9ZgB/UFOxqXeRHgkJ14ABfWNwA", "foto-negocio": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdAYwSxdVcu/pTJUVDl5AA/rH3LYASDr+gjdOFy+8KhxwIPO7PA3jczJt0i+5SUMPIfa5On2jTgMGrKA/yGsIIjh4V3OQvMyXr6Y+vvmCNAU3E9FTau1EYV1cNPDNv7uqpCSF+NOinCfguJU3ytpAL0v+vpn6/MMRu79oWGZVqp+W6SI67x4sUI78Ki9ipJJMJSYLON+1yqvgPKZ3NnimKuVW7vbUIg+R4eK5ev5AA", "foto-interior": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAwBACdASoYAA4APu1mqk4ppaOiMAgBMB2JagCdMoAluA4Ee5+0g/gFiQAA/tApvY+/21XfSuTbh3juguGQw6rw0HrDFrvK+3XutEf5M7uD0+tqmMhgsinkybeETWM6o7PPln/pJ4XASEevYdz+si5x6p98mImAnH3J8Wm5xAzMrYgXYs4YQOEL1+5fAGHhUxo/3k041O7qQeAA", "foto-exterior": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADwAwCdASoYABAAPu1kq04ppaQiMAgBMB2JZwAAQy5Co1I7KzJ3a6BAAP7uoFw536CBPEIDE1EqEApNoiG4LMUZLs2HcR10hDXNHo5d53MH1zzD+VmVvKK+d38fCHmDAAM2SwkgXDAw51e5M/M/qj65SBMAb4n+KONmP20B37ADexngAAA="};
+function scene(kind,place){
+  const [f,pos]=PH[place||kind];
+  return `<img src="img/${f}.webp" alt="" decoding="async" fetchpriority="high" style="object-position:${pos}">`;
+}
+
+const MODEL={"ranger2-pro-3mp": "IPC-S2EN-3R1S", "h6c-pro-2mp": "CS-H6C-R105-1L2WF", "h6c-g1-2k": "CS-H6C-R220-1L3WFL", "hero-a1": "DH-H3A", "ranger2-pro-5mp": "IPC-S2EN-5R1S", "h6c-g1-3k": "CS-H6C-R200-1Q5WFL", "h6c-g1-4k": "CS-H6C-R200-8H8WFL", "hero-dual-d1": "DH-H5D-5F", "ranger2-dual": "IPC-S20EN-10M0S", "h8c-pro": "CS-H8C-R200-1K3WKFL", "picoo-a2": "DH-P5AS-PV", "picoo-dual-d1": "DH-P5D-5F-PV", "bullet-d1": "DH-F5D-PV", "h9c-dual": "CS-H9C-R105-8H55WFL", "cruiser-triple": "IPC-S7UN-11M0WED", "cruiser-pano-z": "IPC-S76DN-13M0N", "microsd-64": "HK-HS-TF-D3/64G"};
+const SHEET={id:'',range:"'Catálogo web'!A:E"};
+let live=null;
+function applySheet(payload){
+  const v=(payload&&(payload.values||(payload.content&&payload.content.values)))||null;
+  if(!Array.isArray(v)||v.length<2)return false;
+  const head=v[0].map(x=>String(x).toLowerCase());
+  const iM=head.findIndex(h=>h.startsWith('modelo')),iP=head.findIndex(h=>h.startsWith('precio')),iS=head.findIndex(h=>h.startsWith('stock'));
+  if(iM<0||iP<0||iS<0)return false;
+  const byModel={};v.slice(1).forEach(r=>{if(r[iM])byModel[String(r[iM]).trim()]=r});
+  let n=0;const before=ALL.map(x=>x.p+'/'+x.s).join();
+  ALL.forEach(x=>{const r=byModel[MODEL[x.id]];if(!r)return;
+    let t=String(r[iP]??'').replace(/[^0-9.,]/g,'');t=t.includes('.')?t.replace(/,/g,''):t.replace(',','.');const p=parseFloat(t);const st=parseInt(String(r[iS]??'').replace(/[^0-9-]/g,''),10);
+    if(isFinite(p)&&p>0){x.p=Math.round(p*100)/100;n++}
+    if(isFinite(st))x.s=st;});
+  return n>0?(ALL.map(x=>x.p+'/'+x.s).join()!==before?'changed':'same'):false;
+}
+function setSync(t,ok){const el=document.getElementById('sync');if(!el)return;el.textContent=t;el.dataset.ok=ok?'1':'0'}
+async function connectSheet(){
+  let mcp=null;try{mcp=await window.claude?.use?.('mcp')}catch(e){}
+  if(!mcp){setSync('Stock sujeto a confirmación por WhatsApp',false);return}
+  setSync('Conectando con la hoja de precios…',false);
+  mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SHEET.id,range:SHEET.range},ev=>{
+    if(ev.type==='data'){
+      const r=applySheet(ev.result.payload);if(r){live=ev.result.cache?.storedAt||Date.now();const d=new Date(live);
+        setSync('Precios y stock al día · '+d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'}),true);
+        if(r==='changed'){const y=window.scrollY;render(true);window.scrollTo(0,y)}}
+      else setSync('La hoja no tiene el formato esperado: se muestran los precios guardados',false);
+    }else{const c=ev.error&&ev.error.code;
+      const m={server_not_connected:'Conecta Google Sheets en Configuración → Conectores para ver precios al día',needs_reauth:'Vuelve a conectar Google Sheets en Configuración → Conectores',not_in_manifest:'Sin permiso para leer la hoja: se muestran los precios guardados',approval_required:'Falta aprobar el acceso a la hoja: se muestran los precios guardados',tool_error:'No se pudo leer la hoja (revisa el acceso): se muestran los precios guardados'}[c]||'Sin conexión con la hoja: se muestran los precios guardados';
+      setSync(m,false)}
+  },{refetchInterval:60000});
+}
+
+function render(keep){
+  const h=(location.hash||'').slice(1).split('-');
+  const use=USE[h[0]]?h[0]:null,place=PL[h[1]]?h[1]:null;
+  $('#back').hidden=!use;
+  if(!use){
+    app.innerHTML=`<h1>¿Para dónde es la cámara?</h1><p class="lead">Elige y te mostramos las cámaras Wi-Fi que encajan.</p>
+    <div class="doors">${['hogar','negocio'].map(k=>`<button class="door" data-go="${k}" style="--lq:url(${LQ[PH[k][0]]})">${scene(k)}<span class="t"><b>${USE[k].t}</b><span>${k==='hogar'?'Familia, mascotas, la puerta de casa.':'Tienda, oficina, almacén o taller.'}</span><br><span class="go">Elegir ${USE[k].t.toLowerCase()} →</span></span></button>`).join('')}</div>`;
+  }else if(!place){
+    app.innerHTML=`<div class="crumb"><b>${USE[use].t}</b></div><h1>¿Dónde la vas a instalar?</h1><p class="lead">Las de exterior resisten lluvia y polvo; las de interior son más compactas.</p>
+    <div class="doors">${['in','out'].map(k=>`<button class="door" data-go="${use}-${k}" style="--lq:url(${LQ[PH[k][0]]})">${scene(use,k)}<span class="t"><b>${PL[k]}</b><span>${USE[use][k]}</span><br><span class="go">${P.filter(x=>x.w===k).length} cámaras →</span></span></button>`).join('')}</div>`;
+  }else{
+    let L=P.filter(x=>x.w===place).sort((a,b)=>a.p-b.p);
+    const n=L.length;L=L.map((x,i)=>({...x,tier:i<n/3?'Económica':i<2*n/3?'Intermedia':'Completa'}));
+    const V=L.filter(x=>fil==='all'||(fil==='g'&&x.g)||(fil==='l'&&x.l>1)||(fil==='mp'&&x.mp>=5));
+    app.innerHTML=`<div class="crumb"><span>${USE[use].t}</span> › <b>${PL[place]}</b></div>
+    <h1>Cámaras de ${PL[place].toLowerCase()} para tu ${use==='hogar'?'hogar':'negocio'}</h1><p class="lead">${USE[use][place]} Ordenadas de la más económica a la más completa.</p>
+    <div class="chips">${FIL.map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${fil===k}">${t}</button>`).join('')}</div>
+    <div class="grid">${V.length?V.map(x=>`<button class="cam" data-id="${x.id}"><span class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}" width="300" height="300" decoding="async"><span class="tier">${x.tier}</span></span>
+      <span class="cb"><span class="m">${esc(x.v)}</span><b>${esc(x.n)}</b><span class="feats">${x.f.slice(0,2).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
+      <span class="row"><span class="price">${sol(x.p)}</span>${stock(x)}</span></span></button>`).join(''):'<div class="empty">No hay cámaras con ese filtro. Prueba con “Todas”.</div>'}</div>`;
+  }
+  if(!keep)window.scrollTo(0,0);quote();
+}
+
+function open(id){
+  const x=ALL.find(y=>y.id===id);if(!x)return;
+  const h=(location.hash||'').slice(1).split('-'),use=USE[h[0]],pl=h[1];
+  const msg=encodeURIComponent(`Hola, me interesa la ${x.n} (${x.v}) de ${sol(x.p)}. ¿Me ayudas?`);
+  dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="dl"><div class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}"></div>
+  <div class="dt"><span class="m" style="color:var(--soft)">${esc(x.v)}</span><h2>${esc(x.n)}</h2>
+  <div class="row" style="margin:0;padding:0"><span class="price" style="font-size:30px">${sol(x.p)}</span>${stock(x)}</div>
+  <ul>${x.f.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  ${use&&pl&&x.w?`<div class="why"><b>Para tu ${use.t.toLowerCase()}:</b> ${USE[h[0]][pl]}</div>`:''}
+  ${x.s>0?'':'<div class="why" style="background:var(--waitbg)">No la tenemos en tienda hoy: la pedimos y te avisamos la fecha de entrega.</div>'}
+  <button class="btn red" data-add="${x.id}">${cart[x.id]?'Agregar otra a la cotización':'Agregar a la cotización'}</button>
+  ${x.id!==SD.id?`<button class="btn out" data-add="${SD.id}">+ Memoria microSD 64 GB · ${sol(SD.p)}</button>`:''}
+  <a class="btn out" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Consultar por WhatsApp · 967 580 181</a></div></div>`;
+  dlg.showModal();$('#dx').onclick=()=>dlg.close();
+}
+
+function quote(){
+  const ids=Object.keys(cart).filter(k=>cart[k]>0&&ALL.some(x=>x.id===k));
+  $('#quote').hidden=!ids.length;if(!ids.length)return;
+  let tot=0,n=0,lines=[];
+  ids.forEach(k=>{const x=ALL.find(y=>y.id===k),q=cart[k];tot+=x.p*q;n+=q;lines.push(`${q} × ${x.n} ${x.v} — ${sol(x.p*q)}${x.s>0?'':' (a pedido)'}`)});
+  $('#qtot').textContent=sol(tot);$('#qn').textContent=n+(n===1?' equipo':' equipos');
+  $('#qlist').textContent=ids.map(k=>cart[k]+'× '+ALL.find(y=>y.id===k).n).join(' · ');
+}
+
+
+const EMP={rs:'Automatic Systems SRL',ruc:'20481708894',wa:'967 580 181',ig:'@automatic_systems_ats',dir:'Jr Huallaga 298 - Centro'};
+const PIN='<svg width="11" height="14" viewBox="0 0 24 30" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 30 12 30s12-9.6 12-18.3C24 5.2 18.6 0 12 0z" fill="#ce010e"/><circle cx="12" cy="11.5" r="4.5" fill="#fff"/></svg>';
+const SV0=()=>[{d:'Cable (metros)',q:'',p:''},{d:'Canaletas y accesorios',q:'1',p:''},{d:'Mano de obra de instalación',q:'1',p:''}];
+let Q={cli:'',tel:'',notas:'',val:7,igv:true,adel:50,conf:true,sv:SV0(),num:null};
+try{const o=JSON.parse(localStorage.getItem('ats-q2')||'{}');if(o&&typeof o==='object')Object.assign(Q,o);if(!Array.isArray(Q.sv))Q.sv=SV0()}catch(e){}
+const saveQ=()=>{try{localStorage.setItem('ats-q2',JSON.stringify(Q))}catch(e){}};
+const money=n=>'S/ '+(Math.round(n*100)/100).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)&&n>=0?n:0};
+const hasP=s=>String(s.p??'').trim()!==''&&num(s.p)>0&&num(s.q)>0;
+function calc(){
+  const eq=Object.keys(cart).filter(k=>cart[k]>0).map(k=>{const x=ALL.find(y=>y.id===k);return x?{x,q:cart[k],t:x.p*cart[k]}:null}).filter(Boolean);
+  const sv=Q.sv.filter(s=>String(s.d||'').trim()&&hasP(s)).map(s=>({d:String(s.d).trim(),q:num(s.q),p:num(s.p),t:num(s.q)*num(s.p)}));
+  const se=eq.reduce((a,b)=>a+b.t,0),ss=sv.reduce((a,b)=>a+b.t,0),sub=se+ss,igv=Q.igv?sub*.18:0,tot=sub+igv;
+  return {eq,sv,se,ss,sub,igv,tot,adel:tot*Math.min(100,num(Q.adel))/100};
+}
+function qmsg(t,k){const el=document.getElementById('qmsg');if(!el)return;el.hidden=!t;el.textContent=t||'';el.dataset.k=k||''}
+function waText(c){
+  return `*Cotización${Q.num?' '+Q.num:''} – ${EMP.rs}*\n${Q.cli?'Cliente: '+Q.cli+'\n':''}\n*Equipos*\n`
+  +c.eq.map(e=>`${e.q} × ${e.x.n} ${e.x.v} — ${money(e.t)}${e.x.s>0?'':' (a pedido)'}`).join('\n')
+  +(c.sv.length?'\n\n*Instalación y materiales*\n'+c.sv.map(s=>`${s.q} × ${s.d} — ${money(s.t)}`).join('\n'):'')
+  +(Q.conf?'\nConfiguración en el celular — Gratis':'')
+  +`\n\nSubtotal: ${money(c.sub)}`+(Q.igv?`\nIGV 18 %: ${money(c.igv)}`:'')+`\n*Total: ${money(c.tot)}*`
+  +(num(Q.adel)>0?`\nAdelanto ${num(Q.adel)} %: ${money(c.adel)}`:'')
+  +`\n\nVálida por ${num(Q.val)} días. Garantía: 6 meses en cámaras y 1 año en la instalación.\nDirección: ${EMP.dir}\nWhatsApp: ${EMP.wa}`;
+}
+function paintTotals(){
+  const c=calc(),T=document.getElementById('ptot');if(!T)return;
+  T.innerHTML=`<div><span>Equipos</span><span>${money(c.se)}</span></div><div><span>Instalación y materiales</span><span>${money(c.ss)}</span></div><div class="sep"><span>Subtotal</span><span>${money(c.sub)}</span></div>${Q.igv?`<div><span>IGV 18 %</span><span>${money(c.igv)}</span></div>`:''}<div class="grand"><span>TOTAL</span><span>${money(c.tot)}</span></div>${num(Q.adel)>0?`<div class="adel"><span>Adelanto ${num(Q.adel)} % (materiales)</span><span>${money(c.adel)}</span></div>`:''}`;
+  Q.sv.forEach((s,i)=>{const el=document.getElementById('svt'+i);if(el)el.textContent=hasP(s)?money(num(s.q)*num(s.p)):'—'});
+  const d=String(Q.tel||'').replace(/\D/g,''),w=document.getElementById('qwa');
+  if(w)w.href='https://wa.me/'+(d.length>=9?'51'+d.slice(-9):'')+'?text='+encodeURIComponent(waText(c));
+  const b=document.querySelector('[data-qpdf]');if(b)b.disabled=!(c.eq.length+c.sv.length);
+  const pend=Q.sv.filter(s=>String(s.d||'').trim()&&!hasP(s)).length,h=document.getElementById('svhint');
+  if(h)h.textContent=pend?`${pend} línea${pend>1?'s':''} sin precio: no se incluye${pend>1?'n':''} hasta que pongas cantidad y precio.`:'';
+}
+function drawQ(){
+  const c=calc(),d=document.getElementById('qdlg'),hoy=new Date(),ven=new Date(hoy.getTime()+num(Q.val)*864e5);
+  d.innerHTML=`<button class="x" data-qx aria-label="Cerrar">×</button>
+  <div class="paper">
+    <div class="pband"></div>
+    <div class="phead"><div class="pbrand"><img src="img/logo.webp" alt="ATS"><div><b>${EMP.rs}</b><span>RUC ${EMP.ruc}</span><span>${PIN}${EMP.dir}</span><span>WhatsApp ${EMP.wa}</span></div></div>
+      <div class="pnum"><b>COTIZACIÓN</b><span>N.º ${esc(Q.num||'se asigna al guardar')}</span><span>Fecha ${hoy.toLocaleDateString('es-PE')} · válida hasta ${ven.toLocaleDateString('es-PE')}</span></div></div>
+    <div class="pcli"><label>Cliente<input type="text" id="qcli" value="${esc(Q.cli)}" placeholder="Nombre o empresa"></label><label>Teléfono<input type="tel" id="qtel" value="${esc(Q.tel)}" placeholder="Opcional"></label></div>
+    <div class="psec">Equipos</div>
+    ${c.eq.length?c.eq.map(e=>`<div class="prow"><img src="img/${e.x.id}.webp" alt=""><span class="pd"><b>${esc(e.x.n)}</b><small>${esc(e.x.v)}${e.x.s>0?'':' · a pedido'} · ${money(e.x.p)} c/u</small></span>
+      <span class="stp"><button data-qm="${e.x.id}" aria-label="Quitar uno">−</button><span>${e.q}</span><button data-qp="${e.x.id}" aria-label="Agregar uno">+</button></span><span class="pt">${money(e.t)}</span></div>`).join(''):'<div class="pempty">Agrega cámaras desde el catálogo.</div>'}
+    <div class="psec">Instalación y materiales <em>· completa el técnico</em></div>
+    <div class="phd"><span>Concepto</span><span>Cant.</span><span>Precio c/u</span><span>Total</span><span></span></div>
+    ${Q.sv.map((s,i)=>`<div class="psv"><input type="text" id="svd${i}" value="${esc(s.d)}" placeholder="Concepto" aria-label="Concepto"><input type="number" inputmode="decimal" id="svq${i}" min="0" step="1" value="${esc(s.q)}" placeholder="0" aria-label="Cantidad"><input type="number" inputmode="decimal" id="svp${i}" min="0" step="0.5" value="${esc(s.p)}" placeholder="S/" aria-label="Precio por unidad"><span class="pt" id="svt${i}">—</span><button class="rm" data-svr="${i}" aria-label="Quitar línea">×</button></div>`).join('')}
+    <div class="padd"><button class="lnk" data-sva>+ Agregar concepto</button><span id="svhint"></span></div>
+    <label class="ck pconf"><input type="checkbox" id="qconf" ${Q.conf?'checked':''}> Configuración en el celular <b>· Gratis</b></label>
+    <div class="pfoot"><div class="pcond">
+        <div class="pf2"><label>Válida (días)<input type="number" id="qval" min="1" value="${esc(Q.val)}"></label><label>Adelanto %<input type="number" id="qadel" min="0" max="100" value="${esc(Q.adel)}"></label></div>
+        <label class="ck"><input type="checkbox" id="qigv" ${Q.igv?'checked':''}> Sumar IGV 18 %</label>
+        <label class="lb">Notas para el cliente<textarea id="qnot" placeholder="Opcional">${esc(Q.notas)}</textarea></label>
+        <p>Garantía: 6 meses en cámaras y 1 año en la instalación.</p></div>
+      <div class="ptot" id="ptot"></div></div>
+  </div>
+  <div class="qact"><div class="msg" id="qmsg" hidden></div>
+    <div class="acts"><button class="btn red" data-qpdf>Guardar en mi hoja y descargar PDF</button><a class="btn out" id="qwa" target="_blank" rel="noopener" href="#">Enviar resumen por WhatsApp</a></div></div>`;
+  paintTotals();
+}
+function syncInputs(){
+  const g=id=>document.getElementById(id);
+  if(!g('qcli'))return;
+  Q.cli=g('qcli').value;Q.tel=g('qtel').value;Q.notas=g('qnot').value;Q.val=num(g('qval').value)||7;Q.adel=Math.min(100,num(g('qadel').value));Q.igv=g('qigv').checked;Q.conf=g('qconf').checked;
+  Q.sv.forEach((s,i)=>{if(g('svd'+i)){s.d=g('svd'+i).value;s.q=g('svq'+i).value;s.p=g('svp'+i).value}});saveQ();
+}
+function redrawQ(){const d=document.getElementById('qdlg'),y=d.scrollTop;drawQ();d.scrollTop=y}
+async function nextNumber(mcp){
+  const n=new Date(),p=x=>String(x).padStart(2,'0');
+  const fb='COT-'+String(n.getFullYear()).slice(2)+p(n.getMonth()+1)+p(n.getDate())+'-'+p(n.getHours())+p(n.getMinutes());
+  if(!mcp)return {n:fb,sheet:false};
+  try{const r=await mcp.callTool('Google Sheets','get_values',{spreadsheetId:SHEET.id,range:'Cotizaciones!A:A'},{cache:false});
+    const v=(r.payload&&(r.payload.values||(r.payload.content&&r.payload.content.values)))||[];
+    let mx=0;v.slice(1).forEach(row=>{const m=String(row[0]||'').match(/^COT-(\d{4,})$/);if(m)mx=Math.max(mx,+m[1])});
+    return {n:'COT-'+String(mx+1).padStart(4,'0'),sheet:true};
+  }catch(e){return {n:fb,sheet:false,err:e&&e.code}}
+}
+const imgCache={};
+async function dataURL(src){if(imgCache[src])return imgCache[src];try{const b=await (await fetch(src)).blob();
+  imgCache[src]=await new Promise(res=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas'),S=360,k=Math.min(1,S/Math.max(im.width,im.height));cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.86))};im.onerror=()=>res(null);im.src=URL.createObjectURL(b)})}catch(e){imgCache[src]=null}return imgCache[src]}
+function sheetRow(c,numero,fecha){
+  const eq=c.eq.map(e=>`${e.q}x ${e.x.n} ${e.x.v} (${money(e.x.p)})`).join('; ');
+  const sv=c.sv.map(s=>`${s.q}x ${s.d} (${money(s.p)})`).join('; ');
+  return [numero,fecha.toLocaleDateString('es-PE'),Q.cli||'',Q.tel?"'"+Q.tel:'',eq+(sv?' | Instalación y materiales: '+sv:''),Math.round(c.sub*100)/100,Math.round(c.igv*100)/100,Math.round(c.tot*100)/100,'Pendiente',Q.notas||''];
+}
+function buildPDF(c,numero,fecha,imgs){
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const W=210,H=297,M=15;
+  const RED=[206,1,14],INK=[24,24,27],SOFT=[113,113,122],LINE=[228,228,231],TINT=[253,240,241];
+  const pin=(x,y,r)=>{doc.setFillColor(...RED);doc.circle(x,y,r,'F');doc.triangle(x-r*.92,y+r*.4,x+r*.92,y+r*.4,x,y+r*2.3,'F');doc.setFillColor(255,255,255);doc.circle(x,y,r*.42,'F')};
+  const cross=(cx,cy,r,col,lw)=>{doc.setDrawColor(...col);doc.setLineWidth(lw);doc.circle(cx,cy,r);doc.circle(cx,cy,r*.62);doc.line(cx-r*1.25,cy,cx+r*1.25,cy);doc.line(cx,cy-r*1.25,cx,cy+r*1.25)};
+  // marca de agua
+  cross(W-22,H-40,30,[249,236,237],1);
+  // cabecera
+  doc.setFillColor(...RED);doc.rect(0,0,W,6,'F');
+  if(imgs.logo)try{doc.addImage(imgs.logo,'JPEG',M,12,30,30)}catch(e){}
+  doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text(EMP.rs,M+35,20);
+  doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...SOFT);doc.text('RUC '+EMP.ruc,M+35,26);doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.text(EMP.dir,M+38.5,30.2);pin(M+36.3,29.1,1.15);doc.setFont('helvetica','normal');doc.setTextColor(...SOFT);doc.text(['WhatsApp '+EMP.wa,'Instagram '+EMP.ig,'Cámaras de seguridad Wi-Fi e instalación'],M+35,34.4);
+  doc.setFillColor(...RED);doc.roundedRect(W-M-60,12,60,30,2.5,2.5,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('COTIZACIÓN',W-M-30,22,{align:'center'});
+  doc.setFontSize(11);doc.text('N.º '+numero,W-M-30,29,{align:'center'});
+  const ven=new Date(fecha.getTime()+num(Q.val)*864e5);
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text('Emisión '+fecha.toLocaleDateString('es-PE')+'  ·  Vence '+ven.toLocaleDateString('es-PE'),W-M-30,36,{align:'center'});
+  // cliente
+  let y=52;doc.setFillColor(248,248,250);doc.roundedRect(M,y,W-2*M,14,2,2,'F');
+  doc.setTextColor(...SOFT);doc.setFontSize(8);doc.text('CLIENTE',M+5,y+5.5);doc.text('TELÉFONO',W/2+20,y+5.5);
+  doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(Q.cli||'—',M+5,y+11);doc.text(Q.tel?String(Q.tel):'—',W/2+20,y+11);
+  y+=22;
+  const head=(t)=>{doc.setFillColor(...INK);doc.rect(M,y-5,W-2*M,8,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(t,M+3,y);doc.text('Cant.',W-M-64,y,{align:'right'});doc.text('P. unit.',W-M-34,y,{align:'right'});doc.text('Total',W-M-3,y,{align:'right'});y+=8};
+  const brk=h=>{if(y+h>250){doc.addPage();doc.setFillColor(...RED);doc.rect(0,0,W,4,'F');y=20}};
+  head('EQUIPOS');doc.setFont('helvetica','normal');
+  c.eq.forEach((e,i)=>{const h=15;brk(h);doc.setDrawColor(...LINE);doc.setLineWidth(.3);doc.line(M,y-5+h,W-M,y-5+h);
+    const im=imgs[e.x.id];if(im)try{doc.addImage(im,'JPEG',M+2,y-4,13,13)}catch(er){}
+    doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text(e.x.n,M+18,y+1);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...SOFT);doc.text(e.x.v+(e.x.s>0?'':'  ·  a pedido'),M+18,y+5.5);
+    doc.setTextColor(...INK);doc.setFontSize(10);doc.text(String(e.q),W-M-64,y+3,{align:'right'});doc.text(money(e.x.p),W-M-34,y+3,{align:'right'});doc.setFont('helvetica','bold');doc.text(money(e.t),W-M-3,y+3,{align:'right'});y+=h});
+  y+=4;
+  if(c.sv.length||Q.conf){brk(20);head('INSTALACIÓN Y MATERIALES');
+    const rows=[...c.sv.map(s=>[s.d,String(s.q),money(s.p),money(s.t)])];if(Q.conf)rows.push(['Configuración en el celular','1','—','Gratis']);
+    rows.forEach((r,i)=>{const L=doc.splitTextToSize(r[0],W-2*M-80);const h=Math.max(1,L.length)*4.6+4;brk(h);doc.setDrawColor(...LINE);doc.setLineWidth(.3);doc.line(M,y-5+h,W-M,y-5+h);
+      doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...INK);doc.text(L,M+3,y);doc.text(r[1],W-M-64,y,{align:'right'});doc.text(r[2],W-M-34,y,{align:'right'});doc.setFont('helvetica','bold');doc.text(r[3],W-M-3,y,{align:'right'});y+=h});
+    y+=4}
+  // totales
+  brk(48);const bx=W-M-78;let ty=y+2;
+  const tl=(a,b,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10);doc.setTextColor(...(o.c||INK));doc.text(a,bx+4,ty);doc.text(b,W-M-3,ty,{align:'right'});ty+=o.h||6};
+  tl('Equipos',money(c.se),{c:SOFT});tl('Instalación y materiales',money(c.ss),{c:SOFT});
+  doc.setDrawColor(...LINE);doc.setLineWidth(.3);doc.line(bx,ty-3.5,W-M,ty-3.5);
+  tl('Subtotal',money(c.sub));if(Q.igv)tl('IGV 18 %',money(c.igv));
+  doc.setFillColor(...RED);doc.roundedRect(bx,ty-4,78,10,1.5,1.5,'F');ty+=2.5;tl('TOTAL',money(c.tot),{b:1,s:12.5,c:[255,255,255],h:10});
+  if(num(Q.adel)>0)tl('Adelanto '+num(Q.adel)+' % (materiales)',money(c.adel),{c:RED,b:1});
+  // condiciones
+  let cy=y+2;doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text('Condiciones',M,cy);cy+=5.5;
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...SOFT);
+  const cond=[(Q.igv?'Precios unitarios sin IGV; el total incluye IGV 18 %.':'Precios en soles, no incluyen IGV.'),'Garantía: 6 meses en cámaras y 1 año en la instalación.',`Válida por ${num(Q.val)} días desde su emisión.`];
+  if(c.eq.some(e=>!(e.x.s>0)))cond.push('Equipos "a pedido": la fecha de entrega se confirma al aprobar.');
+  if(num(Q.adel)>0)cond.push(`Adelanto del ${num(Q.adel)} % para la compra de materiales.`);
+  cond.forEach(t=>{const L=doc.splitTextToSize('•  '+t,bx-M-8);doc.text(L,M,cy);cy+=L.length*4.2+1});
+  y=Math.max(ty,cy)+4;
+  if(Q.notas){brk(16);doc.setTextColor(...INK);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text('Notas',M,y);y+=5;doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...SOFT);const L=doc.splitTextToSize(String(Q.notas),W-2*M);doc.text(L,M,y);y+=L.length*4.4}
+  // pie
+  const pages=doc.getNumberOfPages();for(let p=1;p<=pages;p++){doc.setPage(p);
+    doc.setFillColor(...INK);doc.rect(0,H-16,W,16,'F');doc.setFillColor(...RED);doc.rect(0,H-16,W,1.2,'F');
+    doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('Gracias por confiar en ATS',M,H-7.5);doc.setFontSize(8);
+    doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(EMP.dir+'   ·   WhatsApp '+EMP.wa+'   ·   RUC '+EMP.ruc,W-M,H-7.5,{align:'right'})}
+  return doc.output('arraybuffer');
+}
+let pdfLib=null;
+function loadPDF(){if(window.jspdf)return Promise.resolve(true);if(pdfLib)return pdfLib;
+  pdfLib=new Promise(res=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.async=true;sc.onload=()=>res(!!window.jspdf);sc.onerror=()=>{pdfLib=null;res(false)};document.head.appendChild(sc)});return pdfLib}
+async function makePDF(btn){
+  syncInputs();const c=calc();if(!c.eq.length&&!c.sv.length)return;
+  if(!(await loadPDF())){qmsg('No se pudo cargar el generador de PDF. Revisa tu conexión y vuelve a intentar.','err');return}
+  btn.disabled=true;btn.textContent='Guardando…';
+  let mcp=null;try{mcp=await window.claude?.use?.('mcp')}catch(e){}
+  const N=await nextNumber(mcp);Q.num=N.n;saveQ();const fecha=new Date();
+  const imgs={logo:await dataURL('img/logo.webp')};for(const e of c.eq)imgs[e.x.id]=await dataURL('img/'+e.x.id+'.webp');
+  let saved='';
+  if(mcp&&N.sheet){try{await mcp.callTool('Google Sheets','append_values',{spreadsheetId:SHEET.id,range:'Cotizaciones!A:J',values:[sheetRow(c,N.n,fecha)]},{cache:false});saved='ok'}catch(e){saved=(e&&e.code)||'err'}}
+  let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
+  const file=`${N.n} ${(Q.cli||'cliente').replace(/[\\/:*?"<>|]/g,'').slice(0,40)}.pdf`;
+  let out='';
+  const bytes=buildPDF(c,N.n,fecha,imgs);
+  const direct=()=>{try{const u=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));const a=document.createElement('a');a.href=u;a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return true}catch(e){return false}};
+  if(dl){try{await dl.save({filename:file,data:bytes.slice(0)});out='PDF descargado'}catch(e){out=e&&e.code==='declined'?'Descarga cancelada':(direct()?'PDF descargado':'No se pudo descargar el PDF en esta vista')}}
+  else out=direct()?'PDF descargado':'No se pudo descargar el PDF en esta vista';
+  const sm=saved==='ok'?` · Guardada en tu hoja como ${N.n}`:mcp?' · No se guardó en la hoja: revisa el permiso de Google Sheets':'';
+  drawQ();qmsg(out+sm,saved==='ok'&&out==='PDF descargado'?'ok':'');
+}
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+  const f=e.target.closest('[data-f]');if(f){fil=f.dataset.f;render();return}
+  const c=e.target.closest('.cam');if(c){open(c.dataset.id);return}
+  const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;cart[k]=(cart[k]||0)+1;save();quote();a.textContent='Agregada ✓';return}
+  if(e.target===dlg)dlg.close();
+  const qd=document.getElementById('qdlg');
+  if(e.target.closest('[data-qx]')||e.target===qd){syncInputs();qd.close();return}
+  const qm=e.target.closest('[data-qm]'),qp=e.target.closest('[data-qp]');
+  if(qm||qp){syncInputs();const k=qm?qm.dataset.qm:qp.dataset.qp;cart[k]=Math.max(0,(cart[k]||0)+(qp?1:-1));if(!cart[k])delete cart[k];save();quote();redrawQ();return}
+  if(e.target.closest('[data-sva]')){syncInputs();Q.sv.push({d:'',q:1,p:0});saveQ();redrawQ();return}
+  const rmv=e.target.closest('[data-svr]');if(rmv){syncInputs();Q.sv.splice(+rmv.dataset.svr,1);saveQ();redrawQ();return}
+  const pdf=e.target.closest('[data-qpdf]');if(pdf){makePDF(pdf);return}
+});
+document.addEventListener('input',e=>{if(e.target.closest('#qdlg')){syncInputs();paintTotals()}});
+document.addEventListener('change',e=>{if(e.target.closest('#qdlg')&&e.target.type==='checkbox'){syncInputs();redrawQ()}});
+$('#back').onclick=()=>{const h=(location.hash||'').slice(1).split('-');location.hash=h.length>1?h[0]:'';if(h.length<2)history.replaceState(null,'',location.pathname);render()};
+$('#qclear').onclick=()=>{cart={};save();quote()};
+$('#qopen').onclick=()=>{loadPDF();drawQ();document.getElementById('qdlg').showModal()};
+window.addEventListener('hashchange',()=>{fil='all';render()});
+render();connectSheet();
+const warm=()=>{['foto-interior','foto-exterior','foto-hogar','foto-negocio'].concat(ALL.map(x=>x.id)).forEach((n,i)=>setTimeout(()=>{const im=new Image();im.decoding='async';im.src='img/'+n+'.webp'},i*60))};
+(window.requestIdleCallback||((f)=>setTimeout(f,400)))(warm);
+}
+</script>
+<div class="wrap note"><span id="sync" data-ok="0">Stock sujeto a confirmación por WhatsApp</span> · Precios por equipo en soles. Fotos de ambientes: Pexels.</div>
+
+</body>
+</html>
