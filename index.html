@@ -318,9 +318,9 @@ let heroRAF=0,heroAu=null;
 const SND={ac:null,buf:null,src:null,el:null,on:false};
 const sndStop=()=>{try{SND.src&&SND.src.stop()}catch(e){}SND.src=null;try{SND.el&&SND.el.pause()}catch(e){}};
 const sndPlay=()=>{if(!SND.on||SND.src)return;
-  if(SND.ac&&SND.buf){try{SND.ac.resume();const s=SND.ac.createBufferSource(),g=SND.ac.createGain();g.gain.value=1;s.buffer=SND.buf;s.loop=true;s.loopStart=.05;s.loopEnd=Math.min(4.85,SND.buf.duration);s.connect(g);g.connect(SND.ac.destination);s.start();SND.src=s;return}catch(e){}}
+  if(SND.ac&&SND.buf){try{SND.ac.resume();const s=SND.ac.createBufferSource(),g=SND.ac.createGain();g.gain.value=.7;s.buffer=SND.buf;s.loop=true;s.loopStart=.05;s.loopEnd=Math.min(4.85,SND.buf.duration);s.connect(g);g.connect(SND.ac.destination);s.start();SND.src=s;return}catch(e){}}
   if(SND.el){try{SND.el.loop=true;SND.el.currentTime=0;SND.el.play().catch(()=>{});SND.src={stop:()=>SND.el.pause()}}catch(e){}}};
-const sndUnlock=()=>{if(!SND.el){SND.el=new Audio('img/alarma.mp3');SND.el.preload='auto'}
+const sndUnlock=()=>{if(!SND.el){SND.el=new Audio('img/alarma.mp3');SND.el.preload='auto';SND.el.volume=.7}
   try{const AC=window.AudioContext||window.webkitAudioContext;if(AC&&!SND.ac){SND.ac=new AC();
     const b=SND.ac.createBuffer(1,1,22050),s0=SND.ac.createBufferSource();s0.buffer=b;s0.connect(SND.ac.destination);s0.start(0);
     fetch('img/alarma.mp3').then(r=>r.arrayBuffer()).then(a=>new Promise((ok,ko)=>SND.ac.decodeAudioData(a,ok,ko))).then(b=>{SND.buf=b;if(SND.on&&SND.wantNow){sndStop();sndPlay()}}).catch(()=>{})}
