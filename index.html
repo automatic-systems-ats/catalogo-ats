@@ -174,6 +174,7 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 .toast{position:absolute;z-index:3;left:50%;bottom:44px;width:min(350px,calc(100% - 20px));transform:translate(-50%,170%);opacity:0;transition:transform .45s cubic-bezier(.2,.85,.25,1.08),opacity .25s;
   padding:11px 12px 12px 14px;border-radius:22px;background:rgb(40 40 44/.72);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 10px 30px rgb(0 0 0/.5);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;color:#fff;text-shadow:none}
 .toast.on{transform:translate(-50%,0);opacity:1}
+.toast.top{top:64px;bottom:auto}.toast.top:not(.on){transform:translate(-50%,-170%)}
 .toast .nh{display:flex;align-items:center;gap:7px;font-size:12.5px;color:rgb(255 255 255/.62);letter-spacing:.01em;margin-bottom:5px}
 .toast .nh img{width:20px;height:20px;border-radius:5px;background:#fff;object-fit:contain}
 .toast .nh span{flex:1;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
@@ -314,7 +315,18 @@ async function connectSheet(){
 
 const HK=[[0.00,5.6,35.3,18.3,21.2],[0.50,5.8,35.1,17.4,22.6],[1.00,5.3,34.5,19.9,24.9],[1.50,7.7,32.4,18.4,27.6],[2.00,8.9,33.1,17.6,25.7],[2.50,6.5,30.7,18.7,26.2],[3.00,6.7,25.5,19.6,25.6],[3.50,3.9,22.8,24.9,22.6],[4.00,8.1,22.2,23.6,25.8],[4.50,11.1,22.3,19.9,24.4],[5.00,10.0,21.0,22.3,27.1],[5.50,9.3,21.4,20.4,27.4],[6.00,8.8,22.9,22.9,26.2],[6.50,8.8,24.2,23.5,25.6],[7.00,14.1,26.0,21.1,24.3],[7.50,17.6,28.4,26.1,24.6],[8.00,17.8,30.9,25.8,25.1],[8.50,18.2,30.0,26.5,27.3],[9.00,23.6,35.5,24.7,25.5],[9.50,30.0,39.5,20.8,24.4],[10.00,32.1,40.0,20.6,24.1],[10.50,32.8,45.8,20.7,18.2],[11.00,32.9,45.4,24.0,18.5],[11.50,40.1,41.2,27.0,23.2],[12.00,44.7,37.2,27.0,28.0],[12.50,59.2,36.3,25.2,24.2],[13.00,69.2,37.0,21.5,18.7],[13.50,71.5,37.2,19.5,17.8],[14.00,71.7,37.0,19.3,18.2]];
 let heroRAF=0,heroAu=null;
-const stopSiren=()=>{if(heroAu){try{heroAu.pause();heroAu.currentTime=0}catch(e){}heroAu=null}};
+const SND={ac:null,buf:null,src:null,el:null,on:false};
+const sndStop=()=>{try{SND.src&&SND.src.stop()}catch(e){}SND.src=null;try{SND.el&&SND.el.pause()}catch(e){}};
+const sndPlay=()=>{if(!SND.on||SND.src)return;
+  if(SND.ac&&SND.buf){try{SND.ac.resume();const s=SND.ac.createBufferSource(),g=SND.ac.createGain();g.gain.value=1;s.buffer=SND.buf;s.loop=true;s.loopStart=.05;s.loopEnd=Math.min(4.85,SND.buf.duration);s.connect(g);g.connect(SND.ac.destination);s.start();SND.src=s;return}catch(e){}}
+  if(SND.el){try{SND.el.loop=true;SND.el.currentTime=0;SND.el.play().catch(()=>{});SND.src={stop:()=>SND.el.pause()}}catch(e){}}};
+const sndUnlock=()=>{if(!SND.el){SND.el=new Audio('img/alarma.mp3');SND.el.preload='auto'}
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(AC&&!SND.ac){SND.ac=new AC();
+    const b=SND.ac.createBuffer(1,1,22050),s0=SND.ac.createBufferSource();s0.buffer=b;s0.connect(SND.ac.destination);s0.start(0);
+    fetch('img/alarma.mp3').then(r=>r.arrayBuffer()).then(a=>new Promise((ok,ko)=>SND.ac.decodeAudioData(a,ok,ko))).then(b=>{SND.buf=b;if(SND.on&&SND.wantNow){sndStop();sndPlay()}}).catch(()=>{})}
+    SND.ac&&SND.ac.resume()}catch(e){}
+  try{SND.el.play().then(()=>{if(SND.buf)SND.el.pause()}).catch(()=>{})}catch(e){}};
+const stopSiren=()=>{sndStop();SND.on=false};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSiren()});
 function startHero(){
   cancelAnimationFrame(heroRAF);
@@ -322,20 +334,22 @@ function startHero(){
   const det=document.getElementById('hdet'),toast=document.getElementById('htoast'),ts=document.getElementById('hts');
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const p2=n=>String(n).padStart(2,'0');let lastSec=-1;const t0=Date.now(),BASE=3*3600+12*60+8;
-  const snd=document.getElementById('hsnd');let au=null,sirenOn=false,wasOn=false;
-  const siren=()=>{if(!sirenOn||!au)return;try{au.currentTime=0;au.play().catch(()=>{})}catch(e){}};
-  snd.onclick=()=>{sirenOn=!sirenOn;snd.setAttribute('aria-pressed',sirenOn);snd.textContent=sirenOn?'🔊 Sirena activada':'🔈 Activar sirena';
-    if(sirenOn){au=au||new Audio('img/alarma.mp3');heroAu=au;au.preload='auto';siren()}else if(au)au.pause()};
+  const snd=document.getElementById('hsnd');let wasOn=false,tside='';
+  const paintSnd=()=>{snd.setAttribute('aria-pressed',SND.on);snd.textContent=SND.on?'🔊 Sirena activada':'🔈 Activar sirena'};paintSnd();
+  snd.onclick=()=>{SND.on=!SND.on;paintSnd();if(SND.on){sndUnlock();SND.wantNow=true;sndStop();sndPlay()}else sndStop()};
   const place=t=>{let i=HK.findIndex(k=>k[0]>t);if(i<0)i=HK.length-1;const a=HK[Math.max(0,i-1)],b=HK[i],f=b[0]===a[0]?1:Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0])));
     const q=[1,2,3,4].map(j=>a[j]+(b[j]-a[j])*f);
     const W=feed.clientWidth,H=feed.clientHeight,k=Math.max(W/720,H/1280),vw=720*k,vh=1280*k,op=(getComputedStyle(v).objectPosition||'50% 50%').split(' '),ox=(W-vw)*parseFloat(op[0])/100,oy=(H-vh)*parseFloat(op[1]||'50')/100;
     det.style.transform=`translate(${ox+q[0]/100*vw}px,${oy+q[1]/100*vh}px)`;det.style.width=q[2]/100*vw+'px';det.style.height=q[3]/100*vh+'px'};
   if(still){place(8);det.classList.add('on');toast.classList.add('on');}
   else{v.play().catch(()=>{})}
+  const dodge=()=>{const H=feed.clientHeight,th=toast.offsetHeight||90,dt=parseFloat(det.style.transform.split(',')[1])||0,dh=parseFloat(det.style.height)||0;
+    const topY=64,botY=H-(innerWidth<700?20:44)-th,ov=(y)=>Math.max(0,Math.min(y+th,dt+dh)-Math.max(y,dt-22));
+    const want=ov(botY)<=ov(topY)?'bot':'top';if(want!==tside&&Math.abs(ov(botY)-ov(topY))>8){tside=want;toast.classList.toggle('top',want==='top')}};
   const tick=()=>{if(!document.body.contains(v)){stopSiren();return}
     const d=new Date(),el=Math.floor((Date.now()-t0)/1000);if(el!==lastSec){lastSec=el;const x=(BASE+el)%86400,hh=Math.floor(x/3600),mm=Math.floor(x/60)%60,ss=x%60;
       ts.innerHTML=`${p2(hh%12||12)}:${p2(mm)}<i>:${p2(ss)}</i> <small>${hh<12?'a. m.':'p. m.'}</small>`}
-    if(!still){const t=v.currentTime;const on=t>=0.3&&t<14.35;det.classList.toggle('on',on);if(on)place(t);const al=t>=2.6&&t<14.3;toast.classList.toggle('on',al);feed.classList.toggle('alarm',al);if(al&&!wasOn){siren();const ntm=document.getElementById('ntime');if(ntm)ntm.textContent=ts.textContent.replace(/:\d\d(?= )/,'').replace(/\s+/g,' ').trim()}if(!al&&wasOn&&au)au.pause();wasOn=al}
+    if(!still){const t=v.currentTime;const on=t>=0.3&&t<14.35;det.classList.toggle('on',on);if(on)place(t);const al=t>=2.6&&t<14.3;toast.classList.toggle('on',al);feed.classList.toggle('alarm',al);if(al&&!wasOn){SND.wantNow=true;sndPlay();const ntm=document.getElementById('ntime');if(ntm)ntm.textContent=ts.textContent.replace(/:\d\d(?= )/,'').replace(/\s+/g,' ').trim()}if(!al&&wasOn){SND.wantNow=false;sndStop()}if(al&&SND.on&&!SND.src)sndPlay();wasOn=al;if(on)dodge()}
     heroRAF=requestAnimationFrame(tick)};
   tick();
   v.addEventListener('playing',()=>feed.querySelector('.poster')?.remove(),{once:true});
