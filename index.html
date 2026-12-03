@@ -171,7 +171,7 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 .det span{position:absolute;left:-2px;bottom:100%;margin-bottom:4px;background:#ff2433;color:#fff;padding:3px 6px;border-radius:3px;font-size:11px;white-space:nowrap;text-shadow:none}
 .det::before,.det::after{content:"";position:absolute;width:10px;height:10px;border:2px solid #fff}
 .det::before{left:-5px;top:-5px;border-right:0;border-bottom:0}.det::after{right:-5px;bottom:-5px;border-left:0;border-top:0}
-.toast{position:absolute;z-index:3;left:50%;top:86px;width:min(350px,calc(100% - 20px));transform:translate(-50%,-150%);opacity:0;transition:transform .45s cubic-bezier(.2,.85,.25,1.08),opacity .25s;
+.toast{position:absolute;z-index:3;left:50%;bottom:44px;width:min(350px,calc(100% - 20px));transform:translate(-50%,170%);opacity:0;transition:transform .45s cubic-bezier(.2,.85,.25,1.08),opacity .25s;
   padding:11px 12px 12px 14px;border-radius:22px;background:rgb(40 40 44/.72);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 10px 30px rgb(0 0 0/.5);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;color:#fff;text-shadow:none}
 .toast.on{transform:translate(-50%,0);opacity:1}
 .toast .nh{display:flex;align-items:center;gap:7px;font-size:12.5px;color:rgb(255 255 255/.62);letter-spacing:.01em;margin-bottom:5px}
@@ -202,8 +202,8 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 .trust{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:rgb(255 255 255/.75)}
 .trust li::before{content:"✓";color:#ff2433;font-weight:800;margin-right:6px}
 .h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;letter-spacing:-.02em;margin:34px 0 6px;font-weight:800}
-@media(max-width:899px){
-  .hero .feed{height:min(57svh,150vw);min-height:400px}
+@media(max-width:699px){
+  .hero .feed{height:min(57svh,150vw);min-height:400px;width:min(100%,calc(min(57svh,150vw)*.82));margin-inline:auto}
   .feed video,.feed .poster{object-position:50% 12%}
   .hero .feed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgb(6 7 10/0),#06070a)}
   .hcopy{padding:4px max(5vw,16px) 30px}
@@ -213,7 +213,7 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
   .snd{top:9px}
   .hud .cam{display:none}
 }
-@media(min-width:900px){
+@media(min-width:700px){
   .hero{display:grid;grid-template-columns:minmax(0,1.1fr) auto;align-items:center;gap:clamp(28px,5vw,72px);padding:clamp(30px,5vh,56px) max(5vw,calc((100vw - 1180px)/2 + 5vw))}
   .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 70% at 75% 50%,rgb(206 1 14/.22),transparent 70%)}
   .hero .feed{order:2;height:min(78vh,760px);aspect-ratio:9/16;border-radius:28px;border:1px solid rgb(255 255 255/.12);box-shadow:0 30px 80px rgb(0 0 0/.55)}
