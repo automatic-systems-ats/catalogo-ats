@@ -82,7 +82,16 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgb(0 0 0/.65);color:#fff;font-size:22px;z-index:2}
 .quote{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#18181c;color:var(--ink);border-top:1px solid #34343c;box-shadow:0 -12px 30px rgb(0 0 0/.45);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px))}
 .quote .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.quote .sum{flex:1;min-width:180px}.quote .sum b{font-size:20px}
+.quote .sum{flex:1;min-width:180px;background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer}.quote .sum b{font-size:20px}
+.qsee{display:inline-block;margin-top:3px;font-size:14px;font-weight:600;color:#ff6b74;text-decoration:underline;text-underline-offset:3px}
+dialog.cartdlg{width:min(540px,calc(100vw - 24px))}
+.cart{padding:22px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.cart h2{margin:0 54px 2px 0;font-size:26px;line-height:1.1;letter-spacing:-.02em}
+.crow{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.crow img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+.crow .cd b{display:block;font-size:15px;line-height:1.25}.crow .cd small{display:block;color:var(--soft);font-size:13px}
+.ctot{display:flex;justify-content:space-between;align-items:baseline;color:var(--soft);font-size:15px;padding:4px 0}.ctot b{font-size:24px;color:var(--ink)}
+@media(max-width:420px){.crow{grid-template-columns:48px minmax(0,1fr) auto;row-gap:6px}.crow img{width:48px;height:48px}.crow .stp{grid-column:2;justify-self:start}.crow .rm{grid-column:3;grid-row:2}}
 .quote .btn{padding:11px 16px;min-height:44px}
 .qlist{font-size:14px;opacity:.8}
 .note{font-size:13px;color:var(--soft);padding-block:6px 20px}#sync[data-ok='1']{color:var(--ok);font-weight:500}#sync[data-ok='1']::before{content:'● '}
@@ -242,8 +251,7 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 
 <dialog id="dlg"></dialog>
 <div class="quote" id="quote" hidden><div class="in">
-  <div class="sum"><b id="qtot">S/ 0</b> · <span id="qn">0 equipos</span><div class="qlist" id="qlist"></div></div>
-  <button class="btn out" id="qclear" style="color:var(--ink)">Vaciar</button>
+  <button class="sum" id="qview" type="button"><b id="qtot">S/ 0</b> · <span id="qn">0 equipos</span><div class="qlist" id="qlist"></div><span class="qsee">Ver mi lista ›</span></button>
   <a class="btn red" id="qopen" href="#" target="_blank" rel="noopener">Pedir cotización por WhatsApp →</a>
 </div></div>
 
@@ -423,6 +431,7 @@ function open(id){
   const x=ALL.find(y=>y.id===id);if(!x)return;
   const h=(location.hash||'').slice(1).split('-'),use=USE[h[0]],pl=h[1];
   const msg=encodeURIComponent(`Hola, me interesa la ${x.n} (${x.v}) de ${sol(x.p)}. ¿Me ayudas?`);
+  dlg.className='';
   dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="dl"><div class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}"></div>
   <div class="dt"><span class="m" style="color:var(--soft)">${esc(x.v)}</span><h2>${esc(x.n)}</h2>
   <div class="row" style="margin:0;padding:0"><span class="price" style="font-size:30px">${sol(x.p)}</span>${stock(x)}</div>
@@ -448,6 +457,9 @@ function quote(){
 
 
 document.addEventListener('click',e=>{
+  const qb=e.target.closest('[data-q]');if(qb){const k=qb.dataset.q,d=qb.dataset.d;
+    if(d==='all')delete cart[k];else{cart[k]=(cart[k]||0)+Number(d);if(cart[k]<=0)delete cart[k]}
+    save();quote();cartView();return}
   const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
   const f=e.target.closest('[data-f]');if(f){fil=f.dataset.f;render();return}
   const c=e.target.closest('.cam');if(c){open(c.dataset.id);return}
@@ -455,7 +467,24 @@ document.addEventListener('click',e=>{
   if(e.target===dlg)shut();
 });
 $('#back').onclick=()=>{const h=(location.hash||'').slice(1).split('-');location.hash=h.length>1?h[0]:'';if(h.length<2)history.replaceState(null,'',location.pathname);render()};
-$('#qclear').onclick=()=>{cart={};save();quote()};
+$('#qview').onclick=()=>cartView();
+function cartView(){
+  const ids=Object.keys(cart).filter(k=>cart[k]>0&&ALL.some(x=>x.id===k));
+  if(!ids.length){shut();return}
+  let tot=0;
+  const rows=ids.map(k=>{const x=ALL.find(y=>y.id===k),q=cart[k];tot+=x.p*q;
+    return `<div class="crow"><img src="img/${x.id}.webp" alt=""><div class="cd"><b>${esc(x.n)}</b><small>${esc(x.v)} · ${sol(x.p)} c/u${x.s>0?'':' · a pedido'}</small></div>
+    <div class="stp"><button type="button" data-q="${k}" data-d="-1" aria-label="Una menos">−</button><span>${q}</span><button type="button" data-q="${k}" data-d="1" aria-label="Una más">+</button></div>
+    <button type="button" class="rm" data-q="${k}" data-d="all" aria-label="Quitar ${esc(x.n)}">×</button></div>`}).join('');
+  dlg.className='cartdlg';
+  dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="cart"><h2>Tu lista</h2>${rows}
+    <div class="ctot"><span>Total de equipos</span><b>${sol(tot)}</b></div>
+    <button type="button" class="btn red" id="cgo">${esc($('#qopen').textContent)}</button>
+    <button type="button" class="btn out" id="cclear">Vaciar lista</button></div>`;
+  $('#dx').onclick=shut;$('#cgo').onclick=()=>$('#qopen').click();
+  $('#cclear').onclick=()=>{cart={};save();quote();shut()};
+  if(!dlg.open){dlg.showModal();if(!(history.state&&history.state.dlg))history.pushState({dlg:1},'')}
+}
 window.addEventListener('hashchange',()=>{fil='all';render()});
 // Botón «atrás» del celular: cierra la ficha abierta en vez de cambiar de pantalla
 function shut(){if(dlg.open)dlg.close();if(history.state&&history.state.dlg)history.back()}
