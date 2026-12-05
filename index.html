@@ -388,17 +388,17 @@ function render(keep){
       <div class="hcopy">
         <span class="eyebrow"><i></i>Tu casa, en vivo en tu celular</span>
         <h1>Si pasa algo, <em>te enteras al instante.</em></h1>
-        <p class="hsub">Cámaras Wi-Fi que ves desde tu celular. Nosotros las instalamos y te las dejamos listas.</p>
+        <p class="hsub">Cámaras Wi-Fi que ves desde tu celular. Te las llevamos o te las instalamos, y te las dejamos listas.</p>
         <div class="hbtn"><button class="btn red" data-go="hogar">Para mi hogar</button><button class="btn ghost" data-go="negocio">Para mi negocio</button></div>
         <ul class="trust"><li>+20 años instalando</li><li>Garantía de instalación 18 meses</li><li>Configuración gratis</li></ul>
       </div>
     </section>
     <h2 class="h2">¿Para dónde es la cámara?</h2><p class="lead">Elige y te mostramos las cámaras Wi-Fi que encajan.</p>
     <div class="doors">${['hogar','negocio'].map(k=>`<button class="door" data-go="${k}" style="--lq:url(${LQ[PH[k][0]]})">${scene(k)}<span class="t"><b>${USE[k].t}</b><span>${k==='hogar'?'Familia, mascotas, la puerta de casa.':'Tienda, oficina, almacén o taller.'}</span><br><span class="go">Elegir ${USE[k].t.toLowerCase()} →</span></span></button>`).join('')}</div>
-    <section class="how" aria-labelledby="how-t"><h2 class="h2" id="how-t">Así trabajamos</h2><p class="lead">Tú eliges la cámara; nosotros nos encargamos del resto.</p>
-      <ol><li><b>Eliges tu cámara</b><span>Arma tu lista aquí y mándanosla por WhatsApp con tu distrito.</span></li>
-      <li><b>Te cotizamos la instalación</b><span>Te decimos el total con la instalación incluida, antes de empezar.</span></li>
-      <li><b>La instalamos y la dejamos en tu celular</b><span>La configuración es gratis: te vas viendo tu cámara desde el primer día.</span></li></ol>
+    <section class="how" aria-labelledby="how-t"><h2 class="h2" id="how-t">Así trabajamos</h2><p class="lead">Llévate solo la cámara o pídela con instalación: tú decides.</p>
+      <ol><li><b>Eliges tu cámara</b><span>Arma tu lista aquí y mándanosla por WhatsApp.</span></li>
+      <li><b>Te la llevamos o la instalamos</b><span>Delivery en Trujillo si solo quieres la cámara. Si quieres instalación, te la cotizamos según tu distrito.</span></li>
+      <li><b>La dejamos lista en tu celular</b><span>Configuración gratis, con o sin instalación: la ves desde el primer día.</span></li></ol>
       <div class="facts"><span><b>+20 años</b> instalando en Trujillo</span><span>Marcas <b>EZVIZ, IMOU y Dahua</b></span><span>Garantía: <b>8 meses</b> la cámara, <b>18 meses</b> la instalación</span></div>
     </section>`;
     startHero();
@@ -442,7 +442,7 @@ function quote(){
   ids.forEach(k=>{const x=ALL.find(y=>y.id===k),q=cart[k];tot+=x.p*q;n+=q;lines.push(`${q} × ${x.n} ${x.v} — ${sol(x.p*q)}${x.s>0?'':' (a pedido)'}`)});
   $('#qtot').textContent=sol(tot);$('#qn').textContent=n+(n===1?' equipo':' equipos');
   $('#qlist').textContent=ids.map(k=>cart[k]+'× '+ALL.find(y=>y.id===k).n).join(' · ');
-  $('#qopen').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola ATS, quiero una cotización con instalación para:\n\n'+lines.join('\n')+'\n\nEquipos: '+sol(tot)+'\n¿Me cotizan la instalación? Mi distrito es: ');
+  $('#qopen').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola ATS, quiero cotizar:\n\n'+lines.join('\n')+'\n\nEquipos: '+sol(tot)+'\n\nLo quiero (borra lo que no va):\n• Solo las cámaras, con delivery\n• Con instalación\n\nMi distrito es: ');
 }
 
 
