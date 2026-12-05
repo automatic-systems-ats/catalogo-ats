@@ -26,8 +26,7 @@
    COLOUR blanco, tinta negra, rojo ATS #CE010E, verde disponible, ámbar a pedido
    TYPE Rubik 800 títulos + Rubik 400 texto
    LAYOUT laptop: dos escenas grandes lado a lado; teléfono: escenas apiladas, lista en una columna */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#141414,#f2f2f2);--soft:light-dark(#5f5f66,#a8a8b0);--line:light-dark(#e6e6ea,#2a2a30);--card:light-dark(#f6f6f8,#18181c);--red:#ce010e;--redsoft:light-dark(#fde8e9,#3a0d10);--ok:light-dark(#0b7a3b,#4fd08a);--okbg:light-dark(#e4f5eb,#10301f);--wait:light-dark(#9a5b00,#ffb84d);--waitbg:light-dark(#fff2dc,#3a2a10)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0e0e10;--ink:#f2f2f2;--soft:#a8a8b0;--line:#2a2a30;--card:#18181c;--red:#ce010e;--redsoft:#3a0d10;--ok:#4fd08a;--okbg:#10301f;--wait:#ffb84d;--waitbg:#3a2a10}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;margin:0;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -61,7 +60,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:
 .cam:hover{border-color:var(--red)}
 .ph{aspect-ratio:1/1;background:#fff;display:grid;place-items:center;position:relative}
 .ph img{width:100%;height:100%;object-fit:cover}
-.tier{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;border-radius:8px;padding:3px 9px}
+.tier{position:absolute;left:10px;top:10px;background:#141414;color:#fff;font-size:13px;font-weight:500;border-radius:8px;padding:3px 9px}
 .cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .cb .m{font-size:13px;color:var(--soft)}.cb b{font-size:18px;line-height:1.2}
 .feats{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}.feats span{background:var(--card);border-radius:6px;padding:3px 8px}
@@ -81,7 +80,7 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 .btn{border:0;border-radius:14px;padding:14px 18px;min-height:48px;font-weight:500;font-size:16px;text-align:center;text-decoration:none;display:block}
 .btn.red{background:var(--red);color:#fff}.btn.out{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgb(0 0 0/.65);color:#fff;font-size:22px;z-index:2}
-.quote{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--ink);color:var(--bg);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px))}
+.quote{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#18181c;color:var(--ink);border-top:1px solid #34343c;box-shadow:0 -12px 30px rgb(0 0 0/.45);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px))}
 .quote .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .quote .sum{flex:1;min-width:180px}.quote .sum b{font-size:20px}
 .quote .btn{padding:11px 16px;min-height:44px}
@@ -142,8 +141,9 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 .prow{grid-template-columns:44px minmax(0,1fr) auto}.prow .pt{grid-column:2/-1}
 .phd{display:none}.psv{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px}.psv input[type=text]{grid-column:1/-1}.psv .pt{grid-column:1/3;text-align:left}
 .pfoot{grid-template-columns:1fr;margin:14px}.qact{padding:0 8px 14px}}
-@media(max-width:720px){.dl{grid-template-columns:1fr}.dl .ph{min-height:0;height:34svh}}
-@media(max-width:560px){.doors{grid-template-columns:1fr;gap:12px}.door{height:clamp(220px,58vw,280px)}.grid{grid-template-columns:minmax(0,1fr);gap:12px}.cam{display:grid;grid-template-columns:118px minmax(0,1fr)}.cam .ph{aspect-ratio:auto;height:100%;min-height:150px}.cam .ph img{object-position:50% 50%}.tier{font-size:11px;left:6px;top:6px;padding:2px 6px}.cb{padding:12px}.cb b{font-size:16px}.feats span:nth-child(2){display:none}.price{font-size:19px}.row{flex-wrap:wrap;gap:6px}}
+.dact{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+@media(max-width:720px){.dact{gap:8px}.dact .btn{padding:12px 14px;min-height:46px}.dact .btn.out{font-size:15px}.dl{grid-template-columns:1fr}.dl .ph{min-height:0;height:28svh}.dt{padding-bottom:0}.dact{position:sticky;bottom:0;margin-inline:-24px;padding:12px 24px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}}
+@media(max-width:560px){.doors{grid-template-columns:1fr;gap:12px}.door{height:clamp(220px,58vw,280px)}.grid{grid-template-columns:minmax(0,1fr);gap:12px}.cam{display:grid;grid-template-columns:118px minmax(0,1fr)}.cam .ph{aspect-ratio:auto;height:100%;min-height:150px}.cam .ph img{object-fit:contain;padding:8px}.dact .xs{display:none}.tier{font-size:11px;left:6px;top:6px;padding:2px 6px}.cb{padding:12px}.cb b{font-size:16px}.feats span:nth-child(2){display:none}.price{font-size:19px}.row{flex-wrap:wrap;gap:6px}}
 @media(prefers-reduced-motion:reduce){.door,.door img{transition:none}}
 /* ---------- PORTADA: cámara en vivo ---------- */
 .hero{position:relative;margin-inline:calc(50% - 50vw);background:#06070a;color:#fff;overflow:hidden;isolation:isolate}
@@ -203,6 +203,14 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 .trust{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:rgb(255 255 255/.75)}
 .trust li::before{content:"✓";color:#ff2433;font-weight:800;margin-right:6px}
 .h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;letter-spacing:-.02em;margin:34px 0 6px;font-weight:800}
+.how{border-top:1px solid var(--line);padding:34px 0 8px}
+.how ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);counter-reset:k}
+.how li{counter-increment:k;display:grid;gap:4px;align-content:start}
+.how li::before{content:counter(k);font-size:clamp(40px,5vw,56px);font-weight:800;line-height:1;color:var(--red);letter-spacing:-.03em}
+.how li b{font-size:19px;line-height:1.2}.how li span{color:var(--soft);max-width:34ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:30px 0 0;padding:18px 0 0;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.facts b{color:var(--ink);font-weight:700}
+@media(max-width:700px){.how ol{grid-template-columns:1fr}.how li{grid-template-columns:52px minmax(0,1fr);column-gap:12px}.how li::before{grid-row:span 2;font-size:40px}}
 @media(max-width:699px){
   .hero .feed{height:min(57svh,150vw);min-height:400px;width:min(100%,calc(min(57svh,150vw)*.82));margin-inline:auto}
   .feed video,.feed .poster{object-position:50% 12%}
@@ -386,7 +394,13 @@ function render(keep){
       </div>
     </section>
     <h2 class="h2">¿Para dónde es la cámara?</h2><p class="lead">Elige y te mostramos las cámaras Wi-Fi que encajan.</p>
-    <div class="doors">${['hogar','negocio'].map(k=>`<button class="door" data-go="${k}" style="--lq:url(${LQ[PH[k][0]]})">${scene(k)}<span class="t"><b>${USE[k].t}</b><span>${k==='hogar'?'Familia, mascotas, la puerta de casa.':'Tienda, oficina, almacén o taller.'}</span><br><span class="go">Elegir ${USE[k].t.toLowerCase()} →</span></span></button>`).join('')}</div>`;
+    <div class="doors">${['hogar','negocio'].map(k=>`<button class="door" data-go="${k}" style="--lq:url(${LQ[PH[k][0]]})">${scene(k)}<span class="t"><b>${USE[k].t}</b><span>${k==='hogar'?'Familia, mascotas, la puerta de casa.':'Tienda, oficina, almacén o taller.'}</span><br><span class="go">Elegir ${USE[k].t.toLowerCase()} →</span></span></button>`).join('')}</div>
+    <section class="how" aria-labelledby="how-t"><h2 class="h2" id="how-t">Así trabajamos</h2><p class="lead">Tú eliges la cámara; nosotros nos encargamos del resto.</p>
+      <ol><li><b>Eliges tu cámara</b><span>Arma tu lista aquí y mándanosla por WhatsApp con tu distrito.</span></li>
+      <li><b>Te cotizamos la instalación</b><span>Te decimos el total con la instalación incluida, antes de empezar.</span></li>
+      <li><b>La instalamos y la dejamos en tu celular</b><span>La configuración es gratis: te vas viendo tu cámara desde el primer día.</span></li></ol>
+      <div class="facts"><span><b>+20 años</b> instalando en Trujillo</span><span>Marcas <b>EZVIZ, IMOU y Dahua</b></span><span>Garantía: <b>8 meses</b> la cámara, <b>18 meses</b> la instalación</span></div>
+    </section>`;
     startHero();
   }else if(!place){
     app.innerHTML=`<div class="crumb"><b>${USE[use].t}</b></div><h1>¿Dónde la vas a instalar?</h1><p class="lead">Las de exterior resisten lluvia y polvo; las de interior son más compactas.</p>
@@ -415,9 +429,9 @@ function open(id){
   <ul>${x.f.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
   ${use&&pl&&x.w?`<div class="why"><b>Para tu ${use.t.toLowerCase()}:</b> ${USE[h[0]][pl]}</div>`:''}
   ${x.s>0?'':'<div class="why" style="background:var(--waitbg)">No la tenemos en tienda hoy: la pedimos y te avisamos la fecha de entrega.</div>'}
-  <button class="btn red" data-add="${x.id}">${cart[x.id]?'Agregar otra a la cotización':'Agregar a la cotización'}</button>
+  <div class="dact"><button class="btn red" data-add="${x.id}">${cart[x.id]?'Agregar otra a la cotización':'Agregar a la cotización'}</button>
   ${x.id!==SD.id?`<button class="btn out" data-add="${SD.id}">+ Memoria microSD 64 GB · ${sol(SD.p)}</button>`:''}
-  <a class="btn out" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Consultar por WhatsApp · 967 580 181</a></div></div>`;
+  <a class="btn out" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Consultar por WhatsApp<span class="xs"> · 967 580 181</span></a></div></div></div>`;
   dlg.showModal();$('#dx').onclick=()=>dlg.close();
 }
 
