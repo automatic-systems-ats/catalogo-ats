@@ -432,7 +432,8 @@ function open(id){
   <div class="dact"><button class="btn red" data-add="${x.id}">${cart[x.id]?'Agregar otra a la cotización':'Agregar a la cotización'}</button>
   ${x.id!==SD.id?`<button class="btn out" data-add="${SD.id}">+ Memoria microSD 64 GB · ${sol(SD.p)}</button>`:''}
   <a class="btn out" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Consultar por WhatsApp<span class="xs"> · 967 580 181</span></a></div></div></div>`;
-  dlg.showModal();$('#dx').onclick=()=>dlg.close();
+  dlg.showModal();$('#dx').onclick=shut;
+  if(!(history.state&&history.state.dlg))history.pushState({dlg:1},'');
 }
 
 function quote(){
@@ -451,11 +452,16 @@ document.addEventListener('click',e=>{
   const f=e.target.closest('[data-f]');if(f){fil=f.dataset.f;render();return}
   const c=e.target.closest('.cam');if(c){open(c.dataset.id);return}
   const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;cart[k]=(cart[k]||0)+1;save();quote();a.textContent='Agregada ✓';return}
-  if(e.target===dlg)dlg.close();
+  if(e.target===dlg)shut();
 });
 $('#back').onclick=()=>{const h=(location.hash||'').slice(1).split('-');location.hash=h.length>1?h[0]:'';if(h.length<2)history.replaceState(null,'',location.pathname);render()};
 $('#qclear').onclick=()=>{cart={};save();quote()};
 window.addEventListener('hashchange',()=>{fil='all';render()});
+// Botón «atrás» del celular: cierra la ficha abierta en vez de cambiar de pantalla
+function shut(){if(dlg.open)dlg.close();if(history.state&&history.state.dlg)history.back()}
+dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();shut()}});
+window.addEventListener('popstate',()=>{if(dlg.open)dlg.close()});
+if(history.state&&history.state.dlg)history.replaceState(null,'');
 render();connectSheet();
 const warm=()=>{['foto-interior','foto-exterior','foto-hogar','foto-negocio'].concat(ALL.map(x=>x.id)).forEach((n,i)=>setTimeout(()=>{const im=new Image();im.decoding='async';im.src='img/'+n+'.webp'},i*60))};
 (window.requestIdleCallback||((f)=>setTimeout(f,400)))(warm);
