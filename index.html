@@ -111,6 +111,17 @@ dialog.cartdlg{width:min(540px,calc(100vw - 24px))}
 .mhint{margin:0;color:#ff6b74;font-size:14px}
 #cgo[aria-disabled=true]{opacity:.6}
 .qlist{font-size:14px;opacity:.8}
+.cart .stp button,.cart .rm{width:44px;height:44px}
+@media(max-width:560px){
+  .quote{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .quote .in{flex-wrap:nowrap;gap:12px}
+  .quote .sum{min-width:0;line-height:1.25}
+  .quote .sum b{display:block;font-size:19px}
+  .qdot,.qlist{display:none}
+  #qn{display:block;font-size:14px;color:var(--soft)}
+  .qsee{display:block;margin-top:2px}
+  .quote .btn{flex:none;padding:11px 14px;font-size:15px}
+}
 .note{font-size:13px;color:var(--soft);padding-block:6px 20px}#sync[data-ok='1']{color:var(--ok);font-weight:500}#sync[data-ok='1']::before{content:'● '}
 .dl .ph img{position:absolute;inset:0;object-fit:contain}
 .qd{width:min(820px,calc(100vw - 20px));background:#ececef;padding:0}
@@ -274,7 +285,7 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 
 <dialog id="dlg"></dialog>
 <div class="quote" id="quote" hidden><div class="in">
-  <button class="sum" id="qview" type="button"><b id="qtot">S/ 0</b> · <span id="qn">0 artículos</span><div class="qlist" id="qlist"></div><span class="qsee">Ver mi lista ›</span></button>
+  <button class="sum" id="qview" type="button"><b id="qtot">S/ 0</b><span class="qdot"> · </span><span id="qn">0 artículos</span><div class="qlist" id="qlist"></div><span class="qsee">Ver mi lista ›</span></button>
   <button class="btn red" id="qopen" type="button">Pedir por WhatsApp →</button>
 </div></div>
 
