@@ -66,6 +66,12 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:
 .feats{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}.feats span{background:var(--card);border-radius:6px;padding:3px 8px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
 .price{font-size:22px;font-weight:800;white-space:nowrap}
+.camw{position:relative;display:grid}.camw .cam{height:100%}
+.cb .m{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.cb .m .st{font-size:12px;padding:2px 8px}
+.cb .row{min-height:44px}
+.qadd{position:absolute;right:16px;bottom:16px;min-height:44px;padding:8px 14px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:500;font-size:15px;white-space:nowrap}
+.qadd[data-in]{background:var(--okbg);color:var(--ok)}
+@media(max-width:560px){.qadd{right:12px;bottom:12px;padding:8px 12px}}
 .st{font-size:13px;font-weight:500;border-radius:999px;padding:4px 10px;white-space:nowrap}
 .st.ok{background:var(--okbg);color:var(--ok)}.st.wait{background:var(--waitbg);color:var(--wait)}
 .empty{padding:30px;border:1px dashed var(--line);border-radius:16px;color:var(--soft)}
@@ -464,9 +470,9 @@ function render(keep){
     app.innerHTML=`<div class="crumb"><span>${USE[use].t}</span> › <b>${PL[place]}</b></div>
     <h1>Cámaras de ${PL[place].toLowerCase()} para tu ${use==='hogar'?'hogar':'negocio'}</h1><p class="lead">${USE[use][place]} Ordenadas de la más económica a la más completa.</p>
     <div class="chips">${FIL.map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${fil===k}">${t}</button>`).join('')}</div>
-    <div class="grid">${V.length?V.map(x=>`<button class="cam" data-id="${x.id}"><span class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}" width="300" height="300" decoding="async"><span class="tier">${x.tier}</span></span>
-      <span class="cb"><span class="m">${esc(x.v)}</span><b>${esc(x.n)}</b><span class="feats">${x.f.slice(0,2).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
-      <span class="row"><span class="price">${sol(x.p)}</span>${stock(x)}</span></span></button>`).join(''):'<div class="empty">No hay cámaras con ese filtro. Prueba con “Todas”.</div>'}</div>
+    <div class="grid">${V.length?V.map(x=>`<div class="camw"><button class="cam" data-id="${x.id}"><span class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}" width="300" height="300" decoding="async"><span class="tier">${x.tier}</span></span>
+      <span class="cb"><span class="m"><span>${esc(x.v)}</span>${stock(x)}</span><b>${esc(x.n)}</b><span class="feats">${x.f.slice(0,2).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
+      <span class="row"><span class="price">${sol(x.p)}</span></span></span></button><button type="button" class="qadd" data-qadd="${x.id}">+ Agregar</button></div>`).join(''):'<div class="empty">No hay cámaras con ese filtro. Prueba con “Todas”.</div>'}</div>
     <div class="help"><div><b>¿No sabes cuál elegir?</b><span>Cuéntanos qué quieres vigilar y te recomendamos una.</span></div><a class="btn out" href="${waHelp(use,place)}" target="_blank" rel="noopener">Ayúdame a elegir →</a></div>`;
   }
   if(!keep)window.scrollTo(0,0);quote();
@@ -490,7 +496,9 @@ function open(id){
   if(!(history.state&&history.state.dlg))history.pushState({dlg:1},'');
 }
 
+function paintAdds(){document.querySelectorAll('[data-qadd]').forEach(b=>{const n=cart[b.dataset.qadd]||0;b.toggleAttribute('data-in',n>0);b.textContent=n?'✓ En tu lista':'+ Agregar';b.setAttribute('aria-label',(n?'Ver tu lista: ':'Agregar ')+ALL.find(y=>y.id===b.dataset.qadd).n)})}
 function quote(){
+  paintAdds();
   const ids=Object.keys(cart).filter(k=>cart[k]>0&&ALL.some(x=>x.id===k));
   $('#quote').hidden=!ids.length;if(!ids.length)return;
   let tot=0,n=0,lines=[];
@@ -501,6 +509,7 @@ function quote(){
 
 
 document.addEventListener('click',e=>{
+  const qa=e.target.closest('[data-qadd]');if(qa){const k=qa.dataset.qadd;if(cart[k])cartView();else{cart[k]=1;save();quote()}return}
   const qb=e.target.closest('[data-q]');if(qb){const k=qb.dataset.q,d=qb.dataset.d;
     if(d==='all')delete cart[k];else{cart[k]=(cart[k]||0)+Number(d);if(cart[k]<=0)delete cart[k]}
     save();quote();cartView();return}
