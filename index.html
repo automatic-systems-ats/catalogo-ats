@@ -69,6 +69,17 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:
 .camw{position:relative;display:grid}.camw .cam{height:100%}
 .cb .m{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.cb .m .st{font-size:12px;padding:2px 8px}
 .cb .row{min-height:44px}
+.picks .grid{padding-bottom:0}
+#donde{scroll-margin-top:80px}
+.seeall{display:block;margin:16px auto 6px;background:none;border:0;color:#ff6b74;font-weight:500;font-size:16px;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px 12px}
+@media(max-width:560px){
+  .picks .grid{grid-auto-flow:column;grid-auto-columns:78%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * max(5vw,16px));padding:2px max(5vw,16px) 6px;scroll-padding-inline:max(5vw,16px);scrollbar-width:none}
+  .picks .grid::-webkit-scrollbar{display:none}
+  .picks .camw{scroll-snap-align:start}
+  .picks .cam{display:flex;flex-direction:column}
+  .picks .cam .ph{height:170px;min-height:0}
+  .picks .cam .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px}
+}
 .need{color:#ff6b74;font-size:14px;font-weight:500;line-height:1.3}
 .qadd{position:absolute;right:16px;bottom:16px;min-height:44px;padding:8px 14px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:500;font-size:15px;white-space:nowrap}
 .qadd[data-in]{background:var(--okbg);color:var(--ok)}
@@ -423,6 +434,11 @@ function startHero(){
   v.addEventListener('playing',()=>feed.querySelector('.poster')?.remove(),{once:true});
 }
 
+// Recomendadas para empezar (portada): 2 de interior y 2 de exterior
+const PICKS=['ranger2-pro-3mp','h6c-pro-2mp','h8c-pro','h9c-dual'];
+const card=(x,place)=>`<div class="camw"><button class="cam" data-id="${x.id}"><span class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}" width="300" height="300" decoding="async">${place?`<span class="tier">${PL[x.w]}</span>`:''}</span>
+      <span class="cb"><span class="m"><span>${esc(x.v)}</span>${stock(x)}</span><b>${esc(x.n)}</b>${x.t?`<span class="need">${esc(x.t)}</span>`:''}<span class="feats">${x.f.slice(0,2).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
+      <span class="row"><span class="price">${sol(x.p)}</span></span></span></button><button type="button" class="qadd" data-qadd="${x.id}">+ Agregar</button></div>`;
 function render(keep){
   stopSiren();cancelAnimationFrame(heroRAF);
   const h=(location.hash||'').slice(1).split('-');
@@ -452,7 +468,10 @@ function render(keep){
         <ul class="trust"><li>+20 años instalando</li><li>Garantía de instalación 18 meses</li><li>Configuración gratis</li></ul>
       </div>
     </section>
-    <h2 class="h2">¿Para dónde es la cámara?</h2><p class="lead">Elige y te mostramos las cámaras Wi-Fi que encajan.</p>
+    <section class="picks" aria-labelledby="picks-t"><h2 class="h2" id="picks-t">Recomendadas para empezar</h2><p class="lead">Dos para dentro de casa y dos para fuera. Agrégalas con un toque.</p>
+      <div class="grid">${PICKS.map(id=>P.find(x=>x.id===id)).filter(Boolean).map(x=>card(x,1)).join('')}</div>
+      <button type="button" class="seeall" data-to="donde">¿Buscas otra? Ver todas las cámaras ↓</button></section>
+    <h2 class="h2" id="donde">¿Para dónde es la cámara?</h2><p class="lead">Elige y te mostramos las cámaras Wi-Fi que encajan.</p>
     <div class="doors">${['hogar','negocio'].map(k=>`<button class="door" data-go="${k}" style="--lq:url(${LQ[PH[k][0]]})">${scene(k)}<span class="t"><b>${USE[k].t}</b><span>${k==='hogar'?'Familia, mascotas, la puerta de casa.':'Tienda, oficina, almacén o taller.'}</span><br><span class="go">Elegir ${USE[k].t.toLowerCase()} →</span></span></button>`).join('')}</div>
     <section class="how" aria-labelledby="how-t"><h2 class="h2" id="how-t">Así trabajamos</h2><p class="lead">Llévate solo la cámara o pídela con instalación: tú decides.</p>
       <ol><li><b>Eliges tu cámara</b><span>Agrega las que quieras y toca «Pedir cotización por WhatsApp»: el mensaje se arma solo.</span></li>
@@ -470,9 +489,7 @@ function render(keep){
     app.innerHTML=`<div class="crumb"><span>${USE[use].t}</span> › <b>${PL[place]}</b></div>
     <h1>Cámaras de ${PL[place].toLowerCase()} para tu ${use==='hogar'?'hogar':'negocio'}</h1><p class="lead">${USE[use][place]} Ordenadas de la más económica a la más completa.</p>
     <div class="chips">${FIL.map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${fil===k}">${t}</button>`).join('')}</div>
-    <div class="grid">${V.length?V.map(x=>`<div class="camw"><button class="cam" data-id="${x.id}"><span class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}" width="300" height="300" decoding="async"></span>
-      <span class="cb"><span class="m"><span>${esc(x.v)}</span>${stock(x)}</span><b>${esc(x.n)}</b>${x.t?`<span class="need">${esc(x.t)}</span>`:''}<span class="feats">${x.f.slice(0,2).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
-      <span class="row"><span class="price">${sol(x.p)}</span></span></span></button><button type="button" class="qadd" data-qadd="${x.id}">+ Agregar</button></div>`).join(''):'<div class="empty">No hay cámaras con ese filtro. Prueba con “Todas”.</div>'}</div>
+    <div class="grid">${V.length?V.map(x=>card(x)).join(''):'<div class="empty">No hay cámaras con ese filtro. Prueba con “Todas”.</div>'}</div>
     <div class="help"><div><b>¿No sabes cuál elegir?</b><span>Cuéntanos qué quieres vigilar y te recomendamos una.</span></div><a class="btn out" href="${waHelp(use,place)}" target="_blank" rel="noopener">Ayúdame a elegir →</a></div>`;
   }
   if(!keep)window.scrollTo(0,0);quote();
@@ -513,6 +530,7 @@ document.addEventListener('click',e=>{
   const qb=e.target.closest('[data-q]');if(qb){const k=qb.dataset.q,d=qb.dataset.d;
     if(d==='all')delete cart[k];else{cart[k]=(cart[k]||0)+Number(d);if(cart[k]<=0)delete cart[k]}
     save();quote();cartView();return}
+  const to=e.target.closest('[data-to]');if(to){document.getElementById(to.dataset.to)?.scrollIntoView({behavior:'smooth',block:'start'});return}
   const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
   const f=e.target.closest('[data-f]');if(f){fil=f.dataset.f;render();return}
   const c=e.target.closest('.cam');if(c){open(c.dataset.id);return}
