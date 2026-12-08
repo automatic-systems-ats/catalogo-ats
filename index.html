@@ -93,6 +93,23 @@ dialog.cartdlg{width:min(540px,calc(100vw - 24px))}
 .ctot{display:flex;justify-content:space-between;align-items:baseline;color:var(--soft);font-size:15px;padding:4px 0}.ctot b{font-size:24px;color:var(--ink)}
 @media(max-width:420px){.crow{grid-template-columns:48px minmax(0,1fr) auto;row-gap:6px}.crow img{width:48px;height:48px}.crow .stp{grid-column:2;justify-self:start}.crow .rm{grid-column:3;grid-row:2}}
 .quote .btn{padding:11px 16px;min-height:44px}
+.brand{flex:1}.back{margin-left:0}
+.hwa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:999px;background:#128c4a;color:#fff;text-decoration:none;font-weight:500;flex:none}
+.hwa svg{width:20px;height:20px}
+@media(max-width:560px){.hwa{padding:0;width:44px;justify-content:center}.hwa span{display:none}.bar:has(.back:not([hidden])) .brand{visibility:hidden}}
+.grid{padding-bottom:0!important}
+.help{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:18px 0 140px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.help b{display:block;font-size:18px}.help span{color:var(--soft)}.help .btn{flex:0 0 auto}
+.mode{border:0;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.mode legend{font-weight:700;font-size:17px;margin-bottom:8px;padding:0}
+.mode label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--card)}
+.mode label:has(input:checked){border-color:var(--red);background:var(--redsoft)}
+.mode input{accent-color:var(--red);width:20px;height:20px;margin:2px 0 0;flex:none}
+.mode b{display:block;line-height:1.3}.mode small{display:block;color:var(--soft);font-size:14px}
+.dist{display:grid;gap:6px;font-weight:500}.dist small{color:var(--soft);font-weight:400}
+.dist input{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font-size:16px;min-height:48px}
+.mhint{margin:0;color:#ff6b74;font-size:14px}
+#cgo[aria-disabled=true]{opacity:.6}
 .qlist{font-size:14px;opacity:.8}
 .note{font-size:13px;color:var(--soft);padding-block:6px 20px}#sync[data-ok='1']{color:var(--ok);font-weight:500}#sync[data-ok='1']::before{content:'● '}
 .dl .ph img{position:absolute;inset:0;object-fit:contain}
@@ -205,6 +222,7 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 0 4px rgb(255 42 42/.2);animation:blink 1.2s steps(1) infinite}
 .hero h1{color:#fff;font-size:clamp(34px,5.6vw,64px);margin:12px 0 10px;text-wrap:balance}
 .hero h1 em{font-style:normal;color:#ff2433}
+.hsub b.from{color:#fff;white-space:nowrap}
 .hsub{color:rgb(255 255 255/.8);font-size:clamp(16px,1.6vw,19px);margin:0 0 20px;max-width:34ch}
 .hbtn{display:flex;gap:10px;flex-wrap:wrap}
 .hbtn .btn{flex:1 1 160px;font-size:17px;padding:15px 20px;border-radius:16px}
@@ -221,11 +239,15 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 .facts b{color:var(--ink);font-weight:700}
 @media(max-width:700px){.how ol{grid-template-columns:1fr}.how li{grid-template-columns:52px minmax(0,1fr);column-gap:12px}.how li::before{grid-row:span 2;font-size:40px}}
 @media(max-width:699px){
-  .hero .feed{height:min(57svh,150vw);min-height:400px;width:min(100%,calc(min(57svh,150vw)*.82));margin-inline:auto}
+  .hero{display:flex;flex-direction:column}
+  .hero .feed{height:min(52svh,140vw);min-height:360px;width:min(100%,calc(min(52svh,140vw)*.82));margin-inline:auto}
   .feed video,.feed .poster{object-position:50% 12%}
   .hero .feed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgb(6 7 10/0),#06070a)}
-  .hcopy{padding:4px max(5vw,16px) 30px}
-  .hero h1{margin-top:8px}
+  .hcopy{order:-1;padding:18px max(5vw,16px) 22px}
+  .hero h1{margin-top:8px;font-size:clamp(32px,9vw,40px)}
+  .hsub{font-size:16px;margin-bottom:16px}
+  .hbtn .btn{padding:14px 16px}
+  .trust{margin-top:14px;font-size:13px;gap:6px 12px}
   .hud .q,.hud .bl,.hud .br,.hud .tl,.hud .tr{display:none}
   .toast{top:auto;bottom:20px;transform:translate(-50%,170%)}
   .snd{top:9px}
@@ -244,6 +266,7 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
   <img src="img/logo.webp" alt="ATS" width="44" height="44">
   <div class="brand">Automatic Systems<small>Catálogo de cámaras Wi-Fi</small></div>
   <button class="back" id="back" hidden>← Atrás</button>
+  <a class="hwa" href="https://wa.me/51967580181?text=Hola%20ATS%2C%20quiero%20informaci%C3%B3n%20sobre%20c%C3%A1maras%20Wi-Fi." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 967 580 181"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.1 14.9l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4z"/><path fill="currentColor" d="M9 7.5c-.3 0-.7.1-.9.5-.3.4-1 1-1 2.4s1 2.8 1.2 3c.2.2 2 3.1 4.9 4.2 2.4.9 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4l-2-.9c-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5z"/></svg><span>WhatsApp</span></a>
 </div></header>
 
 <main class="wrap" id="app"></main>
@@ -252,7 +275,7 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 <dialog id="dlg"></dialog>
 <div class="quote" id="quote" hidden><div class="in">
   <button class="sum" id="qview" type="button"><b id="qtot">S/ 0</b> · <span id="qn">0 equipos</span><div class="qlist" id="qlist"></div><span class="qsee">Ver mi lista ›</span></button>
-  <a class="btn red" id="qopen" href="#" target="_blank" rel="noopener">Pedir cotización por WhatsApp →</a>
+  <button class="btn red" id="qopen" type="button">Pedir por WhatsApp →</button>
 </div></div>
 
 <script>
@@ -284,10 +307,20 @@ const FIL=[['all','Todas'],['g','Gira 360°'],['l','Doble lente o más'],['mp','
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const sol=n=>'S/ '+n;
+const WAU=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const waHelp=(use,place)=>WAU(`Hola ATS, busco una cámara de ${PL[place].toLowerCase()} para mi ${use}. ¿Cuál me recomiendan?`);
+let cmode='',cdist='';
+function waCart(){
+  const ids=Object.keys(cart).filter(k=>cart[k]>0&&ALL.some(x=>x.id===k));let tot=0;
+  const lines=ids.map(k=>{const x=ALL.find(y=>y.id===k),q=cart[k];tot+=x.p*q;return `${q} × ${x.n} ${x.v} — ${sol(x.p*q)}${x.s>0?'':' (a pedido)'}`});
+  const how=cmode==='i'?'Lo quiero con instalación. ¿Me pasan el precio?':'Lo quiero solo con delivery (pago contra entrega).';
+  return WAU('Hola ATS, quiero cotizar:\n\n'+lines.join('\n')+'\n\nTotal de equipos: '+sol(tot)+'\n\n'+how+(cdist.trim()?'\nMi distrito: '+cdist.trim():''));
+}
+function goPaint(){const a=document.getElementById('cgo');if(!a)return;a.href=waCart();a.setAttribute('aria-disabled',cmode?'false':'true')}
 let fil='all',cart={};
 try{cart=JSON.parse(localStorage.getItem('ats-cot')||'{}')||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('ats-cot',JSON.stringify(cart))}catch(e){}};
-const stock=x=>x.s>0?'<span class="st ok">Disponible hoy</span>':'<span class="st wait">A pedido</span>';
+const stock=x=>x.s>0?'<span class="st ok">En stock</span>':'<span class="st wait">A pedido</span>';
 
 const PH={hogar:['foto-hogar','50% 45%'],negocio:['foto-negocio','45% 50%'],in:['foto-interior','55% 55%'],out:['foto-exterior','60% 45%']};
 const LQ={"foto-hogar": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZwDImBxM1TMR6cXzgRWQS9YAAP67U4C+w+RE25VXI8qbRMowf/vQrUDOAmQo54Wq3VLxmKuPuTCvCHcQZ2xanLn4o6k3OMhR6IgsaYR/fYHwB134e9nhsrK338DEJBqb3p9ZgB/UFOxqXeRHgkJ14ABfWNwA", "foto-negocio": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdAYwSxdVcu/pTJUVDl5AA/rH3LYASDr+gjdOFy+8KhxwIPO7PA3jczJt0i+5SUMPIfa5On2jTgMGrKA/yGsIIjh4V3OQvMyXr6Y+vvmCNAU3E9FTau1EYV1cNPDNv7uqpCSF+NOinCfguJU3ytpAL0v+vpn6/MMRu79oWGZVqp+W6SI67x4sUI78Ki9ipJJMJSYLON+1yqvgPKZ3NnimKuVW7vbUIg+R4eK5ev5AA", "foto-interior": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBQCdASoYABIAPu1orVCppaQiqAqpMB2JYwAD5mDYon3lKJl3wSvrhB9nJgZ63jCHAAD+CN5VoxpfBDSETdZiDnzAU/HHP+KJyPYHeMzAG7zclq3q/Ozk/KnTqX2YcIhcZ0J3QBBkWDELy2iCyv6SRxr8XgfiXvstW6EUjz0vCrQGFCvruqYoDtFlr32wuTFbcO10yezQDT7QfO8hr7DR0GInCOzEgKm/iuOBe7aSsp1VDGqCg0BoCHVWtuAA", "foto-exterior": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACwBACdASoYABIAPu1qrlCppaQiqAqpMB2JQBajarg25INixr+OjVLOPOWFNwAAAP6o0IhuPhYIZabTCBYryigVcSgeoHFtp8LAlHvkafR6HmjVpsmUSQMS3RNWeALDrwqlSyDYbd97btWOAV3x1VrW41M7Bfzio7r8X46MrG/RxAfYl+nXQfBi6pn+r3OJsNJIYBAA"};
@@ -316,7 +349,7 @@ function applySheet(payload){
 function setSync(t,ok){const el=document.getElementById('sync');if(!el)return;el.textContent=t;el.dataset.ok=ok?'1':'0'}
 async function connectSheet(){
   let mcp=null;try{mcp=await window.claude?.use?.('mcp')}catch(e){}
-  if(!mcp){setSync('Stock sujeto a confirmación por WhatsApp',false);return}
+  if(!mcp){setSync('Stock referencial: te lo confirmamos por WhatsApp',false);return}
   setSync('Conectando con la hoja de precios…',false);
   mcp.watchTool('Google Sheets','get_values',{spreadsheetId:SHEET.id,range:SHEET.range},ev=>{
     if(ev.type==='data'){
@@ -396,7 +429,7 @@ function render(keep){
       <div class="hcopy">
         <span class="eyebrow"><i></i>Tu casa, en vivo en tu celular</span>
         <h1>Si pasa algo, <em>te enteras al instante.</em></h1>
-        <p class="hsub">Cámaras Wi-Fi que ves desde tu celular. Te las llevamos o te las instalamos, y te las dejamos listas.</p>
+        <p class="hsub">Cámaras Wi-Fi para tu hogar o negocio en Trujillo, desde <b class="from">${sol(Math.min(...P.map(x=>x.p)))}</b>. Te las llevamos o te las instalamos, con configuración gratis.</p>
         <div class="hbtn"><button class="btn red" data-go="hogar">Para mi hogar</button><button class="btn ghost" data-go="negocio">Para mi negocio</button></div>
         <ul class="trust"><li>+20 años instalando</li><li>Garantía de instalación 18 meses</li><li>Configuración gratis</li></ul>
       </div>
@@ -422,7 +455,8 @@ function render(keep){
     <div class="chips">${FIL.map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${fil===k}">${t}</button>`).join('')}</div>
     <div class="grid">${V.length?V.map(x=>`<button class="cam" data-id="${x.id}"><span class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}" width="300" height="300" decoding="async"><span class="tier">${x.tier}</span></span>
       <span class="cb"><span class="m">${esc(x.v)}</span><b>${esc(x.n)}</b><span class="feats">${x.f.slice(0,2).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
-      <span class="row"><span class="price">${sol(x.p)}</span>${stock(x)}</span></span></button>`).join(''):'<div class="empty">No hay cámaras con ese filtro. Prueba con “Todas”.</div>'}</div>`;
+      <span class="row"><span class="price">${sol(x.p)}</span>${stock(x)}</span></span></button>`).join(''):'<div class="empty">No hay cámaras con ese filtro. Prueba con “Todas”.</div>'}</div>
+    <div class="help"><div><b>¿No sabes cuál elegir?</b><span>Cuéntanos qué quieres vigilar y te recomendamos una.</span></div><a class="btn out" href="${waHelp(use,place)}" target="_blank" rel="noopener">Ayúdame a elegir →</a></div>`;
   }
   if(!keep)window.scrollTo(0,0);quote();
 }
@@ -452,7 +486,6 @@ function quote(){
   ids.forEach(k=>{const x=ALL.find(y=>y.id===k),q=cart[k];tot+=x.p*q;n+=q;lines.push(`${q} × ${x.n} ${x.v} — ${sol(x.p*q)}${x.s>0?'':' (a pedido)'}`)});
   $('#qtot').textContent=sol(tot);$('#qn').textContent=n+(n===1?' equipo':' equipos');
   $('#qlist').textContent=ids.map(k=>cart[k]+'× '+ALL.find(y=>y.id===k).n).join(' · ');
-  $('#qopen').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hola ATS, quiero cotizar:\n\n'+lines.join('\n')+'\n\nEquipos: '+sol(tot)+'\n\nLo quiero (borra lo que no va):\n• Solo las cámaras, con delivery (pago contra entrega)\n• Con instalación\n\nMi distrito (para coordinar la entrega o la instalación): ');
 }
 
 
@@ -479,12 +512,20 @@ function cartView(){
   dlg.className='cartdlg';
   dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="cart"><h2>Tu lista</h2>${rows}
     <div class="ctot"><span>Total de equipos</span><b>${sol(tot)}</b></div>
-    <button type="button" class="btn red" id="cgo">${esc($('#qopen').textContent)}</button>
+    <fieldset class="mode"><legend>¿Cómo lo quieres?</legend>
+    <label><input type="radio" name="cmode" value="d"${cmode==='d'?' checked':''}><span><b>Solo los equipos, con delivery</b><small>Te los llevamos en Trujillo y pagas al recibirlos</small></span></label>
+    <label><input type="radio" name="cmode" value="i"${cmode==='i'?' checked':''}><span><b>Con instalación</b><small>Te damos el precio antes de empezar</small></span></label></fieldset>
+    <label class="dist"><span>Tu distrito <small>(opcional, para coordinar)</small></span><input id="cdist" type="text" autocomplete="address-level2" value="${esc(cdist)}" placeholder="Ej.: Trujillo"></label>
+    <p class="mhint" id="mhint" hidden>Elige una opción para continuar.</p>
+    <a class="btn red" id="cgo" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp →</a>
     <button type="button" class="btn out" id="cclear">Vaciar lista</button></div>`;
-  $('#dx').onclick=shut;$('#cgo').onclick=()=>$('#qopen').click();
+  $('#dx').onclick=shut;$('#cgo').onclick=e=>{if(!cmode){e.preventDefault();$('#mhint').hidden=false;dlg.querySelector('.mode input').focus();return}goPaint()};goPaint();
   $('#cclear').onclick=()=>{cart={};save();quote();shut()};
   if(!dlg.open){dlg.showModal();if(!(history.state&&history.state.dlg))history.pushState({dlg:1},'')}
 }
+$('#qopen').onclick=()=>cartView();
+dlg.addEventListener('change',e=>{if(e.target.name==='cmode'){cmode=e.target.value;const h=document.getElementById('mhint');if(h)h.hidden=true;goPaint()}});
+dlg.addEventListener('input',e=>{if(e.target.id==='cdist'){cdist=e.target.value;goPaint()}});
 window.addEventListener('hashchange',()=>{fil='all';render()});
 // Botón «atrás» del celular: cierra la ficha abierta en vez de cambiar de pantalla
 function shut(){if(dlg.open)dlg.close();if(history.state&&history.state.dlg)history.back()}
@@ -496,7 +537,7 @@ const warm=()=>{['foto-interior','foto-exterior','foto-hogar','foto-negocio'].co
 (window.requestIdleCallback||((f)=>setTimeout(f,400)))(warm);
 }
 </script>
-<div class="wrap note"><span id="sync" data-ok="0">Stock sujeto a confirmación por WhatsApp</span> · Precios por equipo en soles. Fotos de ambientes: Pexels.</div>
+<div class="wrap note"><span id="sync" data-ok="0">Stock referencial: te lo confirmamos por WhatsApp</span> · Precios por equipo en soles. Video de portada ilustrativo. Fotos de ambientes: Pexels.</div>
 
 </body>
 </html>
