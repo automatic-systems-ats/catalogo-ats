@@ -274,7 +274,7 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 
 <dialog id="dlg"></dialog>
 <div class="quote" id="quote" hidden><div class="in">
-  <button class="sum" id="qview" type="button"><b id="qtot">S/ 0</b> · <span id="qn">0 equipos</span><div class="qlist" id="qlist"></div><span class="qsee">Ver mi lista ›</span></button>
+  <button class="sum" id="qview" type="button"><b id="qtot">S/ 0</b> · <span id="qn">0 artículos</span><div class="qlist" id="qlist"></div><span class="qsee">Ver mi lista ›</span></button>
   <button class="btn red" id="qopen" type="button">Pedir por WhatsApp →</button>
 </div></div>
 
@@ -314,7 +314,7 @@ function waCart(){
   const ids=Object.keys(cart).filter(k=>cart[k]>0&&ALL.some(x=>x.id===k));let tot=0;
   const lines=ids.map(k=>{const x=ALL.find(y=>y.id===k),q=cart[k];tot+=x.p*q;return `${q} × ${x.n} ${x.v} — ${sol(x.p*q)}${x.s>0?'':' (a pedido)'}`});
   const how=cmode==='i'?'Lo quiero con instalación. ¿Me pasan el precio?':'Lo quiero solo con delivery (pago contra entrega).';
-  return WAU('Hola ATS, quiero cotizar:\n\n'+lines.join('\n')+'\n\nTotal de equipos: '+sol(tot)+'\n\n'+how+(cdist.trim()?'\nMi distrito: '+cdist.trim():''));
+  return WAU('Hola ATS, quiero cotizar:\n\n'+lines.join('\n')+'\n\nTotal de artículos: '+sol(tot)+'\n\n'+how+(cdist.trim()?'\nMi distrito: '+cdist.trim():''));
 }
 function goPaint(){const a=document.getElementById('cgo');if(!a)return;a.href=waCart();a.setAttribute('aria-disabled',cmode?'false':'true')}
 let fil='all',cart={};
@@ -484,7 +484,7 @@ function quote(){
   $('#quote').hidden=!ids.length;if(!ids.length)return;
   let tot=0,n=0,lines=[];
   ids.forEach(k=>{const x=ALL.find(y=>y.id===k),q=cart[k];tot+=x.p*q;n+=q;lines.push(`${q} × ${x.n} ${x.v} — ${sol(x.p*q)}${x.s>0?'':' (a pedido)'}`)});
-  $('#qtot').textContent=sol(tot);$('#qn').textContent=n+(n===1?' equipo':' equipos');
+  $('#qtot').textContent=sol(tot);$('#qn').textContent=n+(n===1?' artículo':' artículos');
   $('#qlist').textContent=ids.map(k=>cart[k]+'× '+ALL.find(y=>y.id===k).n).join(' · ');
 }
 
@@ -496,7 +496,7 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
   const f=e.target.closest('[data-f]');if(f){fil=f.dataset.f;render();return}
   const c=e.target.closest('.cam');if(c){open(c.dataset.id);return}
-  const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;cart[k]=(cart[k]||0)+1;save();quote();a.textContent='Agregada ✓';return}
+  const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;cart[k]=(cart[k]||0)+1;save();quote();a.textContent=k===SD.id?'Memoria agregada ✓':'Cámara agregada ✓';return}
   if(e.target===dlg)shut();
 });
 $('#back').onclick=()=>{const h=(location.hash||'').slice(1).split('-');location.hash=h.length>1?h[0]:'';if(h.length<2)history.replaceState(null,'',location.pathname);render()};
@@ -511,7 +511,7 @@ function cartView(){
     <button type="button" class="rm" data-q="${k}" data-d="all" aria-label="Quitar ${esc(x.n)}">×</button></div>`}).join('');
   dlg.className='cartdlg';
   dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="cart"><h2>Tu lista</h2>${rows}
-    <div class="ctot"><span>Total de equipos</span><b>${sol(tot)}</b></div>
+    <div class="ctot"><span>Total de artículos</span><b>${sol(tot)}</b></div>
     <fieldset class="mode"><legend>¿Cómo lo quieres?</legend>
     <label><input type="radio" name="cmode" value="d"${cmode==='d'?' checked':''}><span><b>Solo los equipos, con delivery</b><small>Te los llevamos en Trujillo y pagas al recibirlos</small></span></label>
     <label><input type="radio" name="cmode" value="i"${cmode==='i'?' checked':''}><span><b>Con instalación</b><small>Te damos el precio antes de empezar</small></span></label></fieldset>
