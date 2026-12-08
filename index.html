@@ -69,6 +69,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:
 .camw{position:relative;display:grid}.camw .cam{height:100%}
 .cb .m{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.cb .m .st{font-size:12px;padding:2px 8px}
 .cb .row{min-height:44px}
+.need{color:#ff6b74;font-size:14px;font-weight:500;line-height:1.3}
 .qadd{position:absolute;right:16px;bottom:16px;min-height:44px;padding:8px 14px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:500;font-size:15px;white-space:nowrap}
 .qadd[data-in]{background:var(--okbg);color:var(--ok)}
 @media(max-width:560px){.qadd{right:12px;bottom:12px;padding:8px 12px}}
@@ -299,22 +300,22 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 {
 const WA='51967580181';
 const P=[
-{id:'ranger2-pro-3mp',n:'IMOU Ranger 2 Pro',v:'2K · 3MP',w:'in',p:99,s:1,mp:3,l:1,g:1,f:['Gira 360°','Visión nocturna a color','Llamada con un toque']},
-{id:'h6c-pro-2mp',n:'EZVIZ H6c Pro',v:'Full HD · 2MP',w:'in',p:109,s:1,mp:2,l:1,g:1,f:['Gira 340° y 55°','Detección de personas','Visión nocturna hasta 10 m']},
+{id:'ranger2-pro-3mp',t:'Ideal para adultos mayores',n:'IMOU Ranger 2 Pro',v:'2K · 3MP',w:'in',p:99,s:1,mp:3,l:1,g:1,f:['Gira 360°','Visión nocturna a color','Llamada con un toque']},
+{id:'h6c-pro-2mp',t:'Te avisa si entra alguien',n:'EZVIZ H6c Pro',v:'Full HD · 2MP',w:'in',p:109,s:1,mp:2,l:1,g:1,f:['Gira 340° y 55°','Visión nocturna hasta 10 m','Detección de personas']},
 {id:'h6c-g1-2k',n:'EZVIZ H6c G1',v:'2K · 3MP',w:'in',p:109,s:2,mp:3,l:1,g:1,f:['Gira 360°','Visión nocturna','Mírala desde tu celular']},
-{id:'hero-a1',n:'Dahua Hero A1',v:'3MP',w:'in',p:109,s:3,mp:3,l:1,g:1,f:['Gira y sigue el movimiento','Habla por la cámara','Modo privacidad']},
-{id:'ranger2-pro-5mp',n:'IMOU Ranger 2 Pro',v:'5MP',w:'in',p:139,s:1,mp:5,l:1,g:1,f:['Gira 360°','Más nitidez: 5MP','Visión nocturna']},
-{id:'h6c-g1-3k',n:'EZVIZ H6c G1',v:'3K · 5MP',w:'in',p:169,s:1,mp:5,l:1,g:1,f:['Vista panorámica 360°','Resolución 3K','Visión nocturna']},
-{id:'h6c-g1-4k',n:'EZVIZ H6c G1',v:'4K · 8MP',w:'in',p:179,s:1,mp:8,l:1,g:1,f:['Resolución 4K','Gira 340° y 55°','Visión nocturna']},
-{id:'hero-dual-d1',n:'Dahua Hero Dual D1',v:'Doble lente · 10MP',w:'in',p:199,s:1,mp:10,l:2,g:1,f:['Dos lentes en una cámara','Gira para seguir la escena','10MP en total']},
-{id:'ranger2-dual',n:'IMOU Ranger 2 Dual',v:'Doble lente · 10MP',w:'in',p:209,s:1,mp:10,l:2,g:1,f:['Dos lentes: cerca y lejos','Gira 360°','10MP en total']},
-{id:'h8c-pro',n:'EZVIZ H8c Pro',v:'2K · 3MP',w:'out',p:189,s:2,mp:3,l:1,g:1,f:['Panorámica 360°','Visión nocturna a color','Seguimiento con IA']},
-{id:'picoo-a2',n:'Dahua Picoo A2',v:'3K · 5MP',w:'out',p:199,s:1,mp:5,l:1,g:1,f:['Gira para cubrir todo','Para exterior, todo clima','Wi-Fi 6']},
-{id:'picoo-dual-d1',n:'Dahua Picoo Dual D1',v:'Doble lente · 5MP + 5MP',w:'out',p:199,s:0,mp:10,l:2,g:1,f:['Dos lentes en una cámara','Para exterior, todo clima','Wi-Fi 6']},
-{id:'bullet-d1',n:'Dahua Bullet D1',v:'5MP · lente fija',w:'out',p:219,s:1,mp:5,l:1,g:0,f:['Ángulo amplio fijo','Disuasión activa con luz','Para exterior']},
-{id:'h9c-dual',n:'EZVIZ H9c Dual',v:'Doble lente · 10MP',w:'out',p:279,s:2,mp:10,l:2,g:1,f:['Vista fija + giratoria','Sirena y luz disuasiva','Resiste lluvia y polvo']},
-{id:'cruiser-triple',n:'IMOU Cruiser Triple',v:'Tres lentes · 11MP',w:'out',p:309,s:1,mp:11,l:3,g:1,f:['Tres lentes en una cámara','Visión nocturna a color','Gira para seguir la escena']},
-{id:'cruiser-pano-z',n:'IMOU Cruiser Pano Z',v:'Cuatro lentes · 13MP',w:'out',p:359,s:1,mp:13,l:4,g:1,f:['Cuatro lentes y zoom','Detecta personas y vehículos','Wi-Fi 6 doble banda']}];
+{id:'hero-a1',t:'Privacidad cuando estás en casa',n:'Dahua Hero A1',v:'3MP',w:'in',p:109,s:3,mp:3,l:1,g:1,f:['Gira y sigue el movimiento','Habla por la cámara','Modo privacidad']},
+{id:'ranger2-pro-5mp',t:'Imagen más nítida',n:'IMOU Ranger 2 Pro',v:'5MP',w:'in',p:139,s:1,mp:5,l:1,g:1,f:['Gira 360°','Más nitidez: 5MP','Visión nocturna']},
+{id:'h6c-g1-3k',t:'Para salas amplias',n:'EZVIZ H6c G1',v:'3K · 5MP',w:'in',p:169,s:1,mp:5,l:1,g:1,f:['Vista panorámica 360°','Resolución 3K','Visión nocturna']},
+{id:'h6c-g1-4k',t:'El máximo detalle',n:'EZVIZ H6c G1',v:'4K · 8MP',w:'in',p:179,s:1,mp:8,l:1,g:1,f:['Resolución 4K','Gira 340° y 55°','Visión nocturna']},
+{id:'hero-dual-d1',t:'Sigue lo que pasa',n:'Dahua Hero Dual D1',v:'Doble lente · 10MP',w:'in',p:199,s:1,mp:10,l:2,g:1,f:['Dos lentes en una cámara','Gira para seguir la escena','10MP en total']},
+{id:'ranger2-dual',t:'Ve cerca y lejos a la vez',n:'IMOU Ranger 2 Dual',v:'Doble lente · 10MP',w:'in',p:209,s:1,mp:10,l:2,g:1,f:['Gira 360°','10MP en total','Dos lentes: cerca y lejos']},
+{id:'h8c-pro',t:'Sigue a quien se mueve',n:'EZVIZ H8c Pro',v:'2K · 3MP',w:'out',p:189,s:2,mp:3,l:1,g:1,f:['Panorámica 360°','Visión nocturna a color','Seguimiento con IA']},
+{id:'picoo-a2',t:'Para patio o cochera',n:'Dahua Picoo A2',v:'3K · 5MP',w:'out',p:199,s:1,mp:5,l:1,g:1,f:['Gira para cubrir todo','Para exterior, todo clima','Wi-Fi 6']},
+{id:'picoo-dual-d1',t:'Vigila dos zonas',n:'Dahua Picoo Dual D1',v:'Doble lente · 5MP + 5MP',w:'out',p:199,s:0,mp:10,l:2,g:1,f:['Para exterior, todo clima','Wi-Fi 6','Dos lentes en una cámara']},
+{id:'bullet-d1',t:'Ahuyenta con luz',n:'Dahua Bullet D1',v:'5MP · lente fija',w:'out',p:219,s:1,mp:5,l:1,g:0,f:['Ángulo amplio fijo','Para exterior','Disuasión activa con luz']},
+{id:'h9c-dual',t:'Asusta con sirena',n:'EZVIZ H9c Dual',v:'Doble lente · 10MP',w:'out',p:279,s:2,mp:10,l:2,g:1,f:['Vista fija + giratoria','Resiste lluvia y polvo','Sirena y luz disuasiva']},
+{id:'cruiser-triple',t:'Para fachadas anchas',n:'IMOU Cruiser Triple',v:'Tres lentes · 11MP',w:'out',p:309,s:1,mp:11,l:3,g:1,f:['Tres lentes en una cámara','Visión nocturna a color','Gira para seguir la escena']},
+{id:'cruiser-pano-z',t:'Distingue autos y personas',n:'IMOU Cruiser Pano Z',v:'Cuatro lentes · 13MP',w:'out',p:359,s:1,mp:13,l:4,g:1,f:['Cuatro lentes y zoom','Wi-Fi 6 doble banda','Detecta personas y vehículos']}];
 const SD={id:'microsd-64',n:'MicroSD HIKSEMI Neo Lux',v:'64 GB',p:59,s:4,f:['Graba lo que ve tu cámara','Hasta 100 MB/s','Clase V30']};
 const ALL=[...P,SD];
 const USE={hogar:{t:'Hogar',in:'Mira a tus hijos, mascotas o adultos mayores desde tu celular.',out:'Vigila la puerta, el patio y la cochera, de día y de noche.'},
@@ -465,13 +466,12 @@ function render(keep){
     <div class="doors">${['in','out'].map(k=>`<button class="door" data-go="${use}-${k}" style="--lq:url(${LQ[PH[k][0]]})">${scene(use,k)}<span class="t"><b>${PL[k]}</b><span>${USE[use][k]}</span><br><span class="go">${P.filter(x=>x.w===k).length} cámaras →</span></span></button>`).join('')}</div>`;
   }else{
     let L=P.filter(x=>x.w===place).sort((a,b)=>a.p-b.p);
-    const n=L.length;L=L.map((x,i)=>({...x,tier:i<n/3?'Económica':i<2*n/3?'Intermedia':'Completa'}));
     const V=L.filter(x=>fil==='all'||(fil==='g'&&x.g)||(fil==='l'&&x.l>1)||(fil==='mp'&&x.mp>=5));
     app.innerHTML=`<div class="crumb"><span>${USE[use].t}</span> › <b>${PL[place]}</b></div>
     <h1>Cámaras de ${PL[place].toLowerCase()} para tu ${use==='hogar'?'hogar':'negocio'}</h1><p class="lead">${USE[use][place]} Ordenadas de la más económica a la más completa.</p>
     <div class="chips">${FIL.map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${fil===k}">${t}</button>`).join('')}</div>
-    <div class="grid">${V.length?V.map(x=>`<div class="camw"><button class="cam" data-id="${x.id}"><span class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}" width="300" height="300" decoding="async"><span class="tier">${x.tier}</span></span>
-      <span class="cb"><span class="m"><span>${esc(x.v)}</span>${stock(x)}</span><b>${esc(x.n)}</b><span class="feats">${x.f.slice(0,2).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
+    <div class="grid">${V.length?V.map(x=>`<div class="camw"><button class="cam" data-id="${x.id}"><span class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}" width="300" height="300" decoding="async"></span>
+      <span class="cb"><span class="m"><span>${esc(x.v)}</span>${stock(x)}</span><b>${esc(x.n)}</b>${x.t?`<span class="need">${esc(x.t)}</span>`:''}<span class="feats">${x.f.slice(0,2).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
       <span class="row"><span class="price">${sol(x.p)}</span></span></span></button><button type="button" class="qadd" data-qadd="${x.id}">+ Agregar</button></div>`).join(''):'<div class="empty">No hay cámaras con ese filtro. Prueba con “Todas”.</div>'}</div>
     <div class="help"><div><b>¿No sabes cuál elegir?</b><span>Cuéntanos qué quieres vigilar y te recomendamos una.</span></div><a class="btn out" href="${waHelp(use,place)}" target="_blank" rel="noopener">Ayúdame a elegir →</a></div>`;
   }
