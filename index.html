@@ -451,9 +451,40 @@ function startHero(){
 
 // Recomendadas para empezar (portada): 2 de interior y 2 de exterior
 const PICKS=['ranger2-pro-3mp','h6c-pro-2mp','h8c-pro','h9c-dual'];
-const card=(x,place)=>`<div class="camw"><button class="cam" data-id="${x.id}"><span class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}" width="300" height="300" decoding="async">${place?`<span class="tier">${PL[x.w]}</span>`:''}</span>
-      <span class="cb"><span class="m"><span>${esc(x.v)}</span>${stock(x)}</span><b>${esc(x.n)}</b>${x.t?`<span class="need">${esc(x.t)}</span>`:''}<span class="feats">${x.f.slice(0,2).map(t=>`<span>${esc(t)}</span>`).join('')}</span>
-      <span class="row"><span class="price">${sol(x.p)}</span></span></span></button><button type="button" class="qadd" data-qadd="${x.id}">+ Agregar</button></div>`;
+const CAMERA_BENEFITS = {
+  "ranger2-pro-3mp": "Comunícate con una llamada de un toque",
+  "h6c-pro-2mp": "Recibe avisos cuando detecta personas",
+  "h6c-g1-2k": "Revisa tu espacio desde el celular",
+  "hero-a1": "Habla por la cámara y activa el modo privacidad",
+  "ranger2-pro-5mp": "Revisa la escena con resolución de 5 MP",
+  "h6c-g1-3k": "Explora tu espacio con vista panorámica",
+  "h6c-g1-4k": "Consulta tus imágenes en resolución 4K",
+  "hero-dual-d1": "Supervisa con dos lentes en una cámara",
+  "ranger2-dual": "Observa cerca y lejos con dos lentes",
+  "h8c-pro": "Sigue el movimiento en exteriores",
+  "picoo-a2": "Supervisa exteriores con conexión Wi-Fi 6",
+  "picoo-dual-d1": "Vigila dos zonas desde una cámara",
+  "bullet-d1": "Ilumina el acceso para disuadir",
+  "h9c-dual": "Combina una vista fija con otra giratoria",
+  "cruiser-triple": "Observa tu fachada con tres lentes",
+  "cruiser-pano-z": "Detecta personas y vehículos"
+};
+const card = (x, place) => {
+  const lenses = x.l === 1 ? '1 lente' : x.l + ' lentes';
+  return `<div class="camw">
+    <button class="cam" data-id="${x.id}" aria-label="Ver detalles de ${esc(x.n)} ${esc(x.v)}">
+      <span class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}" width="300" height="300" decoding="async">${place ? `<span class="tier">${PL[x.w]}</span>` : ''}</span>
+      <span class="cb">
+        <b>${esc(x.n)}</b><span class="variant">${esc(x.v)}</span>
+        <span class="need">${esc(CAMERA_BENEFITS[x.id] || x.t || x.f[0])}</span>
+        <span class="compare-specs"><span><small>Resolución${x.l > 1 ? ' total' : ''}</small><strong>${x.mp} MP</strong></span><span><small>Lentes</small><strong>${lenses}</strong></span></span>
+        <span class="m">${stock(x)}<span class="details-link">Ver detalles</span></span>
+        <span class="row"><span class="price">${sol(x.p)}</span><span class="per-unit">por equipo</span></span>
+      </span>
+    </button>
+    <button type="button" class="qadd" data-qadd="${x.id}">Agregar a mi cotización</button>
+  </div>`;
+};
 function render(keep){
   stopSiren();cancelAnimationFrame(heroRAF);
   const h=(location.hash||'').slice(1).split('-');
@@ -535,7 +566,7 @@ function open(id){
   if(!(history.state&&history.state.dlg))history.pushState({dlg:1},'');
 }
 
-function paintAdds(){document.querySelectorAll('[data-qadd]').forEach(b=>{const n=cart[b.dataset.qadd]||0;b.toggleAttribute('data-in',n>0);b.textContent=n?'✓ En tu lista':'+ Agregar';b.setAttribute('aria-label',(n?'Ver tu lista: ':'Agregar ')+ALL.find(y=>y.id===b.dataset.qadd).n)})}
+function paintAdds(){document.querySelectorAll('[data-qadd]').forEach(b=>{const n=cart[b.dataset.qadd]||0;b.toggleAttribute('data-in',n>0);b.textContent=n?'Ver mi cotización':'Agregar a mi cotización';b.setAttribute('aria-label',(n?'Ver tu lista: ':'Agregar ')+ALL.find(y=>y.id===b.dataset.qadd).n)})}
 function quote(){
   paintAdds();
   const ids=Object.keys(cart).filter(k=>cart[k]>0&&ALL.some(x=>x.id===k));
@@ -642,6 +673,37 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .picks,.how{padding-block:28px}
 }
 @media(prefers-reduced-motion:reduce){.need-option,.camw>.cam,.btn,.qadd,.chip,.back{transition:none}.need-option:hover{transform:none}}
+</style>
+
+<style id="ats-product-cards">
+.camw{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.camw>.cam{border:0;border-radius:0;display:flex;flex-direction:column;flex:1;width:100%;height:auto}
+.camw>.cam:hover{box-shadow:none}
+.camw .ph{width:100%;aspect-ratio:1.25;height:auto;min-height:0}
+.camw .ph img{width:100%;height:100%;padding:24px}
+.camw .cb{width:100%;gap:10px;padding:20px}
+.camw .cb>b{font-size:19px;line-height:1.3}
+.variant{font-size:15px;color:#e2e5eb;font-weight:500}
+.camw .need{min-height:3.9em;line-height:1.3;font-size:15px}
+.compare-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-block:1px solid var(--line);padding-block:14px;margin:4px 0}
+.compare-specs>span{display:flex;flex-direction:column;gap:4px}
+.compare-specs small{font-size:14px;color:var(--soft)}
+.compare-specs strong{font-size:16px;font-weight:500}
+.details-link{font-size:14px;color:#dce0e8;text-decoration:underline;text-underline-offset:3px}
+.per-unit{color:var(--soft);font-size:14px}
+.camw .row{justify-content:flex-start;align-items:baseline;padding-top:12px}
+.camw .price{font-size:26px}
+.camw .qadd{position:static;margin:0 20px 20px;white-space:normal;min-height:48px}
+.picks .grid{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;margin-inline:0;padding-inline:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1100px){.picks .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){
+.picks .grid,.grid{grid-template-columns:1fr;gap:20px}
+.picks .camw .cam{display:flex}
+.picks .camw .ph,.camw .ph{height:210px;aspect-ratio:auto}
+.picks .camw .ph img{padding:20px}
+.camw .need{min-height:0}
+.camw .cb{padding:20px}
+}
 </style>
 </body>
 </html>
