@@ -510,7 +510,8 @@ function startCarousel() {
     const current = cards.reduce((best, card, i) =>
       Math.abs(card.offsetLeft - cards[0].offsetLeft - track.scrollLeft) <
       Math.abs(cards[best].offsetLeft - cards[0].offsetLeft - track.scrollLeft) ? i : best, 0);
-    const target = (current + direction + cards.length) % cards.length;
+    const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+    const target = direction > 0 && atEnd ? 0 : (current + direction + cards.length) % cards.length;
     track.scrollTo({left:cards[target].offsetLeft - cards[0].offsetLeft, behavior:motion.matches?'instant':'smooth'});
   };
   previous.onclick = () => { resumeAt = Date.now() + 6000; move(-1); };
