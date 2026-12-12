@@ -304,7 +304,7 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 <dialog id="dlg"></dialog>
 <div class="quote" id="quote" hidden><div class="in">
   <button class="sum" id="qview" type="button"><b id="qtot">S/ 0</b><span class="qdot"> · </span><span id="qn">0 artículos</span><div class="qlist" id="qlist"></div><span class="qsee">Ver mi lista ›</span></button>
-  <button class="btn red" id="qopen" type="button">Pedir por WhatsApp →</button>
+  <button class="btn red" id="qopen" type="button">Cotizar por WhatsApp</button>
 </div></div>
 
 <script>
@@ -357,8 +357,8 @@ let cmode='',cdist='';
 function waCart(){
   const ids=Object.keys(cart).filter(k=>cart[k]>0&&ALL.some(x=>x.id===k));let tot=0;
   const lines=ids.map(k=>{const x=ALL.find(y=>y.id===k),q=cart[k];tot+=x.p*q;return `${q} × ${x.n} ${x.v} — ${sol(x.p*q)}${x.s>0?'':' (a pedido)'}`});
-  const how=cmode==='i'?'Lo quiero con instalación. ¿Me pasan el precio?':'Lo quiero solo con delivery (pago contra entrega).';
-  return WAU('Hola ATS, quiero cotizar:\n\n'+lines.join('\n')+'\n\nTotal de artículos: '+sol(tot)+'\n\n'+how+(cdist.trim()?'\nMi distrito: '+cdist.trim():''));
+  const how=cmode==='i'?'Lo quiero con instalación. ¿Me confirman el precio final?':'Lo quiero con delivery y pago contra entrega. ¿Me confirman el costo del envío?';
+  return WAU('Hola ATS, quiero cotizar:\n\n'+lines.join('\n')+'\n\nSubtotal de equipos: '+sol(tot)+'\n\n'+how+(cdist.trim()?'\nMi distrito: '+cdist.trim():''));
 }
 function goPaint(){const a=document.getElementById('cgo');if(!a)return;a.href=waCart();a.setAttribute('aria-disabled',cmode?'false':'true')}
 let fil='all',cart={};
@@ -485,7 +485,60 @@ const card = (x, place) => {
     <button type="button" class="qadd" data-qadd="${x.id}">Agregar a mi cotización</button>
   </div>`;
 };
+
+let stopCarousel = () => {};
+function startCarousel() {
+  const track = document.querySelector('.picks .grid');
+  if (!track) return;
+  const controls = document.createElement('div');
+  controls.className = 'carousel-controls';
+  controls.innerHTML = '<button type="button" aria-label="Cámara anterior">Anterior</button><button type="button">Pausar movimiento</button><button type="button" aria-label="Cámara siguiente">Siguiente</button>';
+  track.after(controls);
+  track.setAttribute('aria-label', 'Cámaras recomendadas. Desliza para explorar.');
+  const [previous, toggle, next] = controls.children;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches;
+  let held = false;
+  let hovered = false;
+  let resumeAt = 0;
+  const updateLabel = () => {
+    toggle.textContent = paused ? 'Activar movimiento' : 'Pausar movimiento';
+    toggle.setAttribute('aria-pressed', String(paused));
+  };
+  const move = direction => {
+    const cards = [...track.children];
+    const current = cards.reduce((best, card, i) =>
+      Math.abs(card.offsetLeft - cards[0].offsetLeft - track.scrollLeft) <
+      Math.abs(cards[best].offsetLeft - cards[0].offsetLeft - track.scrollLeft) ? i : best, 0);
+    const target = (current + direction + cards.length) % cards.length;
+    track.scrollTo({left:cards[target].offsetLeft - cards[0].offsetLeft, behavior:motion.matches?'instant':'smooth'});
+  };
+  previous.onclick = () => { resumeAt = Date.now() + 6000; move(-1); };
+  next.onclick = () => { resumeAt = Date.now() + 6000; move(1); };
+  toggle.onclick = () => { paused = !paused; updateLabel(); };
+  const controller = new AbortController();
+  const listen = (target, event, handler) => target.addEventListener(event, handler, {signal:controller.signal, passive:true});
+  listen(track, 'pointerdown', () => { held = true; });
+  const release = () => { held = false; resumeAt = Date.now() + 6000; };
+  listen(window, 'pointerup', release);
+  listen(window, 'pointercancel', release);
+  listen(track, 'pointerenter', e => { if(e.pointerType==='mouse') hovered = true; });
+  listen(track, 'pointerleave', () => { hovered = false; resumeAt = Date.now() + 6000; });
+  listen(track, 'wheel', () => { resumeAt = Date.now() + 6000; });
+  listen(motion, 'change', () => { paused = motion.matches; updateLabel(); });
+  const timer = setInterval(() => {
+    const rect = track.getBoundingClientRect();
+    if(paused || held || hovered || document.hidden || dlg.open ||
+      track.contains(document.activeElement) || Date.now()<resumeAt ||
+      rect.bottom<0 || rect.top>innerHeight) return;
+    move(1);
+  }, 4500);
+  stopCarousel = () => { clearInterval(timer); controller.abort(); };
+  updateLabel();
+}
+
 function render(keep){
+  stopCarousel();
   stopSiren();cancelAnimationFrame(heroRAF);
   const h=(location.hash||'').slice(1).split('-');
   const use=USE[h[0]]?h[0]:null;
@@ -544,6 +597,7 @@ function render(keep){
     <div class="help"><div><b>¿No sabes cuál elegir?</b><span>Cuéntanos qué quieres vigilar y te recomendamos una.</span></div><a class="btn out" href="${waHelp(use,place)}" target="_blank" rel="noopener">Ayúdame a elegir →</a></div>`;
   }
   if(!keep)window.scrollTo(0,0);quote();
+  startCarousel();
 }
 
 function open(id){
@@ -601,15 +655,15 @@ function cartView(){
     <div class="stp"><button type="button" data-q="${k}" data-d="-1" aria-label="Una menos">−</button><span>${q}</span><button type="button" data-q="${k}" data-d="1" aria-label="Una más">+</button></div>
     <button type="button" class="rm" data-q="${k}" data-d="all" aria-label="Quitar ${esc(x.n)}">×</button></div>`}).join('');
   dlg.className='cartdlg';
-  dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="cart"><h2>Tu lista</h2>${rows}
-    <div class="ctot"><span>Total de artículos</span><b>${sol(tot)}</b></div>
-    <fieldset class="mode"><legend>¿Cómo lo quieres?</legend>
+  dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="cart"><h2>Tu cotización</h2><p class="quote-intro">Revisa tus cámaras y elige cómo recibirlas.</p>${rows}
+    <div class="ctot"><span>Subtotal de equipos</span><b>${sol(tot)}</b></div>
+    <p class="quote-note">Instalación y costo de delivery por confirmar según tu distrito. La configuración en tu celular es gratis.</p><fieldset class="mode"><legend>¿Cómo lo quieres?</legend>
     <label><input type="radio" name="cmode" value="d"${cmode==='d'?' checked':''}><span><b>Solo los equipos, con delivery</b><small>Te los llevamos en Trujillo y pagas al recibirlos</small></span></label>
     <label><input type="radio" name="cmode" value="i"${cmode==='i'?' checked':''}><span><b>Con instalación</b><small>Te damos el precio antes de empezar</small></span></label></fieldset>
     <label class="dist"><span>Tu distrito <small>(opcional, para coordinar)</small></span><input id="cdist" type="text" autocomplete="address-level2" value="${esc(cdist)}" placeholder="Ej.: Trujillo"></label>
     <p class="mhint" id="mhint" hidden>Elige una opción para continuar.</p>
-    <a class="btn red" id="cgo" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp →</a>
-    <button type="button" class="btn out" id="cclear">Vaciar lista</button></div>`;
+    <a class="btn red" id="cgo" href="#" target="_blank" rel="noopener">Solicitar cotización por WhatsApp</a>
+    <p class="quote-note">Se abrirá WhatsApp con tu selección para confirmar disponibilidad y precio final.</p><button type="button" class="btn out" id="cclear">Vaciar lista</button></div>`;
   $('#dx').onclick=shut;$('#cgo').onclick=e=>{if(!cmode){e.preventDefault();$('#mhint').hidden=false;dlg.querySelector('.mode input').focus();return}goPaint()};goPaint();
   $('#cclear').onclick=()=>{cart={};save();quote();shut()};
   if(!dlg.open){dlg.showModal();if(!(history.state&&history.state.dlg))history.pushState({dlg:1},'')}
@@ -704,6 +758,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .camw .need{min-height:0}
 .camw .cb{padding:20px}
 }
+</style>
+
+<style id="ats-carousel-quote">
+.picks .grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;gap:20px;padding-bottom:12px!important;position:relative}
+.picks .camw{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;min-width:0}
+.camw .ph{position:relative;flex-shrink:0;overflow:hidden}
+.camw .ph img{position:absolute;inset:0;object-fit:contain}
+.carousel-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+.carousel-controls button{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;min-height:44px;font-size:14px}
+.quote-intro,.quote-note{color:var(--soft);font-size:14px;line-height:1.5;margin:0}
+.quote-note{padding-block:4px}
+@media(max-width:900px){.picks .camw{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:560px){.picks .camw{flex-basis:86%}.picks .grid{gap:14px}.carousel-controls{gap:6px}.carousel-controls button{padding:10px;font-size:13px}}
 </style>
 </body>
 </html>
