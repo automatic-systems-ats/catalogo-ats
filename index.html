@@ -347,8 +347,8 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 
 <dialog id="dlg"></dialog>
 <div class="quote" id="quote" hidden><div class="in">
-  <button class="sum" id="qview" type="button"><b id="qtot">S/ 0</b><span class="qdot"> · </span><span id="qn">0 artículos</span><div class="qlist" id="qlist"></div><span class="qsee">Ver mi lista ›</span></button>
-  <button class="btn red" id="qopen" type="button">Cotizar por WhatsApp</button>
+  <button class="sum" id="qview" type="button"><b id="qtot">S/ 0</b><span class="qdot"> · </span><span id="qn">0 artículos</span><div class="qlist" id="qlist"></div><span class="qsee">Subtotal de equipos</span></button>
+  <button class="btn red" id="qopen" type="button">Revisar cotización →</button>
 </div></div>
 
 <script>
@@ -401,14 +401,21 @@ let cmode='',cdist='';
 function waCart(){
   const ids=Object.keys(cart).filter(k=>cart[k]>0&&ALL.some(x=>x.id===k));let tot=0;
   const lines=ids.map(k=>{const x=ALL.find(y=>y.id===k),q=cart[k];tot+=x.p*q;return `${q} × ${x.n} ${x.v} — ${sol(x.p*q)}${x.s>0?'':' (a pedido)'}`});
-  const how=cmode==='i'?'Lo quiero con instalación. ¿Me confirman el precio final?':'Lo quiero con delivery y pago contra entrega. ¿Me confirman el costo del envío?';
-  return WAU('Hola ATS, quiero cotizar:\n\n'+lines.join('\n')+'\n\nSubtotal de equipos: '+sol(tot)+'\n\n'+how+(cdist.trim()?'\nMi distrito: '+cdist.trim():''));
+  const how=cmode==='i'?'Solicito instalación.':'Solicito entrega a domicilio y pago al recibir.';
+  return WAU('Hola ATS, quiero cotizar:\n\n'+lines.join('\n')+'\n\nSubtotal de equipos: '+sol(tot)+'\n'+how+
+    (cdist.trim()?'\nDistrito: '+cdist.trim():'')+'\n¿Me confirman la disponibilidad y el total con '+(cmode==='i'?'instalación':'envío')+'?');
 }
-function goPaint(){const a=document.getElementById('cgo');if(!a)return;a.href=waCart();a.setAttribute('aria-disabled',cmode?'false':'true')}
+function goPaint(){
+  const a=$('#cgo');
+  if(!a)return;
+  if(cmode)a.href=waCart();else a.removeAttribute('href');
+  a.setAttribute('aria-disabled',String(!cmode));
+  $('#mhint').textContent=cmode ? 'En WhatsApp confirmamos stock y total con '+(cmode==='i'?'instalación.':'envío.') : 'Elige entrega o instalación para continuar.';
+}
 let fil='all',cart={};
 try{cart=JSON.parse(localStorage.getItem('ats-cot')||'{}')||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('ats-cot',JSON.stringify(cart))}catch(e){}};
-const stock=x=>x.s>0?'<span class="st ok">En stock</span>':'<span class="st wait">A pedido</span>';
+const stock=x=>x.s>0?'<span class="st pending">Stock por confirmar</span>':'<span class="st wait">A pedido</span>';
 
 const PH={hogar:['foto-hogar','50% 45%'],negocio:['foto-negocio','45% 50%'],in:['foto-interior','55% 55%'],out:['foto-exterior','60% 45%']};
 const LQ={"foto-hogar": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZwDImBxM1TMR6cXzgRWQS9YAAP67U4C+w+RE25VXI8qbRMowf/vQrUDOAmQo54Wq3VLxmKuPuTCvCHcQZ2xanLn4o6k3OMhR6IgsaYR/fYHwB134e9nhsrK338DEJBqb3p9ZgB/UFOxqXeRHgkJ14ABfWNwA", "foto-negocio": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdAYwSxdVcu/pTJUVDl5AA/rH3LYASDr+gjdOFy+8KhxwIPO7PA3jczJt0i+5SUMPIfa5On2jTgMGrKA/yGsIIjh4V3OQvMyXr6Y+vvmCNAU3E9FTau1EYV1cNPDNv7uqpCSF+NOinCfguJU3ytpAL0v+vpn6/MMRu79oWGZVqp+W6SI67x4sUI78Ki9ipJJMJSYLON+1yqvgPKZ3NnimKuVW7vbUIg+R4eK5ev5AA", "foto-interior": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBQCdASoYABIAPu1orVCppaQiqAqpMB2JYwAD5mDYon3lKJl3wSvrhB9nJgZ63jCHAAD+CN5VoxpfBDSETdZiDnzAU/HHP+KJyPYHeMzAG7zclq3q/Ozk/KnTqX2YcIhcZ0J3QBBkWDELy2iCyv6SRxr8XgfiXvstW6EUjz0vCrQGFCvruqYoDtFlr32wuTFbcO10yezQDT7QfO8hr7DR0GInCOzEgKm/iuOBe7aSsp1VDGqCg0BoCHVWtuAA", "foto-exterior": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACwBACdASoYABIAPu1qrlCppaQiqAqpMB2JQBajarg25INixr+OjVLOPOWFNwAAAP6o0IhuPhYIZabTCBYryigVcSgeoHFtp8LAlHvkafR6HmjVpsmUSQMS3RNWeALDrwqlSyDYbd97btWOAV3x1VrW41M7Bfzio7r8X46MrG/RxAfYl+nXQfBi6pn+r3OJsNJIYBAA"};
@@ -513,21 +520,25 @@ const CAMERA_BENEFITS = {
   "cruiser-triple": "Observa tu fachada con tres lentes",
   "cruiser-pano-z": "Detecta personas y vehículos"
 };
-const card = (x, place) => {
-  return `<div class="camw">
-    <button class="cam" data-id="${x.id}" aria-label="Ver detalles de ${esc(x.n)} ${esc(x.v)}">
-      <span class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}" width="300" height="300" decoding="async">${place ? `<span class="tier">${PL[x.w]}</span>` : ''}</span>
-      <span class="cb">
-        <b>${esc(x.n)}</b><span class="variant">${esc(x.v)}</span>
-        <span class="need">${esc(CAMERA_BENEFITS[x.id] || x.t || x.f[0])}</span>
-        <span class="m">${stock(x)}<span class="details-link">Ver detalles</span></span>
-        <span class="row"><span class="price">${sol(x.p)}</span><span class="per-unit">por equipo</span></span>
-      </span>
-    </button>
-    <button type="button" class="qadd" data-qadd="${x.id}">Agregar a mi cotización</button>
-  </div>`;
-};
-
+const atlas = `<a class="advisor" href="https://atlas-production-357beef8.up.railway.app/" target="_blank" rel="noopener">
+  <img src="img/atlas.webp" alt="" width="42" height="42">
+  <span><strong>Hablar con Atlas ↗</strong><small>Asesoría por voz gratis para elegir tu cámara</small></span>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+</a>`;
+const equipmentNote = 'Precio por equipo. Envío e instalación se cotizan aparte según tu distrito.';
+const card = x => `<article class="camw">
+  <button class="cam" data-id="${x.id}" aria-label="Ver detalles de ${esc(x.n)} ${esc(x.v)}, ${PL[x.w]}, ${sol(x.p)}${x.s>0?'':', a pedido'}">
+    <span class="ph"><img src="img/${x.id}.webp" alt="" width="300" height="300" loading="lazy" decoding="async"></span>
+    <span class="cb">
+      <span class="variant">${PL[x.w]} · ${esc(x.v)}</span>
+      <b>${esc(x.n)}</b>
+      <span class="need">${esc(CAMERA_BENEFITS[x.id] || x.t || x.f[0])}</span>
+      <span class="details-link">Ver detalles</span>
+    </span>
+  </button>
+  <div class="buy"><div><strong>${sol(x.p)}</strong>${x.s>0?'':'<small>A pedido</small>'}</div>
+  <button type="button" class="qadd" data-qadd="${x.id}">+ Agregar</button></div>
+</article>`;
 
 function startCarousel() {
   const track = document.querySelector('.picks .grid');
@@ -562,8 +573,8 @@ function render(keep){
   const catalog=h[0]==='catalogo';
   $('#back').hidden=!use&&!catalog;
   if(catalog){
-    app.innerHTML=`<h1>Todas las cámaras</h1><p class="lead">Ordenadas de menor a mayor precio.</p>
-    <div class="grid">${[...P].sort((a,b)=>a.p-b.p).map(x=>card(x,1)).join('')}</div>`;
+    app.innerHTML=`<h1>Todas las cámaras</h1><p class="lead">${equipmentNote}</p>${atlas}
+    <div class="grid">${[...P].sort((a,b)=>a.p-b.p).map(x=>card(x)).join('')}</div>`;
   }else if(!use){
     const first=P.reduce((a,b)=>a.p<=b.p?a:b);
     app.innerHTML=`<section class="showcase" aria-label="Portada">
@@ -581,8 +592,9 @@ function render(keep){
         </div>
       </div>
     </section>
-    <section class="picks" aria-labelledby="picks-t"><h2 class="h2" id="picks-t">Cámaras recomendadas</h2><p class="lead">Para interiores y exteriores.</p>
-      <div class="grid">${PICKS.map(id=>P.find(x=>x.id===id)).filter(Boolean).map(x=>card(x,1)).join('')}</div>
+    ${atlas}
+    <section class="picks" aria-labelledby="picks-t"><h2 class="h2" id="picks-t">Cámaras recomendadas</h2><p class="lead">${equipmentNote}</p>
+      <div class="grid">${PICKS.map(id=>P.find(x=>x.id===id)).filter(Boolean).map(x=>card(x)).join('')}</div>
       <button type="button" class="seeall" data-go="catalogo">Ver catálogo completo →</button></section>
     <details class="demo"><summary>Ver demostración de alertas</summary>
       <div class="feed" id="feed">
@@ -614,7 +626,7 @@ function render(keep){
     };
   }else if(!place){
     app.innerHTML=`<div class="crumb"><b>${USE[use].t}</b></div>
-    <h1>¿Qué quieres vigilar?</h1><p class="lead">Elige tu espacio y encuentra cámaras para lo que necesitas.</p>
+    <h1>¿Qué quieres vigilar?</h1><p class="lead">Elige el lugar que quieres vigilar.</p>${atlas}
     <div class="needs">${NEEDS[use].map(n=>`<button class="need-option" data-go="${use}-${n.id}">${use==='negocio'?`<img class="need-photo" src="img/negocio-${n.place==='in'?'interior.webp':'exterior.jpg'}" alt="" decoding="async">`:''}<span class="need-place">${PL[n.place]}</span><b>${n.title}</b><span>${n.description}</span><span class="need-action">Ver cámaras</span></button>`).join('')}</div>
     <div class="browse"><span>Explorar por ubicación</span><div class="chips">${['in','out'].map(k=>`<button class="chip" data-go="${use}-${k}">${PL[k]}</button>`).join('')}</div></div>`;
 
@@ -622,10 +634,10 @@ function render(keep){
     let L=P.filter(x=>need?need.ids.includes(x.id):x.w===place).sort((a,b)=>a.p-b.p);
     const V=L.filter(x=>fil==='all'||(fil==='g'&&x.g)||(fil==='l'&&x.l>1)||(fil==='mp'&&x.mp>=5));
     app.innerHTML=`<div class="crumb"><span>${USE[use].t}</span> › <b>${PL[place]}</b></div>
-    <h1>${need?need.title:'Cámaras de '+PL[place].toLowerCase()+' para tu '+use}</h1><p class="lead">${need?need.description:USE[use][place]} Opciones ordenadas por precio.</p><button class="change-space" data-go="${use}">Cambiar espacio</button>
+    <h1>${need?need.title:'Cámaras de '+PL[place].toLowerCase()+' para tu '+use}</h1><p class="lead">${need?need.description:USE[use][place]} ${equipmentNote}</p><button class="change-space" data-go="${use}">Cambiar espacio</button>
     <div class="chips">${FIL.map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${fil===k}">${t}</button>`).join('')}</div>
     <div class="grid">${V.length?V.map(x=>card({...x,t:need?need.title:(use==='negocio'?'Para tu negocio':x.t)})).join(''):'<div class="empty">No hay cámaras con ese filtro. Prueba con “Todas”.</div>'}</div>
-    <div class="help"><div><b>¿No sabes cuál elegir?</b><span>Cuéntanos qué quieres vigilar y te recomendamos una.</span></div><a class="btn out" data-lugar="ayuda_elegir" href="${waHelp(use,place)}" target="_blank" rel="noopener">Ayúdame a elegir →</a></div>`;
+    ${atlas}<a class="ask-team" data-lugar="ayuda_elegir" href="${waHelp(use,place)}" target="_blank" rel="noopener">Consultar al equipo por WhatsApp ↗</a>`;
   }
   if(!keep)window.scrollTo(0,0);quote();
   startCarousel();
@@ -643,10 +655,11 @@ function open(id){
   dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="dl"><div class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}"></div>
   <div class="dt"><span class="m" style="color:var(--soft)">${esc(x.v)}</span><h2>${esc(x.n)}</h2>
   <div class="row" style="margin:0;padding:0"><span class="price" style="font-size:30px">${sol(x.p)}</span>${stock(x)}</div>
+  <p class="quote-note">${equipmentNote}</p>
   <ul>${x.l ? `<li>${x.l === 1 ? "1 lente" : x.l+" lentes"}</li>` : ""}${x.f.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
   ${use&&pl&&x.w?`<div class="why"><b>Para tu ${use.t.toLowerCase()}:</b> ${need?need.description:USE[h[0]][pl]}</div>`:''}
   ${x.s>0?'':'<div class="why" style="background:var(--waitbg)">No la tenemos en tienda hoy: la pedimos y te avisamos la fecha de entrega.</div>'}
-  <div class="dact"><button class="btn red" data-add="${x.id}">${cart[x.id]?'Agregar otra a la cotización':'Agregar a la cotización'}</button>
+  <div class="dact"><button class="btn red" data-add="${x.id}">${cart[x.id]?'Agregar otra unidad':'Agregar a la cotización'}</button>
   ${x.id!==SD.id?`<button class="btn out" data-add="${SD.id}">+ Memoria microSD 64 GB · ${sol(SD.p)}</button>`:''}
   <a class="btn out" data-lugar="ficha_camara" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Consultar por WhatsApp<span class="xs"> · 967 580 181</span></a></div></div></div>`;
   dlg.showModal();$('#dx').onclick=shut;
@@ -654,11 +667,11 @@ function open(id){
   if(!(history.state&&history.state.dlg))history.pushState({dlg:1},'');
 }
 
-function paintAdds(){document.querySelectorAll('[data-qadd]').forEach(b=>{const n=cart[b.dataset.qadd]||0;b.toggleAttribute('data-in',n>0);b.textContent=n?'Ver mi cotización':'Agregar a mi cotización';b.setAttribute('aria-label',(n?'Ver tu lista: ':'Agregar ')+ALL.find(y=>y.id===b.dataset.qadd).n)})}
+function paintAdds(){document.querySelectorAll('[data-qadd]').forEach(b=>{const n=cart[b.dataset.qadd]||0;b.toggleAttribute('data-in',n>0);b.textContent=n?'Ver lista ('+n+')':'+ Agregar';b.setAttribute('aria-label',(n?'Ver tu lista: ':'Agregar ')+ALL.find(y=>y.id===b.dataset.qadd).n)})}
 function quote(){
   paintAdds();
   const ids=Object.keys(cart).filter(k=>cart[k]>0&&ALL.some(x=>x.id===k));
-  $('#quote').hidden=!ids.length;if(!ids.length)return;
+  $('#quote').hidden=!ids.length;if(!ids.length){cmode='';cdist='';return}
   let tot=0,n=0,lines=[];
   ids.forEach(k=>{const x=ALL.find(y=>y.id===k),q=cart[k];tot+=x.p*q;n+=q;lines.push(`${q} × ${x.n} ${x.v} — ${sol(x.p*q)}${x.s>0?'':' (a pedido)'}`)});
   $('#qtot').textContent=sol(tot);$('#qn').textContent=n+(n===1?' artículo':' artículos');
@@ -670,12 +683,15 @@ document.addEventListener('click',e=>{
   const qa=e.target.closest('[data-qadd]');if(qa){const k=qa.dataset.qadd;if(cart[k])cartView();else{cart[k]=1;save();quote();medirCam('agregar',k)}return}
   const qb=e.target.closest('[data-q]');if(qb){const k=qb.dataset.q,d=qb.dataset.d;
     if(d==='all')delete cart[k];else{cart[k]=(cart[k]||0)+Number(d);if(cart[k]<=0)delete cart[k]}
-    save();quote();cartView();return}
+    const pos=dlg.scrollTop;
+    save();quote();cartView();
+    if(dlg.open){(dlg.querySelector(`[data-q="${k}"][data-d="${d}"]`)||$('#dx')).focus({preventScroll:true});dlg.scrollTop=pos}
+    return}
   const to=e.target.closest('[data-to]');if(to){document.getElementById(to.dataset.to)?.scrollIntoView({behavior:'smooth',block:'start'});return}
   const g=e.target.closest('[data-go]');if(g){window.ATSMedicion?.medir('elegir_uso',{uso:g.dataset.go});location.hash=g.dataset.go;return}
   const f=e.target.closest('[data-f]');if(f){fil=f.dataset.f;render();return}
-  const c=e.target.closest('.cam');if(c){open(c.dataset.id);return}
-  const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;cart[k]=(cart[k]||0)+1;save();quote();medirCam('agregar',k);a.textContent=k===SD.id?'Memoria agregada ✓':'Cámara agregada ✓';return}
+  const c=e.target.closest('.cam[data-id]');if(c){open(c.dataset.id);return}
+  const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;cart[k]=(cart[k]||0)+1;save();quote();medirCam('agregar',k);cartView();dlg.scrollTop=0;return}
   if(e.target===dlg)shut();
 });
 $('#back').onclick=()=>{const h=(location.hash||'').slice(1).split('-');location.hash=h.length>1?h[0]:'';if(h.length<2)history.replaceState(null,'',location.pathname);render()};
@@ -686,25 +702,31 @@ function cartView(){
   let tot=0;
   const rows=ids.map(k=>{const x=ALL.find(y=>y.id===k),q=cart[k];tot+=x.p*q;
     return `<div class="crow"><img src="img/${x.id}.webp" alt=""><div class="cd"><b>${esc(x.n)}</b><small>${esc(x.v)} · ${sol(x.p)} c/u${x.s>0?'':' · a pedido'}</small></div>
-    <div class="stp"><button type="button" data-q="${k}" data-d="-1" aria-label="Una menos">−</button><span>${q}</span><button type="button" data-q="${k}" data-d="1" aria-label="Una más">+</button></div>
+    <div class="stp"><button type="button" data-q="${k}" data-d="-1" aria-label="Quitar una unidad de ${esc(x.n)}">−</button><span>${q}</span><button type="button" data-q="${k}" data-d="1" aria-label="Agregar una unidad de ${esc(x.n)}">+</button></div>
     <button type="button" class="rm" data-q="${k}" data-d="all" aria-label="Quitar ${esc(x.n)}">×</button></div>`}).join('');
   if(!dlg.open||dlg.className!=='cartdlg')window.ATSMedicion?.medir('ver_cotizacion',{valor:tot});
+  const entering=dlg.className!=='cartdlg'||!dlg.open;
   dlg.className='cartdlg';
-  dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="cart"><h2>Tu cotización</h2><p class="quote-intro">Revisa tus cámaras y elige cómo recibirlas.</p>${rows}
-    <div class="ctot"><span>Subtotal de equipos</span><b>${sol(tot)}</b></div>
-    <p class="quote-note">Instalación y costo de delivery por confirmar según tu distrito. La configuración en tu celular es gratis.</p><fieldset class="mode"><legend>¿Cómo lo quieres?</legend>
-    <label><input type="radio" name="cmode" value="d"${cmode==='d'?' checked':''}><span><b>Solo los equipos, con delivery</b><small>Te los llevamos en Trujillo y pagas al recibirlos</small></span></label>
-    <label><input type="radio" name="cmode" value="i"${cmode==='i'?' checked':''}><span><b>Con instalación</b><small>Te damos el precio antes de empezar</small></span></label></fieldset>
-    <label class="dist"><span>Tu distrito <small>(opcional, para coordinar)</small></span><input id="cdist" type="text" autocomplete="address-level2" value="${esc(cdist)}" placeholder="Ej.: Trujillo"></label>
-    <p class="mhint" id="mhint" hidden>Elige una opción para continuar.</p>
-    <a class="btn red" id="cgo" data-sin-medir href="#" target="_blank" rel="noopener">Solicitar cotización por WhatsApp</a>
-    <p class="quote-note">Se abrirá WhatsApp con tu selección para confirmar disponibilidad y precio final.</p><button type="button" class="btn out" id="cclear">Vaciar lista</button></div>`;
+  dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="cart"><h2>Tu cotización</h2>${rows}
+    ${!cart[SD.id]?`<button type="button" id="add-memory" data-add="${SD.id}">+ Añadir memoria de 64 GB · ${sol(SD.p)}</button>`:''}
+    <div class="ctot" aria-live="polite"><span>Subtotal de equipos</span><b>${sol(tot)}</b></div>
+    <p class="quote-note">Configuración gratis. El envío o la instalación se cotizan según tu distrito.</p>
+    <fieldset class="mode"><legend>¿Cómo lo recibes?</legend>
+    <label><input type="radio" name="cmode" required value="d"${cmode==='d'?' checked':''}><span><b>Entrega a domicilio</b><small>En Trujillo, paga al recibir.</small></span></label>
+    <label><input type="radio" name="cmode" required value="i"${cmode==='i'?' checked':''}><span><b>Con instalación</b><small>Confirma el precio antes de empezar.</small></span></label></fieldset>
+    <label class="dist"><span>Distrito <small>(opcional)</small></span><input id="cdist" type="text" maxlength="80" autocomplete="address-level2" value="${esc(cdist)}" placeholder="Ej. Trujillo"></label>
+    <p id="mhint" role="status"></p>
+    <a class="btn red" id="cgo" data-sin-medir aria-describedby="mhint" target="_blank" rel="noopener">Continuar en WhatsApp ↗</a>
+    <button type="button" id="more">Seguir eligiendo</button>
+    <button type="button" id="cclear">Vaciar lista</button></div>`;
+  $('#more').onclick=shut;
   $('#dx').onclick=shut;$('#cgo').onclick=e=>{if(!cmode){e.preventDefault();$('#mhint').hidden=false;dlg.querySelector('.mode input').focus();return}goPaint();window.ATSMedicion?.medir('pedir_cotizacion',{valor:tot,modo:cmode==='i'?'instalacion':'delivery'})};goPaint();
   $('#cclear').onclick=()=>{cart={};save();quote();shut()};
+  if(entering){dlg.scrollTop=0;$('#dx').focus({preventScroll:true})}
   if(!dlg.open){dlg.showModal();if(!(history.state&&history.state.dlg))history.pushState({dlg:1},'')}
 }
 $('#qopen').onclick=()=>cartView();
-dlg.addEventListener('change',e=>{if(e.target.name==='cmode'){cmode=e.target.value;const h=document.getElementById('mhint');if(h)h.hidden=true;goPaint()}});
+dlg.addEventListener('change',e=>{if(e.target.name==='cmode'){cmode=e.target.value;goPaint()}});
 dlg.addEventListener('input',e=>{if(e.target.id==='cdist'){cdist=e.target.value;goPaint()}});
 window.addEventListener('hashchange',()=>{fil='all';render()});
 // Botón «atrás» del celular: cierra la ficha abierta en vez de cambiar de pantalla
@@ -805,39 +827,71 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(max-width:560px){.picks .camw{flex-basis:86%}.picks .grid{gap:14px}.carousel-controls{gap:6px}.carousel-controls button{padding:10px;font-size:13px}}
 </style>
 <style>
-.atw-franja{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px 26px;margin:8px 0 34px;padding:20px 26px 20px 18px;border-radius:24px;background:radial-gradient(120% 160% at 0% 50%,rgb(206 1 14/.28),transparent 60%),#16161a;border:1px solid #33333b}
-.atw-franja img{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 10px 18px rgb(206 1 14/.35));animation:atw-flota 3.6s ease-in-out infinite}
-.atw-t b{display:block;font-size:21px;line-height:1.2;color:#f2f2f2}.atw-t b em{font-style:normal;color:#ff3b46}
-.atw-t span{display:block;margin-top:6px;color:#a8a8b0;font-size:15px;line-height:1.45;max-width:52ch}
-.atw-t small{display:inline-block;margin-bottom:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ff6b73}
-.atw-llamar{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:14px 22px;min-height:50px;background:#ce010e;color:#fff;font:600 16px/1 inherit;text-decoration:none;cursor:pointer;animation:atw-pulso 2.4s ease-out infinite}
-.atw-llamar svg{width:18px;height:18px;fill:currentColor}
-.atw-burbuja{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(var(--atw-abajo,22px) + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;border:1px solid #3a3a42;border-radius:999px;padding:6px 18px 6px 6px;background:#18181c;color:#f2f2f2;font:600 15px/1 inherit;text-decoration:none;box-shadow:0 14px 34px rgb(0 0 0/.5);transition:bottom .25s ease}
-.atw-burbuja img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 30%;background:#2a0a0c;border:2px solid #ce010e}
-@keyframes atw-pulso{0%{box-shadow:0 0 0 0 rgb(206 1 14/.55)}70%{box-shadow:0 0 0 14px rgb(206 1 14/0)}100%{box-shadow:0 0 0 0 rgb(206 1 14/0)}}
-@keyframes atw-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@media (max-width:700px){.atw-franja{grid-template-columns:auto 1fr;padding:18px}.atw-franja img{width:78px;height:78px}.atw-t b{font-size:18px}.atw-franja .atw-llamar{grid-column:1/-1}.atw-burbuja span{display:none}.atw-burbuja{padding:6px}}
-@media (prefers-reduced-motion:reduce){.atw-llamar,.atw-franja img{animation:none}}
+.advisor{display:flex;align-items:center;gap:12px;padding:13px 15px;margin:14px auto 20px;max-width:660px;color:var(--ink);background:var(--card);border-radius:18px;text-decoration:none}
+.showcase+.advisor{margin-block:0}
+.advisor img,.advisor svg{flex:none;object-fit:contain}
+.advisor svg{margin-left:auto}
+.advisor strong,.advisor small{display:block}
+.advisor small{color:var(--soft);line-height:1.35;margin-top:3px;font-size:13px}
+.advisor:hover{box-shadow:0 0 0 1px var(--edge)}
+.ask-team{display:block;text-align:center;color:var(--ink);padding:12px}
+.grid:not(.picks .grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr));gap:14px}
+html .grid article.camw>.cam{display:grid;grid-template-columns:34% 1fr;align-items:center;gap:14px;padding:14px;text-align:left}
+html .camw .cb{padding:0;gap:5px}
+html .camw .cb b{font-size:17px;letter-spacing:-.02em}
+html .camw .cb .variant{font-size:12px;color:var(--soft)}
+html .camw .cb .need{min-height:0;font-size:14px;line-height:1.4}
+html .camw .details-link{font-size:13px;margin-top:3px}
+html article.camw .cam .ph{height:auto;aspect-ratio:1;border-radius:14px;width:100%;max-width:170px;justify-self:center}
+html article.camw .cam .ph img{padding:5px}
+.buy{display:flex;justify-content:space-between;align-items:center;margin:0 14px;padding:10px 0;gap:6px;border-top:1px solid var(--line)}
+.buy strong{font-size:22px;letter-spacing:-.04em}
+.buy small{display:block;color:var(--wait);font-size:12px}
+html .camw .buy .qadd{margin:0;min-height:44px;min-width:44%;font-size:14px;padding:10px 12px}
+html .picks .camw{flex-basis:calc((100% - 40px)/3)}
+.st.pending{background:var(--card);color:var(--soft)}
+#mhint{margin:0;font-size:14px;color:var(--soft);text-align:center}
+#cgo[aria-disabled=true]{background:var(--card);color:var(--soft);opacity:1;cursor:default}
+.cart #more,.cart #cclear{min-height:44px;border:0;background:none;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.cart #cclear{color:var(--soft)}
+.cart{gap:10px}
+.cart .mode label{padding:10px 12px}
+.cart .mode label:has(input:checked){border-color:var(--ink);background:var(--card)}
+.cart .mode input{accent-color:var(--red)}
+.cart .ctot{align-items:center;gap:6px}
+.cart .ctot b{white-space:nowrap}
+.cart .crow .cd{grid-column:2/-1}
+.cart .crow{grid-template-columns:48px 1fr auto;gap:6px 10px}
+.cart .crow img{width:48px;height:48px}
+.cart .crow .stp{grid-column:2;justify-self:start}
+.cart .crow .rm{grid-column:3;grid-row:2}
+html .quote .qsee{font-size:12px;text-decoration:none;color:var(--soft)}
+.quote .qlist{display:none}
+html .quote .btn{font-size:14px}
+@media(max-width:1050px){html .picks .camw{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:710px){html .picks .camw{flex-basis:94%}}
+@media(max-width:380px){
+ html .grid article.camw>.cam{padding:11px;gap:10px;grid-template-columns:32% 1fr}
+ html .camw .cb b{font-size:16px}
+ html .quote .btn{font-size:13px;padding:10px 8px}
+ html .quote .qsee{font-size:11px}
+ .cart{padding:18px 12px}
+ .cart h2{font-size:22px}
+ .cart #cgo{font-size:14px;padding-inline:8px}
+ .advisor{gap:9px;padding:12px}
+}
+html .picks .camw .cam .ph{height:auto}
+html .cart #add-memory{background:none;color:var(--ink);border:1px solid var(--line);padding:10px;border-radius:12px;font-size:13px;min-height:44px}
+html .cart #add-memory:hover{background:var(--card)}
+html .cartdlg .crow .cd{grid-row:1}
+html .cartdlg .crow .rm{align-self:center}
+html .cartdlg .cart .stp button{font-size:18px}
+html .quote .sum .qsee{display:block}
+html .quote .qdot{display:inline}
+@media(max-width:560px){html .quote .qdot{display:none}}
+
+
 </style>
-<script>
-(()=>{
-  const URL_ATLAS='https://atlas-production-357beef8.up.railway.app/',FOTO='img/atlas.webp';
-  const TEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg>';
-  const b=document.createElement('a');b.className='atw-burbuja';b.href=URL_ATLAS;
-  b.innerHTML='<img src="'+FOTO+'" alt=""><span>Habla con Atlas</span>';b.setAttribute('aria-label','Llamar a Atlas, el asesor por voz');
-  document.body.appendChild(b);
-  function ajustar(){let alto=0;for(const el of document.body.querySelectorAll('*')){if(el===b)continue;const s=getComputedStyle(el);if(s.position!=='fixed'||s.display==='none'||s.visibility==='hidden')continue;const r=el.getBoundingClientRect();if(r.height>30&&r.bottom>=innerHeight-2&&r.width>innerWidth*.6)alto=Math.max(alto,r.height)}b.style.setProperty('--atw-abajo',(alto?alto+14:22)+'px')}
-  function poner(){
-    const hero=document.querySelector('.showcase');
-    if(hero&&!document.querySelector('.atw-franja')){const f=document.createElement('section');f.className='atw-franja';f.setAttribute('aria-label','Atlas, asesor por voz');
-      f.innerHTML='<img src="'+FOTO+'" alt="Atlas, la mascota de Automatic Systems"><div class="atw-t"><b>¿Qué cámara te conviene?</b><span>Atlas te ayuda a elegir por voz, gratis.</span></div><a class="atw-llamar" href="'+URL_ATLAS+'">'+TEL+'Llamar a Atlas</a>';
-      hero.after(f)}
-    for(const h of document.querySelectorAll('.help')){if(h.querySelector('.atw-llamar'))continue;const a=document.createElement('a');a.className='atw-llamar';a.href=URL_ATLAS;a.style.marginLeft='auto';a.innerHTML=TEL+'Pregúntale a Atlas';const w=h.querySelector('a.btn');w?h.insertBefore(a,w):h.appendChild(a)}
-    ajustar()}
-  new MutationObserver(()=>requestAnimationFrame(poner)).observe(document.body,{childList:true,subtree:true});
-  addEventListener('resize',ajustar);poner();
-})();
-</script>
 <script src="medicion.js" data-web="camaras"></script>
 </body>
 </html>
