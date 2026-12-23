@@ -6,6 +6,9 @@
 <title>Catálogo ATS · Cámaras Wi-Fi</title>
 <meta name="description" content="Cámaras de seguridad Wi-Fi para hogar y negocio. Automatic Systems SRL · Prol. Huallaga 298 Urb. Palermo · WhatsApp 967 580 181.">
 <meta name="theme-color" content="#111215">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="tema.js"></script>
 <link rel="icon" href="img/logo.png">
 <link rel="apple-touch-icon" href="img/logo.png">
@@ -57,8 +60,6 @@
   </clipPath>
 </defs></svg>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: herramienta de venta que el instalador muestra en la visita
    IDEA el mostrador de una tienda de seguridad: elegir paso a paso y llevarse la cotización
@@ -417,13 +418,6 @@ try{cart=JSON.parse(localStorage.getItem('ats-cot')||'{}')||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem('ats-cot',JSON.stringify(cart))}catch(e){}};
 const stock=x=>x.s>0?'<span class="st pending">Stock por confirmar</span>':'<span class="st wait">A pedido</span>';
 
-const PH={hogar:['foto-hogar','50% 45%'],negocio:['foto-negocio','45% 50%'],in:['foto-interior','55% 55%'],out:['foto-exterior','60% 45%']};
-const LQ={"foto-hogar": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZwDImBxM1TMR6cXzgRWQS9YAAP67U4C+w+RE25VXI8qbRMowf/vQrUDOAmQo54Wq3VLxmKuPuTCvCHcQZ2xanLn4o6k3OMhR6IgsaYR/fYHwB134e9nhsrK338DEJBqb3p9ZgB/UFOxqXeRHgkJ14ABfWNwA", "foto-negocio": "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdAYwSxdVcu/pTJUVDl5AA/rH3LYASDr+gjdOFy+8KhxwIPO7PA3jczJt0i+5SUMPIfa5On2jTgMGrKA/yGsIIjh4V3OQvMyXr6Y+vvmCNAU3E9FTau1EYV1cNPDNv7uqpCSF+NOinCfguJU3ytpAL0v+vpn6/MMRu79oWGZVqp+W6SI67x4sUI78Ki9ipJJMJSYLON+1yqvgPKZ3NnimKuVW7vbUIg+R4eK5ev5AA", "foto-interior": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBQCdASoYABIAPu1orVCppaQiqAqpMB2JYwAD5mDYon3lKJl3wSvrhB9nJgZ63jCHAAD+CN5VoxpfBDSETdZiDnzAU/HHP+KJyPYHeMzAG7zclq3q/Ozk/KnTqX2YcIhcZ0J3QBBkWDELy2iCyv6SRxr8XgfiXvstW6EUjz0vCrQGFCvruqYoDtFlr32wuTFbcO10yezQDT7QfO8hr7DR0GInCOzEgKm/iuOBe7aSsp1VDGqCg0BoCHVWtuAA", "foto-exterior": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACwBACdASoYABIAPu1qrlCppaQiqAqpMB2JQBajarg25INixr+OjVLOPOWFNwAAAP6o0IhuPhYIZabTCBYryigVcSgeoHFtp8LAlHvkafR6HmjVpsmUSQMS3RNWeALDrwqlSyDYbd97btWOAV3x1VrW41M7Bfzio7r8X46MrG/RxAfYl+nXQfBi6pn+r3OJsNJIYBAA"};
-function scene(kind,place){
-  const [f,pos]=PH[place||kind];
-  return `<img src="img/${f}.webp" alt="" decoding="async" fetchpriority="high" style="object-position:${pos}">`;
-}
-
 const MODEL={"ranger2-pro-3mp": "IPC-S2EN-3R1S", "h6c-pro-2mp": "CS-H6C-R105-1L2WF", "h6c-g1-2k": "CS-H6C-R220-1L3WFL", "hero-a1": "DH-H3A", "ranger2-pro-5mp": "IPC-S2EN-5R1S", "h6c-g1-3k": "CS-H6C-R200-1Q5WFL", "h6c-g1-4k": "CS-H6C-R200-8H8WFL", "hero-dual-d1": "DH-H5D-5F", "ranger2-dual": "IPC-S20EN-10M0S", "h8c-pro": "CS-H8C-R200-1K3WKFL", "picoo-a2": "DH-P5AS-PV", "picoo-dual-d1": "DH-P5D-5F-PV", "bullet-d1": "DH-F5D-PV", "h9c-dual": "CS-H9C-R105-8H55WFL", "cruiser-triple": "IPC-S7UN-11M0WED", "cruiser-pano-z": "IPC-S76DN-13M0N", "microsd-64": "HK-HS-TF-D3/64G"};
 const SHEET={id:'',range:"'Catálogo web'!A:E"};
 let live=null;
@@ -497,7 +491,7 @@ function startHero(){
     if(!still){const t=v.currentTime;const on=t>=0.3&&t<14.35;det.classList.toggle('on',on);if(on)place(t);const al=t>=2.6&&t<14.3;toast.classList.toggle('on',al);feed.classList.toggle('alarm',al);if(al&&!wasOn){SND.wantNow=true;sndPlay();const ntm=document.getElementById('ntime');if(ntm)ntm.textContent=ts.textContent.replace(/:\d\d(?= )/,'').replace(/\s+/g,' ').trim()}if(!al&&wasOn){SND.wantNow=false;sndStop()}if(al&&SND.on&&!SND.src)sndPlay();wasOn=al;if(on)dodge()}
     heroRAF=requestAnimationFrame(tick)};
   tick();
-  v.addEventListener('playing',()=>feed.querySelector('.poster')?.remove(),{once:true});
+
 }
 
 // Cámaras recomendadas (portada): 2 de interior y 2 de exterior
@@ -521,9 +515,9 @@ const CAMERA_BENEFITS = {
   "cruiser-pano-z": "Detecta personas y vehículos"
 };
 const atlas = `<a class="advisor" href="https://atlas-production-357beef8.up.railway.app/" target="_blank" rel="noopener">
-  <img src="img/atlas.webp" alt="" width="42" height="42">
+  <span class="atlas-orbit"><img src="img/atlas-144.webp" decoding="async" alt="" width="42" height="42"></span>
   <span><strong>Hablar con Atlas ↗</strong><small>Asesoría por voz gratis para elegir tu cámara</small></span>
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+  <span class="voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
 </a>`;
 const equipmentNote = 'Precio por equipo. Envío e instalación se cotizan aparte según tu distrito.';
 const card = x => `<article class="camw">
@@ -563,6 +557,9 @@ function startCarousel() {
   next.onclick = () => move(1);
 }
 
+const atlasObserver=window.IntersectionObserver && new IntersectionObserver(entries=>{
+  for(const entry of entries)entry.target.classList.toggle('in-view',entry.isIntersecting);
+},{threshold:.6});
 function render(keep){
 
   stopSiren();cancelAnimationFrame(heroRAF);
@@ -598,8 +595,7 @@ function render(keep){
       <button type="button" class="seeall" data-go="catalogo">Ver catálogo completo →</button></section>
     <details class="demo"><summary>Ver demostración de alertas</summary>
       <div class="feed" id="feed">
-        <img class="poster" src="img/portada.webp" alt="" loading="lazy">
-        <video id="hvid" muted playsinline loop preload="none" poster="img/portada.webp" aria-hidden="true"><source src="img/portada.mp4" type="video/mp4"></video>
+        <video id="hvid" muted playsinline loop preload="none" aria-hidden="true"><source src="img/portada.mp4" type="video/mp4"></video>
         <div class="fx"></div>
         <div class="hud" aria-hidden="true">
           <span class="rec"><i></i>REC</span><span class="cam">CAM 01 · PUERTA</span>
@@ -608,7 +604,7 @@ function render(keep){
           <svg class="aim" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="20" stroke="#ff2433"/><path d="M50 4v24M50 72v24M4 50h24M72 50h24"/></svg>
           <div class="det" id="hdet"><span>PERSONA · 98 %</span></div>
         </div>
-        <div class="toast" id="htoast" role="status"><div class="nh"><img src="img/logo.webp" alt=""><span>ATS Cámaras</span>ahora</div><div class="nb"><div class="nt"><b><em>⚠︎ Alerta:</em> persona detectada</b><p>Puerta principal · <span id="ntime" style="white-space:nowrap">03:12 a. m.</span></p></div><img class="ph2" src="img/alerta-foto.webp" alt=""></div></div>
+        <div class="toast" id="htoast" role="status"><div class="nh"><img src="img/logo.webp" alt=""><span>ATS Cámaras</span>ahora</div><div class="nb"><div class="nt"><b><em>⚠︎ Alerta:</em> persona detectada</b><p>Puerta principal · <span id="ntime" style="white-space:nowrap">03:12 a. m.</span></p></div><img class="ph2" data-src="img/alerta-foto.webp" alt=""></div></div>
         <button class="snd" id="hsnd" aria-pressed="false" type="button">🔈 Activar sirena</button>
       </div>
     </details>
@@ -621,7 +617,22 @@ function render(keep){
     const demo=app.querySelector('.demo');
     demo.ontoggle=()=>{
       if(!demo.isConnected)return;
-      if(demo.open)startHero();
+      if(demo.open){
+        const video=demo.querySelector('video');
+        if(!video.poster){
+          video.poster='img/portada.webp';
+          const preview=demo.querySelector('.ph2');
+          preview.src=preview.dataset.src;
+          video.addEventListener('timeupdate',()=>{
+            if(video.duration && video.currentTime>=video.duration/2 && !video.dataset.half){
+              video.dataset.half='1';
+              window.ATSMedicion?.medir('demo_mitad');
+            }
+          });
+        }
+        window.ATSMedicion?.medir('ver_demo');
+        startHero();
+      }
       else{cancelAnimationFrame(heroRAF);stopSiren();demo.querySelector('video').pause()}
     };
   }else if(!place){
@@ -641,10 +652,13 @@ function render(keep){
   }
   if(!keep)window.scrollTo(0,0);quote();
   startCarousel();
+  const advisor=app.querySelector('.advisor');
+  atlasObserver?.disconnect();
+  if(advisor)atlasObserver?.observe(advisor);
 }
 
 // Medición (medicion.js): solo modelo y precio, nunca datos del cliente
-function medirCam(ev,id){const x=ALL.find(y=>y.id===id);if(x)window.ATSMedicion?.medir(ev,{id:x.id,nombre:x.n+' '+x.v,valor:x.p})}
+function medirCam(ev,id,cantidad=1){const x=ALL.find(y=>y.id===id);if(x)window.ATSMedicion?.medir(ev,{cantidad,id:x.id,nombre:x.n+' '+x.v,valor:x.p})}
 function open(id){
   const x=ALL.find(y=>y.id===id);if(!x)return;
   const h=(location.hash||'').slice(1).split('-'),use=USE[h[0]];
@@ -687,17 +701,23 @@ function quote(){
 
 
 document.addEventListener('click',e=>{
+  if(e.target.closest('.advisor')){
+    const area=app.querySelector('.showcase')?'inicio':app.querySelector('.needs')?'espacios':app.querySelector('.chips')?'seleccion':'catalogo';
+    window.ATSMedicion?.medir('abrir_atlas',{lugar:area});
+  }
   const qa=e.target.closest('[data-qadd]');if(qa){const k=qa.dataset.qadd;if(cart[k])cartView();else{cart[k]=1;save();quote();medirCam('agregar',k)}return}
   const qb=e.target.closest('[data-q]');if(qb){const k=qb.dataset.q,d=qb.dataset.d;
+    medirCam(d==='1'?'agregar':'quitar_equipo',k,d==='all'?cart[k]:1);
     if(d==='all')delete cart[k];else{cart[k]=(cart[k]||0)+Number(d);if(cart[k]<=0)delete cart[k]}
     const pos=dlg.scrollTop;
     save();quote();cartView();
     if(dlg.open){(dlg.querySelector(`[data-q="${k}"][data-d="${d}"]`)||$('#dx')).focus({preventScroll:true});dlg.scrollTop=pos}
     return}
   const to=e.target.closest('[data-to]');if(to){document.getElementById(to.dataset.to)?.scrollIntoView({behavior:'smooth',block:'start'});return}
-  const g=e.target.closest('[data-go]');if(g){window.ATSMedicion?.medir('elegir_uso',{uso:g.dataset.go});location.hash=g.dataset.go;return}
+  const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='catalogo')window.ATSMedicion?.medir('abrir_catalogo');else window.ATSMedicion?.medir('elegir_uso',{uso:g.dataset.go});location.hash=g.dataset.go;return}
   const f=e.target.closest('[data-f]');if(f){
     fil=f.dataset.f;
+    window.ATSMedicion?.medir('filtrar_camaras',{filtro:fil});
     render(true);
     const selected=app.querySelector('.chip[aria-pressed=true]');
     selected?.focus({preventScroll:true});
@@ -735,7 +755,7 @@ function cartView(){
     <button type="button" id="cclear">Vaciar lista</button></div>`;
   $('#more').onclick=shut;
   $('#dx').onclick=shut;$('#cgo').onclick=e=>{if(!cmode){e.preventDefault();$('#mhint').hidden=false;dlg.querySelector('.mode input').focus();return}goPaint();window.ATSMedicion?.medir('pedir_cotizacion',{valor:tot,modo:cmode==='i'?'instalacion':'delivery'})};goPaint();
-  $('#cclear').onclick=()=>{cart={};save();quote();shut()};
+  $('#cclear').onclick=()=>{window.ATSMedicion?.medir('vaciar_lista');cart={};save();quote();shut()};
   if(!entering && matchMedia('(prefers-reduced-motion: no-preference)').matches){
     dlg.querySelector('.ctot b').animate([{opacity:.45},{opacity:1}],{duration:180});
   }
@@ -743,7 +763,7 @@ function cartView(){
   if(!dlg.open){dlg.showModal();if(!(history.state&&history.state.dlg))history.pushState({dlg:1},'')}
 }
 $('#qopen').onclick=()=>cartView();
-dlg.addEventListener('change',e=>{if(e.target.name==='cmode'){cmode=e.target.value;goPaint()}});
+dlg.addEventListener('change',e=>{if(e.target.name==='cmode'){cmode=e.target.value;goPaint();window.ATSMedicion?.medir('elegir_entrega',{modo:cmode==='i'?'instalacion':'delivery'})}});
 dlg.addEventListener('input',e=>{if(e.target.id==='cdist'){cdist=e.target.value;goPaint()}});
 window.addEventListener('hashchange',()=>{fil='all';render()});
 // Botón «atrás» del celular: cierra la ficha abierta en vez de cambiar de pantalla
@@ -752,8 +772,7 @@ dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();shut(
 window.addEventListener('popstate',()=>{if(dlg.open)dlg.close()});
 if(history.state&&history.state.dlg)history.replaceState(null,'');
 render();connectSheet();
-const warm=()=>{['foto-interior','foto-exterior','foto-hogar','foto-negocio'].concat(ALL.map(x=>x.id)).forEach((n,i)=>setTimeout(()=>{const im=new Image();im.decoding='async';im.src='img/'+n+'.webp'},i*60))};
-(window.requestIdleCallback||((f)=>setTimeout(f,400)))(warm);
+
 }
 </script>
 <div class="wrap note"><span id="sync" data-ok="0">Stock referencial: te lo confirmamos por WhatsApp</span> · Precios por equipo en soles. Video ilustrativo. Fotos de ambientes: Pexels.</div>
@@ -1007,8 +1026,37 @@ html .quote .btn{font-weight:700}
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
+
+/* Atlas saluda al entrar en pantalla. El icono representa la voz, sin activar el micrófono. */
+html .advisor{position:relative;gap:14px;overflow:hidden;background:linear-gradient(112deg,color-mix(in srgb,var(--card) 93%,var(--red)),var(--card) 45%);border:1px solid var(--line)}
+.atlas-orbit{display:grid;place-items:center;position:relative;flex:0 0 44px;height:44px}
+html .atlas-orbit img{width:44px;height:44px;position:relative}
+.atlas-orbit:before{content:"";position:absolute;inset:0;border:1px solid var(--red);border-radius:50%;opacity:0}
+.voice-bars{display:flex;align-items:center;gap:3px;height:30px;margin-left:auto;padding-inline:3px}
+.voice-bars i{width:3px;flex:none;border-radius:4px;background:var(--red);height:8px}
+[data-theme=dark] .voice-bars i{background:#ff5661}
+.voice-bars i:nth-child(2){height:17px;--delay:.18s}
+.voice-bars i:nth-child(3){height:26px;--delay:.32s}
+.voice-bars i:nth-child(4){height:15px;--delay:.12s}
+.voice-bars i:nth-child(5){height:9px;--delay:.27s}
+@media(max-width:365px){html .advisor{padding:12px;gap:9px}.voice-bars{gap:2px}.advisor strong{font-size:14px}}
+@keyframes atlas-hello{0%,100%{transform:none}28%{transform:translateY(-4px) rotate(-7deg)}57%{transform:translateY(-2px) rotate(5deg)}80%{transform:translateY(-1px) rotate(-2deg)}}
+@keyframes atlas-signal{0%{opacity:0;transform:scale(.7)}25%{opacity:.36}100%{opacity:0;transform:scale(1.44)}}
+@keyframes atlas-voice{0%,100%{transform:scaleY(1)}30%{transform:scaleY(.36)}65%{transform:scaleY(1.18)}}
+@media(prefers-reduced-motion:no-preference){
+ .advisor.in-view .atlas-orbit img{animation:atlas-hello 1.65s .28s ease-in-out 2}
+ .advisor.in-view .atlas-orbit:before{animation:atlas-signal 1.65s .28s ease-out 2}
+ .advisor.in-view .voice-bars i{animation:atlas-voice .74s var(--delay,0s) ease-in-out 5}
+ .advisor:is(:focus-visible,:active) .voice-bars i{animation:atlas-voice .5s var(--delay,0s) ease-in-out 3}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .advisor.in-view:hover .voice-bars i{animation:atlas-voice .52s var(--delay,0s) ease-in-out 5}
+ .advisor.in-view:hover .atlas-orbit img{animation:atlas-hello 1.1s ease-in-out 2}
+}
+body:has(.ats-ck) .advisor.in-view :is(.atlas-orbit img,.voice-bars i),body:has(.ats-ck) .advisor.in-view .atlas-orbit::before{animation:none!important}
+
 </style>
-<script src="medicion.js" data-web="camaras"></script>
+<script src="medicion.js?v=atlas2" data-web="camaras"></script>
 </body>
 </html>
 

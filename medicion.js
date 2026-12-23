@@ -17,6 +17,11 @@
 
   // Nombre propio → [evento de Google, evento de Meta, ¿es estándar en Meta?]
   const EVENTOS = {
+    abrir_atlas:       ['abrir_atlas', 'AbrirAtlas', false],
+    abrir_catalogo:    ['abrir_catalogo', 'AbrirCatalogo', false],
+    filtrar_camaras:   ['filtrar_camaras', 'FiltrarCamaras', false],
+    quitar_equipo:     ['remove_from_cart', 'QuitarEquipo', false],
+    vaciar_lista:      ['vaciar_lista', 'VaciarLista', false],
     elegir_uso:        ['elegir_uso', 'ElegirUso', false],
     ver_camara:        ['view_item', 'ViewContent', true],
     agregar:           ['add_to_cart', 'AddToCart', true],
@@ -49,7 +54,7 @@
     const q = new URLSearchParams();
     for (const [k, v] of new URLSearchParams(location.search)) if (/^(utm_\w+|gclid|fbclid)$/.test(k)) q.set(k, v);
     const h = location.hash.slice(1);
-    const seccion = /^(hogar|negocio)(-[a-z]+)?$/.test(h) ? h.replace('-', '/') : '';
+    const seccion = /^(catalogo|hogar|negocio)(-[a-z0-9-]+)?$/.test(h) ? h.replace('-', '/') : '';
     return location.origin + location.pathname + seccion + (q.size ? '?' + q : '');
   }
 
@@ -92,7 +97,8 @@
     const { id, nombre: item, valor, ...extra } = datos;
     const g = { ...extra }, m = { ...extra };
     if (valor != null) { g.value = m.value = valor; g.currency = m.currency = 'PEN'; }
-    if (id) { g.items = [{ item_id: id, item_name: item, price: valor }]; m.content_ids = [id]; m.content_name = item; m.content_type = 'product'; }
+    if (id && datos.cantidad > 1) g.value = m.value = valor * datos.cantidad;
+    if (id) { g.items = [{ item_id: id, item_name: item, price: valor, quantity: datos.cantidad || 1 }]; m.content_ids = [id]; m.content_name = item; m.content_type = 'product'; }
     gtag('event', ev[0], { ...g, transport_type: 'beacon' });
     fbq(ev[2] ? 'track' : 'trackCustom', ev[1], m);
     return true;
@@ -194,7 +200,7 @@ body:has(#quote:not([hidden])) .ats-ck{bottom:calc(100px + env(safe-area-inset-b
     caja = document.createElement('section');
     caja.className = 'ats-ck';
     caja.setAttribute('aria-label', 'Aviso de cookies');
-    caja.innerHTML = `<div class="ats-ck-t"><img src="${raiz}img/logo.png" alt=""><p>Usamos cookies de Google y Meta para mejorar esta página y nuestros anuncios. <a href="${POLITICA}" target="_blank" rel="noopener">Más información</a></p></div><div class="ats-ck-b"><button type="button" class="no">No, gracias</button><button type="button" class="si">Aceptar</button></div>`;
+    caja.innerHTML = `<div class="ats-ck-t">${WEB==="camaras"?"":`<img src="${raiz}img/logo.png" alt="">`}<p>Usamos cookies de Google y Meta para mejorar esta página y nuestros anuncios. <a href="${POLITICA}" target="_blank" rel="noopener">Más información</a></p></div><div class="ats-ck-b"><button type="button" class="no">No, gracias</button><button type="button" class="si">Aceptar</button></div>`;
     caja.querySelector('.si').onclick = () => decidir('si');
     caja.querySelector('.no').onclick = () => decidir('no');
     document.body.appendChild(caja);
@@ -213,7 +219,7 @@ body:has(#quote:not([hidden])) .ats-ck{bottom:calc(100px + env(safe-area-inset-b
       }
     }, true);
     empezarConteo();
-    addEventListener('hashchange', () => { enSeccion(); if (/^#(hogar|negocio|$)/.test(location.hash || '#')) vista(); });
+    addEventListener('hashchange', () => { enSeccion(); if (/^#(catalogo|hogar|negocio|$)/.test(location.hash || '#')) vista(); });
     const v = leer();
     if (v === 'si') encender(); else if (!v) mostrar(false);
   }
