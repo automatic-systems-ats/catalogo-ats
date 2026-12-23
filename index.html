@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Catálogo ATS · Cámaras Wi-Fi</title>
 <meta name="description" content="Cámaras de seguridad Wi-Fi para hogar y negocio. Automatic Systems SRL · Prol. Huallaga 298 Urb. Palermo · WhatsApp 967 580 181.">
-<meta name="theme-color" content="#ce010e">
+<meta name="theme-color" content="#111215">
 <link rel="icon" href="img/logo.png">
 <link rel="apple-touch-icon" href="img/logo.png">
 <meta property="og:type" content="website">
@@ -14,11 +14,47 @@
 <meta property="og:image" content="https://automaticsystemsats.com/img/og.jpg">
 <meta property="og:url" content="https://automatic-systems-ats.github.io/catalogo-ats/">
 <style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+body:has(.showcase) header,body:has(.showcase) .ats-ck{background:white;color:#181a20;border-color:#dedfe3}
+body:has(.showcase) .brand small{color:#585c64}
+body:has(.showcase) .ats-ck-b button{background:white;border-color:#aaaeb5;color:#191b21}
+.showcase{background:linear-gradient(155deg,#fff 28%,#eff1f5);color:#16181d;margin-inline:calc(50% - 50vw);font:500 16px/1.45 Montserrat,system-ui,sans-serif}
+.intro{display:grid;max-width:1140px;margin:auto;padding:clamp(18px,4vw,64px) 5vw;grid-template-columns:1.2fr 1fr;column-gap:4vw;align-items:center}
+.pitch span{font-size:12px;font-weight:700;letter-spacing:.11em;color:#565c66}
+.pitch h1{font-size:clamp(32px,4vw,56px);letter-spacing:-.045em;margin:12px 0;line-height:1.08;text-wrap:balance}
+.pitch p{margin:0;color:#494e59;max-width:38ch;text-wrap:pretty}
+.pitch b{white-space:nowrap;color:#121419}
+.intro>img{grid-area:1/2/3/3;width:100%;height:auto;mix-blend-mode:multiply}
+.choose{max-width:460px;margin-top:20px}
+.choose div{display:flex;gap:10px}
+.choose button{width:100%;background:white;border:1px solid #bfc3cd;border-radius:14px;min-height:50px;font-weight:700;font-size:15px}
+.choose>button{margin-top:12px;background:#ce010e;border:none;color:white}
+.choose button:hover{filter:brightness(.94)}
+.choose small{display:block;text-align:center;margin-top:14px;color:#505663;font-size:13px}
+.demo summary{padding:18px 0;cursor:pointer;font-weight:bold}
+.demo .feed{max-width:360px;aspect-ratio:9/16;border-radius:20px;margin:auto}
+@media(max-width:740px){
+.intro{display:flex;flex-direction:column;text-align:center}
+.pitch h1{font-size:clamp(28px,8vw,38px)}
+.intro>img{width:clamp(116px,23svh,222px);margin:10px auto}
+.choose{width:100%;margin:0}
+}
+@media(max-width:740px) and (max-height:729px){
+.intro{display:grid;grid-template-columns:1fr 30%;gap:12px 0;text-align:left;padding-block:14px}
+.intro>img{grid-area:1/2;width:100%;margin:0}
+.pitch h1{font-size:clamp(21px,6.3vw,30px);margin:6px 0}
+.pitch span{font-size:10px;letter-spacing:.05em}
+.pitch p{font-size:14px;line-height:1.3}
+.choose{grid-column:1/-1;text-align:center;justify-self:center}
+.choose button{min-height:46px}
+.choose>button{margin-top:8px}
+}
+</style>
 </head>
 <body>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: herramienta de venta que el instalador muestra en la visita
    IDEA el mostrador de una tienda de seguridad: elegir paso a paso y llevarse la cotización
@@ -545,12 +581,37 @@ function render(keep){
   const use=USE[h[0]]?h[0]:null;
   const need=(NEEDS[use]||[]).find(n=>n.id===h[1]);
   const place=need?need.place:(PL[h[1]]?h[1]:null);
-  $('#back').hidden=!use;
-  if(!use){
-    app.innerHTML=`<section class="hero" aria-label="Portada">
+  const catalog=h[0]==='catalogo';
+  $('#back').hidden=!use&&!catalog;
+  if(catalog){
+    app.innerHTML=`<h1>Todas las cámaras</h1><p class="lead">Ordenadas de menor a mayor precio.</p>
+    <div class="grid">${[...P].sort((a,b)=>a.p-b.p).map(x=>card(x,1)).join('')}</div>`;
+  }else if(!use){
+    const first=P.reduce((a,b)=>a.p<=b.p?a:b);
+    app.innerHTML=`<section class="showcase" aria-label="Portada">
+      <div class="intro">
+        <div class="pitch">
+          <span>TRUJILLO · CÁMARAS WI-FI</span>
+          <h1>Vigila tu casa o negocio desde tu celular.</h1>
+          <p>Desde <b>${sol(first.p)}</b> por equipo. Configuramos tu celular gratis.</p>
+        </div>
+        <img src="img/${first.id}.webp" alt="${esc(first.n)}" width="900" height="900" fetchpriority="high">
+        <div class="choose">
+          <div><button data-go="hogar">Mi hogar</button><button data-go="negocio">Mi negocio</button></div>
+          <button data-go="catalogo">Ver todas las cámaras →</button>
+          <small>Más de 20 años instalando en Trujillo</small>
+        </div>
+      </div>
+    </section>
+    <section class="picks" aria-labelledby="picks-t"><h2 class="h2" id="picks-t">Recomendadas para empezar</h2><p class="lead">Dos para dentro de casa y dos para fuera. Agrégalas con un toque.</p>
+      <div class="grid">${PICKS.map(id=>P.find(x=>x.id===id)).filter(Boolean).map(x=>card(x,1)).join('')}</div>
+      <button type="button" class="seeall" data-go="catalogo">¿Buscas otra? Ver todas las cámaras ↓</button></section>
+    <h2 class="h2" id="donde">¿Para dónde es la cámara?</h2><p class="lead">Elige y te mostramos las cámaras Wi-Fi que encajan.</p>
+    <div class="doors">${['hogar','negocio'].map(k=>`<button class="door" data-go="${k}" style="--lq:url(${LQ[PH[k][0]]})">${scene(k)}<span class="t"><b>${USE[k].t}</b><span>${k==='hogar'?'Familia, mascotas, la puerta de casa.':'Tienda, oficina, almacén o taller.'}</span><br><span class="go">Elegir ${USE[k].t.toLowerCase()} →</span></span></button>`).join('')}</div>
+    <details class="demo"><summary>Ver demostración de alertas</summary>
       <div class="feed" id="feed">
-        <img class="poster" src="img/portada.webp" alt="" fetchpriority="high">
-        <video id="hvid" muted playsinline loop preload="auto" poster="img/portada.webp" aria-hidden="true"><source src="img/portada.mp4" type="video/mp4"></video>
+        <img class="poster" src="img/portada.webp" alt="" loading="lazy">
+        <video id="hvid" muted playsinline loop preload="none" poster="img/portada.webp" aria-hidden="true"><source src="img/portada.mp4" type="video/mp4"></video>
         <div class="fx"></div>
         <div class="hud" aria-hidden="true">
           <span class="rec"><i></i>REC</span><span class="cam">CAM 01 · PUERTA</span>
@@ -562,26 +623,19 @@ function render(keep){
         <div class="toast" id="htoast" role="status"><div class="nh"><img src="img/logo.webp" alt=""><span>ATS Cámaras</span>ahora</div><div class="nb"><div class="nt"><b><em>⚠︎ Alerta:</em> persona detectada</b><p>Puerta principal · <span id="ntime" style="white-space:nowrap">03:12 a. m.</span></p></div><img class="ph2" src="img/alerta-foto.webp" alt=""></div></div>
         <button class="snd" id="hsnd" aria-pressed="false" type="button">🔈 Activar sirena</button>
       </div>
-      <div class="hcopy">
-        <span class="eyebrow"><i></i>Tu casa, en vivo en tu celular</span>
-        <h1>Si pasa algo, <em>te enteras al instante.</em></h1>
-        <p class="hsub">Cámaras Wi-Fi para tu hogar o negocio en Trujillo, desde <b class="from">${sol(Math.min(...P.map(x=>x.p)))}</b>. Te las llevamos o te las instalamos, con configuración gratis.</p>
-        <div class="hbtn"><button class="btn red" data-go="hogar">Para mi hogar</button><button class="btn ghost" data-go="negocio">Para mi negocio</button></div>
-        <ul class="trust"><li>+20 años instalando</li><li>Garantía de instalación 18 meses</li><li>Configuración gratis</li></ul>
-      </div>
-    </section>
-    <section class="picks" aria-labelledby="picks-t"><h2 class="h2" id="picks-t">Recomendadas para empezar</h2><p class="lead">Dos para dentro de casa y dos para fuera. Agrégalas con un toque.</p>
-      <div class="grid">${PICKS.map(id=>P.find(x=>x.id===id)).filter(Boolean).map(x=>card(x,1)).join('')}</div>
-      <button type="button" class="seeall" data-to="donde">¿Buscas otra? Ver todas las cámaras ↓</button></section>
-    <h2 class="h2" id="donde">¿Para dónde es la cámara?</h2><p class="lead">Elige y te mostramos las cámaras Wi-Fi que encajan.</p>
-    <div class="doors">${['hogar','negocio'].map(k=>`<button class="door" data-go="${k}" style="--lq:url(${LQ[PH[k][0]]})">${scene(k)}<span class="t"><b>${USE[k].t}</b><span>${k==='hogar'?'Familia, mascotas, la puerta de casa.':'Tienda, oficina, almacén o taller.'}</span><br><span class="go">Elegir ${USE[k].t.toLowerCase()} →</span></span></button>`).join('')}</div>
+    </details>
     <section class="how" aria-labelledby="how-t"><h2 class="h2" id="how-t">Así trabajamos</h2><p class="lead">Llévate solo la cámara o pídela con instalación: tú decides.</p>
       <ol><li><b>Eliges tu cámara</b><span>Agrega las que quieras y toca «Pedir cotización por WhatsApp»: el mensaje se arma solo.</span></li>
       <li><b>Te la llevamos o la instalamos</b><span>Si solo quieres la cámara, te la llevamos en Trujillo y pagas al recibirla. Si prefieres instalación, te damos el precio antes de empezar.</span></li>
       <li><b>La dejamos lista en tu celular</b><span>Configuración gratis, con o sin instalación: la ves desde el primer día.</span></li></ol>
       <div class="facts"><span><b>+20 años</b> instalando en Trujillo</span><span>Marcas <b>EZVIZ, IMOU y Dahua</b></span><span>Garantía: <b>8 meses</b> la cámara, <b>18 meses</b> la instalación</span></div>
     </section>`;
-    startHero();
+    const demo=app.querySelector('.demo');
+    demo.ontoggle=()=>{
+      if(!demo.isConnected)return;
+      if(demo.open)startHero();
+      else{cancelAnimationFrame(heroRAF);stopSiren();demo.querySelector('video').pause()}
+    };
   }else if(!place){
     app.innerHTML=`<div class="crumb"><b>${USE[use].t}</b></div>
     <h1>¿Qué quieres vigilar?</h1><p class="lead">Elige tu espacio y encuentra cámaras para lo que necesitas.</p>
@@ -687,7 +741,7 @@ const warm=()=>{['foto-interior','foto-exterior','foto-hogar','foto-negocio'].co
 (window.requestIdleCallback||((f)=>setTimeout(f,400)))(warm);
 }
 </script>
-<div class="wrap note"><span id="sync" data-ok="0">Stock referencial: te lo confirmamos por WhatsApp</span> · Precios por equipo en soles. Video de portada ilustrativo. Fotos de ambientes: Pexels.</div>
+<div class="wrap note"><span id="sync" data-ok="0">Stock referencial: te lo confirmamos por WhatsApp</span> · Precios por equipo en soles. Video ilustrativo. Fotos de ambientes: Pexels.</div>
 
 
 <style id="ats-visual-system">
@@ -802,7 +856,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
   document.body.appendChild(b);
   function ajustar(){let alto=0;for(const el of document.body.querySelectorAll('*')){if(el===b)continue;const s=getComputedStyle(el);if(s.position!=='fixed'||s.display==='none'||s.visibility==='hidden')continue;const r=el.getBoundingClientRect();if(r.height>30&&r.bottom>=innerHeight-2&&r.width>innerWidth*.6)alto=Math.max(alto,r.height)}b.style.setProperty('--atw-abajo',(alto?alto+14:22)+'px')}
   function poner(){
-    const hero=document.querySelector('.hero');
+    const hero=document.querySelector('.showcase');
     if(hero&&!document.querySelector('.atw-franja')){const f=document.createElement('section');f.className='atw-franja';f.setAttribute('aria-label','Atlas, asesor por voz');
       f.innerHTML='<img src="'+FOTO+'" alt="Atlas, la mascota de Automatic Systems"><div class="atw-t"><small>Nuevo · asesor por voz gratis</small><b>¿No sabes qué cámara elegir? <em>Pregúntale a Atlas.</em></b><span>Cuéntale si es para tu casa o tu negocio y qué quieres vigilar. Te dice cuál te conviene y cuánto cuesta, en menos de 3 minutos.</span></div><a class="atw-llamar" href="'+URL_ATLAS+'">'+TEL+'Llamar a Atlas</a>';
       hero.after(f)}
