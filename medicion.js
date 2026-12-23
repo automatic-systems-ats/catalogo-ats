@@ -107,6 +107,8 @@
   const PASO = { elegir_uso: 'elegir', ver_camara: 'ver', agregar: 'agregar', pedir_cotizacion: 'whatsapp', pedir_plan: 'whatsapp', whatsapp: 'whatsapp', ver_demo: 'demo', ver_planes: 'planes' };
   const conteo = [], hechos = new Set(), detalles = new Set();
   let cuenta = false, ultimo = '', origen = '';
+  // Respuesta al aviso en ESTA visita: es una marca de la visita ya contada, nunca una visita más
+  let marca = leer() || 'sin';
   function deDonde() {
     const q = new URLSearchParams(location.search), ua = navigator.userAgent;
     let ref = ''; try { ref = new URL(document.referrer).hostname; } catch {}
@@ -119,7 +121,7 @@
     return ref ? 'otro' : 'directo';
   }
   function avisar(x) {
-    const e = { web: WEB, origen, equipo: /Mobi|Android/i.test(navigator.userAgent) ? 'celular' : 'computadora', ...x };
+    const e = { web: WEB, origen, equipo: /Mobi|Android/i.test(navigator.userAgent) ? 'celular' : 'computadora', cookies: marca, ...x };
     conteo.push(e);
     if (real) try { navigator.sendBeacon(CONTADOR, JSON.stringify(e)); } catch {}
   }
@@ -135,6 +137,11 @@
     contarPaso(PASO[nombre]);
     const d = nombre === 'ver_camara' ? datos.nombre : nombre === 'pedir_plan' ? datos.plan : '';
     if (d && !detalles.has(d)) { detalles.add(d); avisar({ tipo: 'detalle', detalle: d }); }
+  }
+  function contarCookies(v) {
+    if (v === marca) return;
+    const antes = marca; marca = v;
+    if (cuenta && hechos.has('entrar')) avisar({ tipo: 'cookies', antes });
   }
   const enSeccion = () => { if (/^#(hogar|negocio)/.test(location.hash)) contarPaso('elegir'); };
   function empezarConteo() {
@@ -176,7 +183,7 @@ body:has(#quote:not([hidden])) .ats-ck{bottom:calc(100px + env(safe-area-inset-b
   function cerrar() { if (caja) { caja.remove(); caja = null; } }
   function decidir(v) {
     const antes = leer();
-    guardar(v); cerrar();
+    guardar(v); cerrar(); contarCookies(v);
     if (v === 'si') return encender();
     window['ga-disable-' + GA] = true;
     borrarCookies();
