@@ -6,6 +6,7 @@
 <title>Catálogo ATS · Cámaras Wi-Fi</title>
 <meta name="description" content="Cámaras de seguridad Wi-Fi para hogar y negocio. Automatic Systems SRL · Prol. Huallaga 298 Urb. Palermo · WhatsApp 967 580 181.">
 <meta name="theme-color" content="#111215">
+<script src="tema.js"></script>
 <link rel="icon" href="img/logo.png">
 <link rel="apple-touch-icon" href="img/logo.png">
 <meta property="og:type" content="website">
@@ -15,9 +16,6 @@
 <meta property="og:url" content="https://automatic-systems-ats.github.io/catalogo-ats/">
 <style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <style>
-body:has(.showcase) header,body:has(.showcase) .ats-ck{background:white;color:#181a20;border-color:#dedfe3}
-body:has(.showcase) .brand small{color:#585c64}
-body:has(.showcase) .ats-ck-b button{background:white;border-color:#aaaeb5;color:#191b21}
 .showcase{background:linear-gradient(155deg,#fff 28%,#eff1f5);color:#16181d;margin-inline:calc(50% - 50vw);font:500 16px/1.45 Montserrat,system-ui,sans-serif}
 .intro{display:grid;max-width:1140px;margin:auto;padding:clamp(18px,4vw,64px) 5vw;grid-template-columns:1.2fr 1fr;column-gap:4vw;align-items:center}
 .pitch span{font-size:12px;font-weight:700;letter-spacing:.11em;color:#565c66}
@@ -50,11 +48,17 @@ body:has(.showcase) .ats-ck-b button{background:white;border-color:#aaaeb5;color
 .choose>button{margin-top:8px}
 }
 </style>
+<link rel="stylesheet" href="tema.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="ranger" clipPathUnits="objectBoundingBox">
+    <path d="M.5 .103 C.285 .103 .226 .264 .221 .452 L.221 .59 Q.221 .829 .283 .865 Q.321 .897 .5 .898 Q.68 .897 .717 .865 Q.779 .829 .779 .59 L.779 .452 C.774 .264 .715 .103 .5 .103Z"/>
+  </clipPath>
+</defs></svg>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: herramienta de venta que el instalador muestra en la visita
    IDEA el mostrador de una tienda de seguridad: elegir paso a paso y llevarse la cotización
@@ -64,7 +68,7 @@ body:has(.showcase) .ats-ck-b button{background:white;border-color:#aaaeb5;color
    LAYOUT laptop: dos escenas grandes lado a lado; teléfono: escenas apiladas, lista en una columna */
 :root{color-scheme:dark;--bg:#0e0e10;--ink:#f2f2f2;--soft:#a8a8b0;--line:#2a2a30;--card:#18181c;--red:#ce010e;--redsoft:#3a0d10;--ok:#4fd08a;--okbg:#10301f;--wait:#ffb84d;--waitbg:#3a2a10}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;margin:0;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -331,6 +335,10 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
   <img src="img/logo.webp" alt="ATS" width="44" height="44">
   <div class="brand">Automatic Systems<small>Catálogo de cámaras Wi-Fi</small></div>
   <button class="back" id="back" hidden>← Atrás</button>
+  <label class="appearance" title="Apariencia">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    <select id="appearance" aria-label="Apariencia"><option value="auto">Automático</option><option value="dark">Oscuro</option><option value="light">Claro</option></select>
+  </label>
   <a class="hwa" data-lugar="cabecera" href="https://wa.me/51967580181?text=Hola%20ATS%2C%20quiero%20informaci%C3%B3n%20sobre%20c%C3%A1maras%20Wi-Fi." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 967 580 181"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg><span>WhatsApp</span></a>
 </div></header>
 
@@ -485,7 +493,7 @@ function startHero(){
   v.addEventListener('playing',()=>feed.querySelector('.poster')?.remove(),{once:true});
 }
 
-// Recomendadas para empezar (portada): 2 de interior y 2 de exterior
+// Cámaras recomendadas (portada): 2 de interior y 2 de exterior
 const PICKS=['ranger2-pro-3mp','h6c-pro-2mp','h8c-pro','h9c-dual'];
 const CAMERA_BENEFITS = {
   "ranger2-pro-3mp": "Comunícate con una llamada de un toque",
@@ -506,14 +514,12 @@ const CAMERA_BENEFITS = {
   "cruiser-pano-z": "Detecta personas y vehículos"
 };
 const card = (x, place) => {
-  const lenses = x.l === 1 ? '1 lente' : x.l + ' lentes';
   return `<div class="camw">
     <button class="cam" data-id="${x.id}" aria-label="Ver detalles de ${esc(x.n)} ${esc(x.v)}">
       <span class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}" width="300" height="300" decoding="async">${place ? `<span class="tier">${PL[x.w]}</span>` : ''}</span>
       <span class="cb">
         <b>${esc(x.n)}</b><span class="variant">${esc(x.v)}</span>
         <span class="need">${esc(CAMERA_BENEFITS[x.id] || x.t || x.f[0])}</span>
-        <span class="compare-specs"><span><small>Resolución${x.l > 1 ? ' total' : ''}</small><strong>${x.mp} MP</strong></span><span><small>Lentes</small><strong>${lenses}</strong></span></span>
         <span class="m">${stock(x)}<span class="details-link">Ver detalles</span></span>
         <span class="row"><span class="price">${sol(x.p)}</span><span class="per-unit">por equipo</span></span>
       </span>
@@ -522,25 +528,17 @@ const card = (x, place) => {
   </div>`;
 };
 
-let stopCarousel = () => {};
+
 function startCarousel() {
   const track = document.querySelector('.picks .grid');
   if (!track) return;
   const controls = document.createElement('div');
   controls.className = 'carousel-controls';
-  controls.innerHTML = '<button type="button" aria-label="Cámara anterior">Anterior</button><button type="button">Pausar movimiento</button><button type="button" aria-label="Cámara siguiente">Siguiente</button>';
+  controls.innerHTML = '<button type="button" aria-label="Cámara anterior">Anterior</button><button type="button" aria-label="Cámara siguiente">Siguiente</button>';
   track.after(controls);
   track.setAttribute('aria-label', 'Cámaras recomendadas. Desliza para explorar.');
-  const [previous, toggle, next] = controls.children;
+  const [previous, next] = controls.children;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = motion.matches;
-  let held = false;
-  let hovered = false;
-  let resumeAt = 0;
-  const updateLabel = () => {
-    toggle.textContent = paused ? 'Activar movimiento' : 'Pausar movimiento';
-    toggle.setAttribute('aria-pressed', String(paused));
-  };
   const move = direction => {
     const cards = [...track.children];
     const current = cards.reduce((best, card, i) =>
@@ -550,32 +548,12 @@ function startCarousel() {
     const target = direction > 0 && atEnd ? 0 : (current + direction + cards.length) % cards.length;
     track.scrollTo({left:cards[target].offsetLeft - cards[0].offsetLeft, behavior:motion.matches?'instant':'smooth'});
   };
-  previous.onclick = () => { resumeAt = Date.now() + 6000; move(-1); };
-  next.onclick = () => { resumeAt = Date.now() + 6000; move(1); };
-  toggle.onclick = () => { paused = !paused; updateLabel(); };
-  const controller = new AbortController();
-  const listen = (target, event, handler) => target.addEventListener(event, handler, {signal:controller.signal, passive:true});
-  listen(track, 'pointerdown', () => { held = true; });
-  const release = () => { held = false; resumeAt = Date.now() + 6000; };
-  listen(window, 'pointerup', release);
-  listen(window, 'pointercancel', release);
-  listen(track, 'pointerenter', e => { if(e.pointerType==='mouse') hovered = true; });
-  listen(track, 'pointerleave', () => { hovered = false; resumeAt = Date.now() + 6000; });
-  listen(track, 'wheel', () => { resumeAt = Date.now() + 6000; });
-  listen(motion, 'change', () => { paused = motion.matches; updateLabel(); });
-  const timer = setInterval(() => {
-    const rect = track.getBoundingClientRect();
-    if(paused || held || hovered || document.hidden || dlg.open ||
-      track.contains(document.activeElement) || Date.now()<resumeAt ||
-      rect.bottom<0 || rect.top>innerHeight) return;
-    move(1);
-  }, 4500);
-  stopCarousel = () => { clearInterval(timer); controller.abort(); };
-  updateLabel();
+  previous.onclick = () => move(-1);
+  next.onclick = () => move(1);
 }
 
 function render(keep){
-  stopCarousel();
+
   stopSiren();cancelAnimationFrame(heroRAF);
   const h=(location.hash||'').slice(1).split('-');
   const use=USE[h[0]]?h[0]:null;
@@ -595,7 +573,7 @@ function render(keep){
           <h1>Vigila tu casa o negocio desde tu celular.</h1>
           <p>Desde <b>${sol(first.p)}</b> por equipo. Configuramos tu celular gratis.</p>
         </div>
-        <img src="img/${first.id}.webp" alt="${esc(first.n)}" width="900" height="900" fetchpriority="high">
+        <img style="${first.id==='ranger2-pro-3mp'?'clip-path:url(#ranger)':''}" src="img/${first.id}.webp" alt="${esc(first.n)}" width="900" height="900" fetchpriority="high">
         <div class="choose">
           <div><button data-go="hogar">Mi hogar</button><button data-go="negocio">Mi negocio</button></div>
           <button data-go="catalogo">Ver todas las cámaras →</button>
@@ -603,11 +581,9 @@ function render(keep){
         </div>
       </div>
     </section>
-    <section class="picks" aria-labelledby="picks-t"><h2 class="h2" id="picks-t">Recomendadas para empezar</h2><p class="lead">Dos para dentro de casa y dos para fuera. Agrégalas con un toque.</p>
+    <section class="picks" aria-labelledby="picks-t"><h2 class="h2" id="picks-t">Cámaras recomendadas</h2><p class="lead">Para interiores y exteriores.</p>
       <div class="grid">${PICKS.map(id=>P.find(x=>x.id===id)).filter(Boolean).map(x=>card(x,1)).join('')}</div>
-      <button type="button" class="seeall" data-go="catalogo">¿Buscas otra? Ver todas las cámaras ↓</button></section>
-    <h2 class="h2" id="donde">¿Para dónde es la cámara?</h2><p class="lead">Elige y te mostramos las cámaras Wi-Fi que encajan.</p>
-    <div class="doors">${['hogar','negocio'].map(k=>`<button class="door" data-go="${k}" style="--lq:url(${LQ[PH[k][0]]})">${scene(k)}<span class="t"><b>${USE[k].t}</b><span>${k==='hogar'?'Familia, mascotas, la puerta de casa.':'Tienda, oficina, almacén o taller.'}</span><br><span class="go">Elegir ${USE[k].t.toLowerCase()} →</span></span></button>`).join('')}</div>
+      <button type="button" class="seeall" data-go="catalogo">Ver catálogo completo →</button></section>
     <details class="demo"><summary>Ver demostración de alertas</summary>
       <div class="feed" id="feed">
         <img class="poster" src="img/portada.webp" alt="" loading="lazy">
@@ -625,8 +601,8 @@ function render(keep){
       </div>
     </details>
     <section class="how" aria-labelledby="how-t"><h2 class="h2" id="how-t">Así trabajamos</h2><p class="lead">Llévate solo la cámara o pídela con instalación: tú decides.</p>
-      <ol><li><b>Eliges tu cámara</b><span>Agrega las que quieras y toca «Pedir cotización por WhatsApp»: el mensaje se arma solo.</span></li>
-      <li><b>Te la llevamos o la instalamos</b><span>Si solo quieres la cámara, te la llevamos en Trujillo y pagas al recibirla. Si prefieres instalación, te damos el precio antes de empezar.</span></li>
+      <ol><li><b>Eliges tu cámara</b><span>Agrega tus cámaras y revisa la cotización antes de enviarla por WhatsApp.</span></li>
+      <li><b>Te la llevamos o la instalamos</b><span>Paga al recibir en Trujillo o solicita el precio de instalación antes de empezar.</span></li>
       <li><b>La dejamos lista en tu celular</b><span>Configuración gratis, con o sin instalación: la ves desde el primer día.</span></li></ol>
       <div class="facts"><span><b>+20 años</b> instalando en Trujillo</span><span>Marcas <b>EZVIZ, IMOU y Dahua</b></span><span>Garantía: <b>8 meses</b> la cámara, <b>18 meses</b> la instalación</span></div>
     </section>`;
@@ -667,7 +643,7 @@ function open(id){
   dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="dl"><div class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}"></div>
   <div class="dt"><span class="m" style="color:var(--soft)">${esc(x.v)}</span><h2>${esc(x.n)}</h2>
   <div class="row" style="margin:0;padding:0"><span class="price" style="font-size:30px">${sol(x.p)}</span>${stock(x)}</div>
-  <ul>${x.f.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <ul>${x.l ? `<li>${x.l === 1 ? "1 lente" : x.l+" lentes"}</li>` : ""}${x.f.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
   ${use&&pl&&x.w?`<div class="why"><b>Para tu ${use.t.toLowerCase()}:</b> ${need?need.description:USE[h[0]][pl]}</div>`:''}
   ${x.s>0?'':'<div class="why" style="background:var(--waitbg)">No la tenemos en tienda hoy: la pedimos y te avisamos la fecha de entrega.</div>'}
   <div class="dact"><button class="btn red" data-add="${x.id}">${cart[x.id]?'Agregar otra a la cotización':'Agregar a la cotización'}</button>
@@ -799,10 +775,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .camw .cb>b{font-size:19px;line-height:1.3}
 .variant{font-size:15px;color:#e2e5eb;font-weight:500}
 .camw .need{min-height:3.9em;line-height:1.3;font-size:15px}
-.compare-specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-block:1px solid var(--line);padding-block:14px;margin:4px 0}
-.compare-specs>span{display:flex;flex-direction:column;gap:4px}
-.compare-specs small{font-size:14px;color:var(--soft)}
-.compare-specs strong{font-size:16px;font-weight:500}
 .details-link{font-size:14px;color:#dce0e8;text-decoration:underline;text-underline-offset:3px}
 .per-unit{color:var(--soft);font-size:14px}
 .camw .row{justify-content:flex-start;align-items:baseline;padding-top:12px}
@@ -858,7 +830,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
   function poner(){
     const hero=document.querySelector('.showcase');
     if(hero&&!document.querySelector('.atw-franja')){const f=document.createElement('section');f.className='atw-franja';f.setAttribute('aria-label','Atlas, asesor por voz');
-      f.innerHTML='<img src="'+FOTO+'" alt="Atlas, la mascota de Automatic Systems"><div class="atw-t"><small>Nuevo · asesor por voz gratis</small><b>¿No sabes qué cámara elegir? <em>Pregúntale a Atlas.</em></b><span>Cuéntale si es para tu casa o tu negocio y qué quieres vigilar. Te dice cuál te conviene y cuánto cuesta, en menos de 3 minutos.</span></div><a class="atw-llamar" href="'+URL_ATLAS+'">'+TEL+'Llamar a Atlas</a>';
+      f.innerHTML='<img src="'+FOTO+'" alt="Atlas, la mascota de Automatic Systems"><div class="atw-t"><b>¿Qué cámara te conviene?</b><span>Atlas te ayuda a elegir por voz, gratis.</span></div><a class="atw-llamar" href="'+URL_ATLAS+'">'+TEL+'Llamar a Atlas</a>';
       hero.after(f)}
     for(const h of document.querySelectorAll('.help')){if(h.querySelector('.atw-llamar'))continue;const a=document.createElement('a');a.className='atw-llamar';a.href=URL_ATLAS;a.style.marginLeft='auto';a.innerHTML=TEL+'Pregúntale a Atlas';const w=h.querySelector('a.btn');w?h.insertBefore(a,w):h.appendChild(a)}
     ajustar()}

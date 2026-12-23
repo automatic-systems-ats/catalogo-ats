@@ -1,0 +1,72 @@
+html:root[data-theme=dark]{
+ --bg:#101113;--ink:#f5f5f7;--card:#1c1d21;--line:#35363d;--soft:#b3b4bd;--red:#ce010e;
+ --edge:#565862;--accent:#ff949b;--image:#e1e2e6;--wa:#58d896
+}
+html:root[data-theme=light]{
+ --bg:#fff;--ink:#1d1d1f;--card:#f5f5f7;--line:#dedfe4;--soft:#585963;--red:#ce010e;
+ --edge:#a2a4af;--accent:#b0000c;--image:#f3f4f6;--wa:#087342;
+ --ok:#10653b;--okbg:#def5e9;--wait:#774400;--waitbg:#fff0cf;--redsoft:#fff0f0
+}
+html body,html .showcase{font-family:Montserrat,system-ui,sans-serif;font-weight:500}
+html body{background:var(--bg);color:var(--ink)}
+html[data-theme] header{background:var(--bg);color:var(--ink)}
+html .bar{gap:9px}
+html .bar .hwa{background:transparent;color:var(--wa);padding:0 8px}
+html .bar .brand small{color:var(--soft)}
+.appearance{position:relative;display:grid;place-items:center;flex:0 0 44px;height:44px;margin-left:auto;border-radius:50%;color:var(--ink)}
+.appearance:hover{background:var(--card)}
+.appearance svg{width:22px;height:22px}
+.appearance select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.appearance:focus-within,html body :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+html .showcase{background:var(--bg);color:var(--ink)}
+html .pitch span,html .pitch p,html .choose small{color:var(--soft)}
+html .pitch b{color:var(--ink)}
+html .choose div button{background:var(--card);border-color:var(--line);color:var(--ink)}
+html .choose>button{background:var(--red)}
+html[data-theme=dark] .intro>img{mix-blend-mode:normal;border-radius:50%;background:#fff}
+html .intro>img{object-fit:contain}
+html .intro{padding-bottom:24px}
+html .quote{background:var(--card);border-color:var(--line);box-shadow:0 -6px 22px #0001}
+html .need-option{background:var(--card);min-height:0;gap:9px;padding:20px}
+html .need-option>span:nth-of-type(2),html .need,html .variant,html .change-space,html .details-link,html .seeall,html .qsee,html .need-action{color:var(--ink)}
+html .need-action{padding-top:4px}
+html .mhint,html .lnk{color:var(--accent)}
+html .camw .ph,html .dl .ph{background:var(--image)}
+html .camw .ph img,html .dl .ph img{mix-blend-mode:multiply}
+html .camw .qadd:not([data-in]){background:var(--ink);color:var(--bg);font-weight:700}
+
+html .camw .cb{gap:7px;padding:16px}
+html .camw .qadd{margin:0 16px 16px}
+html .carousel-controls button,html .chip:not([aria-pressed=true]){background:transparent;color:var(--ink)}
+html .how li::before{font-size:22px;color:var(--soft)}
+html .picks{padding-block:26px 12px}
+html .picks h2{margin-top:0}
+html .demo{border-top:1px solid var(--line)}
+html .atw-franja{background:var(--card);border:0;box-shadow:none;margin:0 auto;padding:16px;gap:12px;border-radius:18px}
+html .atw-t b,html .atw-t b em{color:var(--ink);font-size:17px}
+html .atw-t span,html .atw-t small{color:var(--soft)}
+html .atw-franja img{width:58px;height:58px;filter:none;animation:none}
+html .atw-llamar{background:transparent;color:var(--ink);border:1px solid var(--edge);animation:none;box-shadow:none;min-height:44px;padding:10px 14px}
+html body:has(.showcase) .atw-burbuja,html body:has(.ats-ck) .atw-burbuja{display:none}
+html[data-theme] body .ats-ck{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 6px 30px #0002}
+html body .ats-ck-b button,html body .ats-ck-b button.no{background:transparent;border-color:var(--edge);color:var(--ink)}
+html body .ats-ck-t img{display:none}
+html .dist input{border-color:var(--edge)}
+html .dist input::placeholder{color:var(--soft)}
+html .bar img{flex-shrink:0}
+@media(max-width:740px){
+ html .bar{gap:5px}
+ html .bar .brand{font-size:clamp(12px,3.7vw,16px)}
+ html .bar .brand small{font-size:11px}
+ html .bar:has(.back:not([hidden])) .brand{display:none}
+ html .bar .back{margin-right:auto;margin-left:6px}
+ html .bar .hwa{width:44px;justify-content:center}
+ html .bar .hwa span{display:none}
+ html .quote .btn{font-size:13px;padding:10px}
+ html .quote .qsee{font-size:12px}
+ html .atw-franja{grid-template-columns:50px 1fr}
+ html .atw-llamar{font-size:15px}
+}
+@media(max-width:365px){html .bar .brand small{display:none}}
+html .privacy p,html .privacy li{color:var(--ink)}
+html .privacy main a,html .privacy footer a{color:var(--accent)}

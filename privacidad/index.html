@@ -6,13 +6,14 @@
 <title>Política de Privacidad · Automatic Systems (ATS)</title>
 <meta name="description" content="Cómo Automatic Systems S.R.L. trata tus datos en sus páginas web, WhatsApp, Instagram y Facebook.">
 <meta name="theme-color" content="#0e0e10">
+<script src="../tema.js"></script>
 <link rel="icon" href="../img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0e0e10;--card:#18181c;--line:#2a2a30;--ink:#f2f2f2;--soft:#a8a8b0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Rubik,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Montserrat,system-ui,sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:0 max(5vw,16px)}
 header{border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:12px;min-height:62px}
@@ -24,9 +25,13 @@ p,li{color:#d4d4d8}
 a{color:#ff8a92}
 footer{margin-top:48px;padding:24px 0 140px;border-top:1px solid var(--line);color:var(--soft);font-size:13px}
 </style>
+<link rel="stylesheet" href="../tema.css">
 </head>
-<body>
-<header><div class="wrap bar"><img src="../img/logo.png" alt=""><a href="../">Automatic Systems</a></div></header>
+<body class="privacy">
+<header><div class="wrap bar"><img src="../img/logo.png" alt=""><a href="../">Automatic Systems</a><label class="appearance" title="Apariencia">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    <select id="appearance" aria-label="Apariencia"><option value="auto">Automático</option><option value="dark">Oscuro</option><option value="light">Claro</option></select>
+  </label></div></header>
 <main class="wrap">
   <h1>Política de Privacidad</h1>
   <p>Última actualización: 22 de diciembre de 2026</p>
