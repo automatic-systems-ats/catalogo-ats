@@ -356,15 +356,15 @@ input[type=text],input[type=number],input[type=tel]{font:inherit;width:100%}
 {
 const WA='51967580181';
 const P=[
-{id:'ranger2-pro-3mp',t:'Ideal para adultos mayores',n:'IMOU Ranger 2 Pro',v:'2K · 3MP',w:'in',p:99,s:1,mp:3,l:1,g:1,f:['Gira 360°','Visión nocturna a color','Llamada con un toque']},
+{id:'ranger2-pro-3mp',t:'Ideal para adultos mayores',n:'IMOU Ranger 2 Pro',v:'2K · 3MP',w:'in',p:99,s:1,mp:3,l:1,g:1,f:['Giro panorámico','Visión nocturna a color','Llamada con un toque']},
 {id:'h6c-pro-2mp',t:'Te avisa si entra alguien',n:'EZVIZ H6c Pro',v:'Full HD · 2MP',w:'in',p:109,s:1,mp:2,l:1,g:1,f:['Gira 340° y 55°','Visión nocturna hasta 10 m','Detección de personas']},
-{id:'h6c-g1-2k',n:'EZVIZ H6c G1',v:'2K · 3MP',w:'in',p:109,s:2,mp:3,l:1,g:1,f:['Gira 360°','Visión nocturna','Mírala desde tu celular']},
+{id:'h6c-g1-2k',n:'EZVIZ H6c G1',v:'2K · 3MP',w:'in',p:109,s:2,mp:3,l:1,g:1,f:['Giro panorámico','Visión nocturna','Mírala desde tu celular']},
 {id:'hero-a1',t:'Privacidad cuando estás en casa',n:'Dahua Hero A1',v:'3MP',w:'in',p:109,s:3,mp:3,l:1,g:1,f:['Gira y sigue el movimiento','Habla por la cámara','Modo privacidad']},
-{id:'ranger2-pro-5mp',t:'Imagen más nítida',n:'IMOU Ranger 2 Pro',v:'5MP',w:'in',p:139,s:1,mp:5,l:1,g:1,f:['Gira 360°','Más nitidez: 5MP','Visión nocturna']},
+{id:'ranger2-pro-5mp',t:'Imagen más nítida',n:'IMOU Ranger 2 Pro',v:'5MP',w:'in',p:139,s:1,mp:5,l:1,g:1,f:['Giro panorámico','Más nitidez: 5MP','Visión nocturna']},
 {id:'h6c-g1-3k',t:'Para salas amplias',n:'EZVIZ H6c G1',v:'3K · 5MP',w:'in',p:169,s:1,mp:5,l:1,g:1,f:['Vista panorámica 360°','Resolución 3K','Visión nocturna']},
 {id:'h6c-g1-4k',t:'El máximo detalle',n:'EZVIZ H6c G1',v:'4K · 8MP',w:'in',p:179,s:1,mp:8,l:1,g:1,f:['Resolución 4K','Gira 340° y 55°','Visión nocturna']},
 {id:'hero-dual-d1',t:'Sigue lo que pasa',n:'Dahua Hero Dual D1',v:'Doble lente · 10MP',w:'in',p:199,s:1,mp:10,l:2,g:1,f:['Dos lentes en una cámara','Gira para seguir la escena','10MP en total']},
-{id:'ranger2-dual',t:'Ve cerca y lejos a la vez',n:'IMOU Ranger 2 Dual',v:'Doble lente · 10MP',w:'in',p:209,s:1,mp:10,l:2,g:1,f:['Gira 360°','10MP en total','Dos lentes: cerca y lejos']},
+{id:'ranger2-dual',t:'Ve cerca y lejos a la vez',n:'IMOU Ranger 2 Dual',v:'Doble lente · 10MP',w:'in',p:209,s:1,mp:10,l:2,g:1,f:['Giro panorámico','10MP en total','Dos lentes: cerca y lejos']},
 {id:'h8c-pro',t:'Sigue a quien se mueve',n:'EZVIZ H8c Pro',v:'2K · 3MP',w:'out',p:189,s:2,mp:3,l:1,g:1,f:['Panorámica 360°','Visión nocturna a color','Seguimiento con IA']},
 {id:'picoo-a2',t:'Para patio o cochera',n:'Dahua Picoo A2',v:'3K · 5MP',w:'out',p:219,s:1,mp:5,l:1,g:1,f:['Gira para cubrir todo','Para exterior, todo clima','Wi-Fi 6']},
 {id:'picoo-dual-d1',t:'Vigila dos zonas',n:'Dahua Picoo Dual D1',v:'Doble lente · 5MP + 5MP',w:'out',p:239,s:0,mp:10,l:2,g:1,f:['Para exterior, todo clima','Wi-Fi 6','Dos lentes en una cámara']},
@@ -392,7 +392,7 @@ const NEEDS = {
 };
 
 const PL={in:'Interior',out:'Exterior'};
-const FIL=[['all','Todas'],['g','Gira 360°'],['l','Doble lente o más'],['mp','5MP o más']];
+const FIL=[['all','Todas'],['g','Giro panorámico'],['l','Doble lente o más'],['mp','5MP o más']];
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const sol=n=>'S/ '+n;
@@ -581,7 +581,7 @@ function render(keep){
           <h1>Vigila tu casa o negocio desde tu celular.</h1>
           <p>Desde <b>${sol(first.p)}</b> por equipo. Configuramos tu celular gratis.</p>
         </div>
-        <div class="optics"><img style="${first.id==='ranger2-pro-3mp'?'clip-path:url(#ranger)':''}" src="img/${first.id}.webp" alt="${esc(first.n)}" width="900" height="900" fetchpriority="high"></div>
+        <button type="button" class="optics" aria-label="Ver fotos y detalles de ${esc(first.n)}" data-product="${first.id}"><img style="${first.id==='ranger2-pro-3mp'?'clip-path:url(#ranger)':''}" src="img/${first.id}.webp" alt="${esc(first.n)}" width="900" height="900" fetchpriority="high"><span class="viewlabel"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg><span>Ver fotos</span></span></button>
         <div class="choose">
           <div><button data-go="hogar"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3z"/></svg>Mi hogar</button><button data-go="negocio"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v10h16V11M2 9l2-6h16l2 6a3.4 3.4 0 0 1-6.7 0 3.4 3.4 0 0 1-6.6 0A3.4 3.4 0 0 1 2 9ZM9 21v-6h6v6"/></svg>Mi negocio</button></div>
           <button data-go="catalogo">Ver todas las cámaras <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
@@ -659,24 +659,382 @@ function render(keep){
 
 // Medición (medicion.js): solo modelo y precio, nunca datos del cliente
 function medirCam(ev,id,cantidad=1){const x=ALL.find(y=>y.id===id);if(x)window.ATSMedicion?.medir(ev,{cantidad,id:x.id,nombre:x.n+' '+x.v,valor:x.p})}
+const profiles = {
+ "ranger2-pro-5mp": {
+  "photos": [
+   [
+    "39",
+    "Parte posterior"
+   ],
+   [
+    "100",
+    "En casa"
+   ]
+  ],
+  "use": "Para una sala amplia",
+  "why": "Si dudas entre las dos Ranger 2 Pro, esta versión de 5 MP ofrece más resolución que la de 3 MP para distinguir detalles en la misma escena.",
+  "lens": "3,6 mm",
+  "source": "https://www.imou.com/en/product/detail/ranger2-pro-5mp"
+ },
+ "ranger2-dual": {
+  "photos": [
+   [
+    "35",
+    "Parte posterior"
+   ],
+   [
+    "100",
+    "En casa"
+   ]
+  ],
+  "use": "Para ver dos zonas a la vez",
+  "why": "Puedes mantener una vista de la puerta mientras la otra sigue lo que pasa dentro de la sala.",
+  "lens": "",
+  "source": "https://www.imou.com/product/detail/ranger2-dual"
+ },
+ "cruiser-triple": {
+  "photos": [
+   [
+    "100",
+    "En exterior"
+   ],
+   [
+    "101",
+    "Iluminación"
+   ],
+   [
+    "102",
+    "Compartimento"
+   ]
+  ],
+  "use": "Para una fachada ancha",
+  "why": "Sus tres lentes permiten vigilar varios puntos de la fachada y seguir el movimiento sin concentrar toda la atención en un solo acceso.",
+  "lens": "",
+  "source": "https://www.imou.com/product/detail/cruiser-triple"
+ },
+ "cruiser-pano-z": {
+  "photos": [
+   [
+    "114",
+    "Montaje exterior"
+   ],
+   [
+    "52",
+    "Vista frontal"
+   ]
+  ],
+  "use": "Para entradas con vehículos",
+  "why": "Combina una vista amplia con zoom para revisar un detalle del acceso. Distingue personas y vehículos.",
+  "lens": "",
+  "source": "https://www.imou.com/en/product/detail/cruiser-pano-z"
+ },
+ "hero-a1": {
+  "photos": [
+   [
+    "156",
+    "Perfil derecho"
+   ],
+   [
+    "161",
+    "Parte posterior"
+   ],
+   [
+    "160",
+    "Vista superior"
+   ]
+  ],
+  "use": "Para espacios compartidos",
+  "why": "Habla con quien está en la habitación y activa el modo privacidad cuando vuelvas a casa.",
+  "lens": "3,6 mm",
+  "source": "https://www.dahuasecurity.com/ar/products/wireless-products/indoor-cameras/hero-series/h3a"
+ },
+ "hero-dual-d1": {
+  "photos": [
+   [
+    "169",
+    "Vista frontal"
+   ],
+   [
+    "171",
+    "Parte posterior"
+   ],
+   [
+    "170",
+    "Detalle de lentes"
+   ]
+  ],
+  "use": "Para una tienda con mostrador",
+  "why": "Una vista puede cubrir el mostrador mientras la otra sigue el movimiento en el local.",
+  "lens": "",
+  "source": "https://www.dahuasecurity.com/my/products/wireless-products/indoor-cameras/hero-series/h5d-5f"
+ },
+ "picoo-a2": {
+  "photos": [
+   [
+    "171",
+    "Vista frontal"
+   ],
+   [
+    "173",
+    "Soporte"
+   ],
+   [
+    "174",
+    "Parte posterior"
+   ]
+  ],
+  "use": "Para un patio o una cochera",
+  "why": "Una sola lente orientable permite revisar distintas partes del patio desde el celular. Si necesitas dos vistas simultáneas, compara la Picoo Dual.",
+  "lens": "",
+  "source": "https://www.dahuasecurity.com/products/network-products/network-cameras/Wireless-Series/NEW-Channel/Outdoor-Camera/Picoo-Series/P5AS-PV"
+ },
+ "picoo-dual-d1": {
+  "photos": [
+   [
+    "14",
+    "Vista frontal"
+   ],
+   [
+    "13",
+    "Detalle de lentes"
+   ]
+  ],
+  "use": "Para puerta y cochera",
+  "why": "Puedes observar dos zonas del exterior a la vez con dos lentes de 5 MP cada una.",
+  "lens": "",
+  "source": "https://previous.dahuasecurity.com/la/products/All-Products/Network-Cameras/Wireless-Series/Outdoor-Camera/Picoo-Series/P5D-5F-PV"
+ },
+ "bullet-d1": {
+  "photos": [
+   [
+    "152",
+    "Vista frontal"
+   ],
+   [
+    "155",
+    "Vista lateral"
+   ],
+   [
+    "156",
+    "Soporte"
+   ]
+  ],
+  "use": "Para un acceso concreto",
+  "why": "Su lente fija mantiene el encuadre de la puerta. Es una opción si prefieres que la cámara siempre mire al mismo punto.",
+  "lens": "2,8 mm · fija",
+  "source": "https://www.dahuasecurity.com/cz/products/All-Products/Network-Cameras/Wireless-Series/NEW-Channel/Outdoor-Camera/Bullet-Series/F5D-PV"
+ },
+ "h6c-g1-2k": {
+  "photos": [
+   [
+    "48",
+    "Frente y reverso"
+   ],
+   [
+    "11",
+    "Detalle del cuerpo"
+   ]
+  ],
+  "use": "Para vigilar una habitación",
+  "why": "Revisa la sala desde el celular, incluso de noche. Es la opción de entrada de la serie G1 para interiores.",
+  "lens": "4 mm",
+  "source": "https://www.ezviz.com/product/h6c-g1-2k/293403"
+ },
+ "h6c-g1-3k": {
+  "photos": [
+   [
+    "35",
+    "Frente y reverso"
+   ],
+   [
+    "8",
+    "Ranura de memoria"
+   ]
+  ],
+  "use": "Para salas o locales amplios",
+  "why": "Los 5 MP ofrecen más resolución que la G1 de 2K. El giro te permite revisar distintos puntos de la habitación.",
+  "lens": "4 mm",
+  "source": "https://www.ezviz.com/product/H6c-G1-3K/189927"
+ },
+ "h6c-g1-4k": {
+  "photos": [
+   [
+    "41",
+    "Frente y reverso"
+   ],
+   [
+    "9",
+    "Ranura de memoria"
+   ]
+  ],
+  "use": "Para distinguir detalles en interiores",
+  "why": "Es la versión de mayor resolución de las tres G1 del catálogo. Puedes ajustar el encuadre horizontal y vertical desde el celular.",
+  "lens": "4 mm",
+  "source": "https://www.ezviz.com/product/h6c-g1-4k/70921"
+ },
+ "h6c-pro-2mp": {
+  "photos": [
+   [
+    "27",
+    "Frente y reverso"
+   ],
+   [
+    "28",
+    "En casa"
+   ]
+  ],
+  "use": "Para pasillos o entradas interiores",
+  "why": "Recibe avisos cuando detecte personas y revisa lo que ocurre de noche a una distancia de hasta 10 m.",
+  "lens": "4 mm",
+  "source": "https://www.ezviz.com/product/H6c-Pro/50430"
+ },
+ "h8c-pro": {
+  "photos": [
+   [
+    "62",
+    "Frente y reverso"
+   ],
+   [
+    "47",
+    "Montaje exterior"
+   ],
+   [
+    "57",
+    "Opciones de montaje"
+   ]
+  ],
+  "use": "Para seguir el acceso a tu casa",
+  "why": "La cámara sigue el movimiento en exteriores. Su visión nocturna a color ayuda a distinguir detalles cuando baja la luz.",
+  "lens": "4 mm",
+  "source": "https://www.ezviz.com/product/h8c-pro-2knew/342122"
+ },
+ "h9c-dual": {
+  "photos": [
+   [
+    "37",
+    "Frente y reverso"
+   ],
+   [
+    "38",
+    "Montaje exterior"
+   ]
+  ],
+  "use": "Para dos zonas del exterior",
+  "why": "Mantén una vista fija en la entrada y usa la lente móvil para seguir lo que ocurre alrededor. Incluye luz y sirena disuasorias.",
+  "lens": "2,8 mm + 6 mm",
+  "source": "https://www.ezviz.com/product/H9c-Dual-3K-%28R105%29/191727"
+ },
+ "ranger2-pro-3mp": {
+  "photos": [
+   [
+    "27",
+    "Lente y luz"
+   ],
+   [
+    "28",
+    "Altavoz"
+   ],
+   [
+    "29",
+    "Conexiones"
+   ],
+   [
+    "2",
+    "En casa"
+   ]
+  ],
+  "use": "Para estar en contacto con tu familia",
+  "why": "Una persona en casa puede llamarte al celular con un toque en la cámara. Es útil para acompañar a un familiar sin que tenga que usar un teléfono.",
+  "lens": "3,6 mm",
+  "source": "https://www.imou.com/product/detail/ranger2-pro-3mp"
+ }
+};
+function gallery(x){
+  const views=[['','Producto'],...profiles[x.id].photos];
+  const images=views.map(([key,label])=>[key?`img/vistas/${x.id}-${key}.webp`:`img/${x.id}.webp`,label]);
+  return `<section class="gallery" aria-label="Fotos de ${esc(x.n)}">
+    <div class="viewer">
+      <button type="button" class="enlarge" aria-label="Ampliar imagen" aria-pressed="false">
+        <img class="featured" alt="${esc(x.n)}" src="${images[0][0]}"><span class="zoomMark" aria-hidden="true">＋</span>
+      </button>
+      <button class="prev" aria-label="Foto anterior">‹</button>
+      <button class="next" aria-label="Foto siguiente">›</button>
+    </div>
+    <div class="thumbs">${images.map(([src,label],i)=>`<button aria-pressed="${i===0}" aria-label="${label}" data-photo="${i}"><img src="${src}" alt="" decoding="async"></button>`).join('')}</div>
+    <small class="caption" aria-live="polite">1 / ${images.length} · Producto</small>
+  </section>`
+}
+function setupGallery(x){
+  const root=dlg.querySelector('.gallery');
+  const tabs=[...root.querySelectorAll('[data-photo]')], big=root.querySelector('.featured'), zoom=root.querySelector('.enlarge');
+  let current=0,start;
+  function magnify(on){
+    zoom.setAttribute('aria-pressed',String(on));
+    zoom.setAttribute('aria-label',on?'Reducir imagen':'Ampliar imagen');
+    root.querySelector('.zoomMark').textContent=on?'−':'＋';
+  }
+  function show(i){
+    magnify(false);
+    current=(i+tabs.length)%tabs.length;
+    tabs.forEach((tab,n)=>tab.setAttribute('aria-pressed',String(n===current)));
+    const tab=tabs[current],label=tab.getAttribute('aria-label');
+    big.src=tab.firstElementChild.src;
+    big.alt=x.n+' · '+label;
+    root.querySelector('.caption').textContent=`${current+1} / ${tabs.length} · ${label}`;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)big.animate([{opacity:.4},{opacity:1}],{duration:180});
+  }
+  tabs.forEach((tab,i)=>tab.onclick=()=>show(i));
+  root.querySelector('.prev').onclick=()=>show(current-1);
+  root.querySelector('.next').onclick=()=>show(current+1);
+  zoom.onclick=()=>magnify(zoom.getAttribute('aria-pressed')!=='true');
+  zoom.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+  zoom.ontouchend=e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    start=null;
+    if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();show(current+(dx<0?1:-1))}
+  };
+  root.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();show(current+(e.key==='ArrowLeft'?-1:1));
+    if(e.target.hasAttribute('data-photo')) tabs[current].focus({preventScroll:true})
+  };
+}
+function facts(x){
+  const info=profiles[x.id];
+  const specs=[['Uso',PL[x.w]],['Resolución'+(x.l>1?' total':''),x.v],['Lentes',x.l+(info.lens?' · '+info.lens:'')],['Conexión',x.id==='h8c-pro'?'Wi-Fi 2,4 GHz':'Wi-Fi'],['Modelo',MODEL[x.id]]];
+  return `<div class="purpose"><h3>${info.use}</h3><p>${info.why}</p></div>
+    <ul>${x.f.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <details class="factsheet"><summary>Ficha técnica</summary><dl>${specs.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+    <a href="${info.source}" target="_blank" rel="noopener">Ver información del fabricante ↗</a></details>
+    <details class="factsheet"><summary>Instalación y garantía</summary>
+      <p>Configuramos tu celular gratis. En Trujillo puedes pedir entrega con pago al recibir o solicitar instalación. Confirmamos el costo según tu distrito antes de empezar.</p>
+      <p>Garantía de la cámara de 8 meses y de la instalación de 18 meses. La memoria microSD se cotiza por separado.</p>
+    </details>`
+}
+
+
 function open(id){
   const x=ALL.find(y=>y.id===id);if(!x)return;
   const h=(location.hash||'').slice(1).split('-'),use=USE[h[0]];
   const need=(NEEDS[h[0]]||[]).find(n=>n.id===h[1]);
   const pl=need?need.place:h[1];
   const msg=encodeURIComponent(`Hola, me interesa la ${x.n} (${x.v}) de ${sol(x.p)}. ¿Me ayudas?`);
-  dlg.className='';
-  dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="dl"><div class="ph"><img src="img/${x.id}.webp" alt="${esc(x.n)}"></div>
-  <div class="dt"><span class="m" style="color:var(--soft)">${esc(x.v)}</span><h2>${esc(x.n)}</h2>
+  dlg.className='product';
+  dlg.innerHTML=`<button class="x" id="dx" aria-label="Cerrar">×</button><div class="dl">${gallery(x)}
+  <div class="dt"><span class="m" style="color:var(--soft)">${PL[x.w]} · ${esc(x.v)}</span><h2>${esc(x.n)}</h2>
   <div class="row" style="margin:0;padding:0"><span class="price" style="font-size:30px">${sol(x.p)}</span>${stock(x)}</div>
   <p class="quote-note">${equipmentNote}</p>
-  <ul>${x.l ? `<li>${x.l === 1 ? "1 lente" : x.l+" lentes"}</li>` : ""}${x.f.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
-  ${use&&pl&&x.w?`<div class="why"><b>Para tu ${use.t.toLowerCase()}:</b> ${need?need.description:USE[h[0]][pl]}</div>`:''}
+  ${facts(x)}
   ${x.s>0?'':'<div class="why" style="background:var(--waitbg)">No la tenemos en tienda hoy: la pedimos y te avisamos la fecha de entrega.</div>'}
-  <div class="dact"><button class="btn red" data-add="${x.id}">${cart[x.id]?'Agregar otra unidad':'Agregar a la cotización'}</button>
+  <div class="dact">
   ${x.id!==SD.id?`<button class="btn out" data-add="${SD.id}">+ Memoria microSD 64 GB · ${sol(SD.p)}</button>`:''}
-  <a class="btn out" data-lugar="ficha_camara" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Consultar por WhatsApp<span class="xs"> · 967 580 181</span></a></div></div></div>`;
-  dlg.showModal();$('#dx').onclick=shut;
+  <a class="btn out" data-lugar="ficha_camara" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Consultar por WhatsApp<span class="xs"> · 967 580 181</span></a></div></div></div><div class="purchase dact"><button class="btn red" data-add="${x.id}">${cart[x.id]?'Agregar otra unidad':'Agregar a la cotización'}</button></div>`;
+  setupGallery(x);
+  dlg.querySelectorAll('.factsheet').forEach(section=>section.ontoggle=()=>{
+    if(section.open && section.isConnected) section.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+  dlg.showModal();dlg.scrollTop=0;$('#dx').onclick=shut;
   medirCam('ver_camara',x.id);
   if(!(history.state&&history.state.dlg))history.pushState({dlg:1},'');
 }
@@ -724,6 +1082,8 @@ document.addEventListener('click',e=>{
     selected?.scrollIntoView({block:'nearest',behavior:'instant'});
     return
   }
+  const featured=e.target.closest('[data-product]');
+  if(featured){open(featured.dataset.product);return}
   const c=e.target.closest('.cam[data-id]');if(c){open(c.dataset.id);return}
   const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;cart[k]=(cart[k]||0)+1;save();quote();medirCam('agregar',k);cartView();dlg.scrollTop=0;return}
   if(e.target===dlg)shut();
@@ -1011,7 +1371,7 @@ html .quote .btn{font-weight:700}
  .qadd[data-in]{animation:ats-added .24s var(--ats-ease)}
  #cgo,.mode label,.camw,.advisor,.choose button,.carousel-controls button,.stp button,.appearance,.x{transition:background-color .17s,color .17s,border-color .17s,transform .17s var(--ats-ease)}
  .camw .ph img,.choose .glyph{transition:transform .25s var(--ats-ease)}
- html body,html[data-theme] header,html .showcase,html .quote,html .need-option{transition:background-color .16s,color .16s}
+ html .quote,html .need-option{transition:background-color .16s,color .16s}
  html :is(.btn,.qadd,.choose button,.back,.advisor,.stp button,.chip,.x,.carousel-controls button):active{transform:scale(.97)}
 }
 @media(hover:hover) and (pointer:fine){
@@ -1054,6 +1414,74 @@ html .atlas-orbit img{width:44px;height:44px;position:relative}
  .advisor.in-view:hover .atlas-orbit img{animation:atlas-hello 1.1s ease-in-out 2}
 }
 body:has(.ats-ck) .advisor.in-view :is(.atlas-orbit img,.voice-bars i),body:has(.ats-ck) .advisor.in-view .atlas-orbit::before{animation:none!important}
+
+
+button.optics{padding:0;border:none;background:transparent;cursor:zoom-in;overflow:visible}
+.optics .viewlabel{position:absolute;bottom:4%;right:-21%;display:flex;gap:4px;align-items:center;color:var(--ink);font-size:12px;font-weight:600;border-radius:30px;background:var(--card);border:1px solid var(--line);padding:7px 11px}
+.viewlabel .glyph{width:16px;height:16px}
+@media(min-width:741px){.optics .viewlabel{right:0;font-size:14px}}
+@media(max-width:740px) and (max-height:729px){.optics .viewlabel{right:-12px;bottom:-13px;padding:4px}.viewlabel span{display:none}}
+@keyframes reveal-product{
+ 0%{transform:translateY(7%) scale(.72);opacity:.45}
+ 20%{transform:translateY(-3%) scale(1.06)}
+ 36%{transform:translateY(0) scale(1)}
+ 56%{transform:translateY(1%) scale(1.17)}
+ 72%{transform:translateY(1%) scale(1.17)}
+ 90%{transform:translateY(-2%) scale(1.02)}
+ 100%{transform:none}
+}
+@keyframes focus-rings{0%,100%{transform:none}45%{transform:scale(1.12);border-color:var(--red)}}
+@media(prefers-reduced-motion:no-preference){
+ .optics img{animation:reveal-product 4.4s .16s cubic-bezier(.33,0,.23,1) backwards}
+ .optics:before{animation:focus-rings 2.1s .15s ease-in-out 2}
+ .featured{transition:transform .24s ease}
+}
+.gallery{align-self:start;position:sticky;top:0;padding:22px 15px;background:var(--card);border-radius:18px}
+.viewer{position:relative}
+.gallery button{border:0;padding:0}
+.enlarge{display:grid;place-items:center;background:#f2f3f6;width:100%;height:clamp(245px,46svh,430px);border-radius:15px;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:zoom-in}
+.featured{display:block;width:100%;height:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply;padding:10px}
+.enlarge[aria-pressed=true]{cursor:zoom-out}
+.enlarge[aria-pressed=true] img{transform:scale(1.7)}
+.gallery :is(.prev,.next),.zoomMark{position:absolute;display:grid;place-items:center;background:#ffffffed;color:#1a1a20;border-radius:50%;box-shadow:0 1px 5px #0002;width:44px;height:44px;font:30px Arial;top:50%;transform:translateY(-50%)}
+.prev{left:6px}.next{right:6px}
+.zoomMark{font:20px Arial;top:auto;right:9px;bottom:9px;transform:none;width:32px;height:32px}
+.thumbs{display:flex;justify-content:center;gap:7px;margin:12px 0 6px}
+.gallery .thumbs button{background:#f2f3f6;width:clamp(44px,12vw,58px);aspect-ratio:1;border-radius:10px;overflow:hidden;border:2px solid transparent}
+.gallery .thumbs button[aria-pressed=true]{border-color:var(--red)}
+.thumbs img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.caption{text-align:center;display:block;color:var(--soft);font-weight:600;font-size:12px}
+.dl .dt{padding:28px 22px 20px}
+.dl .dt .m{padding-right:44px;font-size:14px}
+.purpose h3{margin:6px 0 4px;font-size:16px}
+.purpose p,.factsheet p,.factsheet a,.factsheet dl{margin:0;font-size:14px;line-height:1.52;color:var(--soft)}
+.factsheet{border-top:1px solid var(--line)}
+.factsheet summary{padding:12px 0 5px;font-size:15px;font-weight:700;cursor:pointer}
+.factsheet dl div{display:flex;justify-content:space-between;gap:8px;padding:7px 0}
+.factsheet dd{margin:0;text-align:right;color:var(--ink);overflow-wrap:anywhere}
+.factsheet p,.factsheet a{display:block;padding:6px 0}
+html .dl .dt ul{gap:3px}
+html .dl .dt li{font-size:14px;margin-block:1px}
+html .dl .dt .dact{margin:0;display:contents}
+#dlg.product[open]{display:flex;flex-direction:column;overflow:hidden}
+#dlg.product .dl{min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding:48px 0 14px}
+#dlg.product .purchase{flex:none;margin:0;position:static;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.purchase .btn{width:100%}
+#dlg.product .x{position:absolute;right:9px;top:9px;z-index:4}
+#dlg.product .gallery{max-height:100%;overflow:auto}
+#dlg.product .dt{align-self:start}
+@media(max-width:720px){#dlg.product .gallery{max-height:none;overflow:visible}}
+@media(max-width:720px){
+ .gallery{position:static;padding:8px 8px 10px;border-radius:0}
+ .enlarge{height:clamp(164px,27svh,270px)}
+ .thumbs{margin:8px 0 5px}
+ .dl .dt{padding:15px 16px;gap:8px}
+ .dl .dt .m{padding:0}
+ .dl .dt h2{font-size:22px}
+ .dl .dt .row .price{font-size:25px!important}
+ .gallery .thumbs button{width:44px}
+}
+
 
 </style>
 <script src="medicion.js?v=atlas2" data-web="camaras"></script>
