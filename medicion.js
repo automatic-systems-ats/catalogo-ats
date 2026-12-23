@@ -2,6 +2,7 @@
    MISMO archivo en las dos webs (catalogo-ats-web y ats-automatizacion-web): si cambias uno, copia el otro.
    Reglas:
    - Sin «Aceptar» no se carga nada de Google ni de Meta.
+   - El contador propio (abajo) sí cuenta a todos: es anónimo, sin cookies ni identificadores.
    - Nunca enviar enlaces de WhatsApp, nombres, teléfonos, distrito ni el token del panel.
    - No incluir este archivo en /panel/.
    - Fuera del dominio real (localhost) no envía nada: solo anota en ATSMedicion.registro. */
@@ -83,7 +84,9 @@
   /* datos: { id, nombre, valor, cantidad, lugar, plan, modo, uso }. Nada personal. */
   function medir(nombre, datos = {}) {
     const ev = EVENTOS[nombre];
-    if (!ev || !activo) return false;
+    if (!ev) return false;
+    contar(nombre, datos);
+    if (!activo) return false;
     registro.push([nombre, datos]);
     if (!real) return true;
     const { id, nombre: item, valor, ...extra } = datos;
@@ -93,6 +96,60 @@
     gtag('event', ev[0], { ...g, transport_type: 'beacon' });
     fbq(ev[2] ? 'track' : 'trackCustom', ev[1], m);
     return true;
+  }
+
+  /* --- Contador propio y anónimo: avisa cada paso a ATS (n8n → CRM, sección «Páginas web») ---
+     Cuenta VISITAS, no personas. No usa cookies ni crea identificadores: el avance vive solo en la memoria de esta página.
+     Para no contarte a ti: abre una vez la web con ?no-contar=1 en cada equipo (?no-contar=0 lo deshace). */
+  const CONTADOR = 'https://n8n-production-a754f6e1.up.railway.app/webhook/visita';
+  const { web: WEB = '', pagina: PAGINA = '' } = document.currentScript.dataset;
+  const ORDEN = { camaras: ['entrar', 'elegir', 'ver', 'agregar', 'whatsapp'], automatizacion: ['entrar', 'demo', 'planes', 'whatsapp'] }[WEB] || [];
+  const PASO = { elegir_uso: 'elegir', ver_camara: 'ver', agregar: 'agregar', pedir_cotizacion: 'whatsapp', pedir_plan: 'whatsapp', whatsapp: 'whatsapp', ver_demo: 'demo', ver_planes: 'planes' };
+  const conteo = [], hechos = new Set(), detalles = new Set();
+  let cuenta = false, ultimo = '', origen = '';
+  function deDonde() {
+    const q = new URLSearchParams(location.search), ua = navigator.userAgent;
+    let ref = ''; try { ref = new URL(document.referrer).hostname; } catch {}
+    const pista = (q.get('utm_source') || '') + ' ' + ref;
+    for (const [n, re] of [['instagram', /instagram|^ig /i], ['tiktok', /tiktok/i], ['whatsapp', /whatsapp|wa\.me/i], ['facebook', /facebook|^fb |messenger/i], ['google', /google/i]]) if (re.test(pista)) return n;
+    if (/Instagram/.test(ua)) return 'instagram';
+    if (/musical_ly|Bytedance|TikTok/i.test(ua) || q.has('ttclid')) return 'tiktok';
+    if (/FBA[NV]/.test(ua) || q.has('fbclid')) return 'facebook';
+    if (q.has('gclid')) return 'google';
+    return ref ? 'otro' : 'directo';
+  }
+  function avisar(x) {
+    const e = { web: WEB, origen, equipo: /Mobi|Android/i.test(navigator.userAgent) ? 'celular' : 'computadora', ...x };
+    conteo.push(e);
+    if (real) try { navigator.sendBeacon(CONTADOR, JSON.stringify(e)); } catch {}
+  }
+  function contarPaso(paso) {
+    if (!cuenta || !ORDEN.includes(paso) || hechos.has(paso)) return;
+    hechos.add(paso);
+    avisar({ tipo: 'paso', paso, antes: ultimo });
+    if (ORDEN.indexOf(paso) > ORDEN.indexOf(ultimo)) ultimo = paso;
+  }
+  function contar(nombre, datos) {
+    if (!cuenta) return;
+    if (nombre === 'registro_completo') { if (!hechos.has('registro')) { hechos.add('registro'); avisar({ tipo: 'registro' }); } return; }
+    contarPaso(PASO[nombre]);
+    const d = nombre === 'ver_camara' ? datos.nombre : nombre === 'pedir_plan' ? datos.plan : '';
+    if (d && !detalles.has(d)) { detalles.add(d); avisar({ tipo: 'detalle', detalle: d }); }
+  }
+  const enSeccion = () => { if (/^#(hogar|negocio)/.test(location.hash)) contarPaso('elegir'); };
+  function empezarConteo() {
+    if (document.prerendering) return document.addEventListener('prerenderingchange', empezarConteo, { once: true });
+    const q = new URLSearchParams(location.search).get('no-contar');
+    let mio = false;
+    try { if (q === '1') localStorage.setItem('ats_no_contar', '1'); else if (q === '0') localStorage.removeItem('ats_no_contar'); mio = localStorage.getItem('ats_no_contar') === '1'; } catch {}
+    if (!ORDEN.length || mio || navigator.webdriver || /bot|crawl|spider|facebookexternalhit|preview|headless/i.test(navigator.userAgent)) return;
+    origen = deDonde();
+    if (PAGINA === 'registro') { cuenta = true; return; }
+    // Recargar, volver atrás o venir de otra página de la misma web no es una visita nueva
+    let ref = ''; try { ref = new URL(document.referrer).host; } catch {}
+    const tipo = performance.getEntriesByType('navigation')[0]?.type || 'navigate';
+    if (tipo !== 'navigate' || ref === location.host) return;
+    cuenta = true; contarPaso('entrar'); enSeccion();
   }
 
   /* --- Aviso --- */
@@ -148,10 +205,11 @@ body:has(#quote:not([hidden])) .ats-ck{bottom:calc(100px + env(safe-area-inset-b
         else medir('whatsapp', { lugar: a.dataset.lugar || 'otro' });
       }
     }, true);
-    addEventListener('hashchange', () => { if (/^#(hogar|negocio|$)/.test(location.hash || '#')) vista(); });
+    empezarConteo();
+    addEventListener('hashchange', () => { enSeccion(); if (/^#(hogar|negocio|$)/.test(location.hash || '#')) vista(); });
     const v = leer();
     if (v === 'si') encender(); else if (!v) mostrar(false);
   }
-  window.ATSMedicion = { medir, registro, preferencias: () => mostrar(true) };
+  window.ATSMedicion = { medir, registro, conteo, preferencias: () => mostrar(true) };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
